@@ -3,7 +3,7 @@
   var me = document.currentScript, ROOT = me.src.replace(/demo-fetch\.js.*$/, '');
   var SECS = ['backups','net','access','phone','reestr','contacts','files','problems','keyward','video'];
   var orig = window.fetch.bind(window), idx = null;
-  function index(){ if (!idx) idx = orig(ROOT + 'demo/index.json').then(function(r){ return r.json(); }).catch(function(){ return {}; }); return idx; }
+  function index(){ if (!idx) idx = orig(ROOT + 'demo/index.json?v=8', {cache:'no-cache'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }); return idx; }
   function key(u){
     var U = new URL(u, location.href), parts = U.pathname.split('/').filter(Boolean), sec = 'root', file;
     for (var i = 0; i < parts.length; i++) if (SECS.indexOf(parts[i]) >= 0) { sec = parts[i]; file = parts.slice(i + 1).join('/'); break; }
@@ -25,7 +25,7 @@
       if (list.indexOf(k.k) >= 0) hit = k.k;
       else for (var i = 0; i < list.length; i++) if (list[i].indexOf(k.first) === 0) { hit = list[i]; break; }
       if (!hit) return J({ success: true, ok: true, items: [], rows: [], events: [], demo: true });
-      return orig(ROOT + 'demo/' + k.sec + '/' + hit + '.json');
+      return orig(ROOT + 'demo/' + k.sec + '/' + hit + '.json?v=8', {cache:'no-cache'});
     });
   };
 })();

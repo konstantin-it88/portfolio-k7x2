@@ -2,7 +2,7 @@
 (function(){
   var orig = window.fetch.bind(window);
   var J = function(o){ return Promise.resolve(new Response(JSON.stringify(o), {status:200, headers:{'Content-Type':'application/json'}})); };
-  var F = function(p){ return orig('demo/' + p, {cache:'force-cache'}); };
+  var F = function(p){ return orig('demo/' + p + '?v=8', {cache:'no-cache'}); };
   var cache = {};
   var get = function(p){ if(!cache[p]) cache[p] = F(p).then(function(r){ return r.ok ? r.json() : null; }); return cache[p]; };
   var slice = function(o, n){ if(!o || !n) return o; var c = JSON.parse(JSON.stringify(o)); Object.keys(c).forEach(function(k){ if(Array.isArray(c[k]) && c[k].length > n) c[k] = c[k].slice(0, n); }); return c; };
