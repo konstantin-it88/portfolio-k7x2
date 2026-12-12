@@ -1481,6 +1481,39 @@ html[data-theme="light"] .d-card{box-shadow:0 6px 20px rgba(15,23,42,.06)}
 .lg2 .lg-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--camel1),var(--camel2));color:#0a1830;font-weight:800;font-size:15px;flex:none}
 @media(max-width:600px){.d-tbl.stack thead{display:none}.d-tbl.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.d-tbl.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.d-tbl.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--dim2)}.d-tbl.stack td:empty{display:none}.d-k b{font-size:28px}}
 
+/* Портфолио */
+.pf-hero{display:flex;gap:26px;align-items:flex-start;padding:30px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(900px 300px at 0% 0%,rgba(240,180,41,.13),transparent 60%),radial-gradient(700px 300px at 100% 0%,rgba(91,108,240,.16),transparent 60%),var(--panel)}
+.pf-ava{flex:0 0 96px;height:96px;border-radius:24px;background:linear-gradient(135deg,#f0b429,#e0861a);color:#1b1300;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:-1px;box-shadow:0 12px 30px rgba(240,180,41,.25)}
+.pf-kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f0b429;font-weight:700}
+.pf-hero h1{margin:6px 0 4px;font-size:40px;letter-spacing:-1px;line-height:1.1}
+.pf-role{margin:0;font-size:17px;color:var(--txt)}
+.pf-lead{margin:14px 0 0;max-width:880px;font-size:15.5px;line-height:1.6;color:var(--dim)}.pf-lead b{color:var(--txt)}
+.pf-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pf-cta .d-btn{text-decoration:none}
+.pf-kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0 6px}
+.pf-kpi div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+.pf-kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pf-kpi span{display:block;margin-top:4px;font-size:12.5px;color:var(--dim2);line-height:1.35}
+.pf-sec{margin:30px 0 14px}.pf-sec h2{margin:0;font-size:26px;letter-spacing:-.5px}.pf-sec p{margin:6px 0 0;color:var(--dim);max-width:900px;line-height:1.55}
+.pf-val{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pf-val .d-card{margin:0}.pf-val i{display:block;width:34px;height:4px;border-radius:4px;margin-bottom:12px}.pf-val h3{margin:0 0 6px;font-size:16px}.pf-val p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.5}
+.pf-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pf-card{margin:0;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--pc);transition:transform .15s,box-shadow .15s}
+.pf-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.pf-ch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim2)}.pf-ch i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+.pf-card h3{margin:0;font-size:17px}
+.pf-card dl{margin:0;display:grid;gap:8px;font-size:13.5px;line-height:1.5}.pf-card dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim2)}.pf-card dd{margin:2px 0 0;color:var(--dim)}
+.pf-res dd{color:var(--txt)!important;font-weight:500}
+.pf-tags{display:flex;flex-wrap:wrap;gap:5px}.pf-tags span{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--panel4,rgba(255,255,255,.06));color:var(--dim)}
+.pf-card .d-btn{margin-top:auto;align-self:start;text-decoration:none}.pf-na{margin-top:auto;font-size:12.5px;color:var(--dim2)}
+.pf-tl{border-left:2px solid var(--line);margin-left:6px;padding-left:18px}.pf-tli{position:relative;padding:10px 0}.pf-tli::before{content:'';position:absolute;left:-25px;top:16px;width:12px;height:12px;border-radius:50%;background:#f0b429;border:3px solid var(--panel)}
+.pf-tli ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--dim)}
+.pf-end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px;padding:26px 30px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,108,240,.18),rgba(240,180,41,.10)),var(--panel)}
+.pf-end h2{margin:0;font-size:22px}.pf-end p{margin:6px 0 0;color:var(--dim)}.pf-end .pf-cta{margin:0}
+@media(max-width:1300px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.pf-val{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pf-hero{flex-direction:column;padding:20px}.pf-hero h1{font-size:30px}.pf-grid,.pf-val{grid-template-columns:1fr}.pf-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+a.d-btn{display:inline-flex;align-items:center;text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -1701,18 +1734,69 @@ function bContacts(){const q=$('#cq');q.oninput=()=>{cq=q.value;render();const n
 
 function vGuides(){return head('Инструкции','Раздел готовится.')+`<div class="d-card d-dim">Здесь будут инструкции для сотрудников: как подключиться к Wi-Fi, отправить файл, установить приложение.</div>`}
 
-function vSettings(){return head('Настройки','Оформление портала. Выбор сохраняется в этом браузере.')+
- `<div class="d-card"><h3>Тема</h3><div class="d-seg" id="thm">${[['dark','Тёмная'],['light','Светлая'],['auto','Как в системе']].map(([k,t])=>`<button data-m="${k}" class="${window.hubTheme&&hubTheme.get()===k?'on':''}">${t}</button>`).join('')}</div></div>`}
-function bSettings(){view.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{hubTheme.set(b.dataset.m);render()})}
-
-const PROJ=[['about','Единый портал и мониторинг','Сбои замечали со слов пользователей; каждая система открывалась отдельно, со своим входом.','Портал с входом по доменной учётной записи, сводка на главной, лента инцидентов, уведомления.','Одна точка входа для ИТ и сотрудников, о проблеме ИТ узнаёт раньше пользователя.'],
- ['video/','Мониторинг видеонаблюдения','Неработающая камера обнаруживалась, когда запись уже была нужна.','Опрос камер и регистраторов, состояние по объектам, глубина архива, уведомления.','Состояние всех камер на одном экране, пропажа видна сразу.'],
- ['backups','Центр резервного копирования','Задания копирования работали «молча»: сбой мог висеть неделями.','Сводка заданий, история по дням, заполненность хранилищ, предупреждения.','Каждое утро понятно, что скопировалось, а что нет.'],
- ['access','Матрица доступов','На вопрос «кто имеет доступ к папке?» отвечали вручную.','Сбор прав с хранилищ и групп домена в одну таблицу, подсветка прав в обход групп.','Аудит доступа за минуты вместо часов.'],
- ['reestr','Реестр ИТ и адресная книга','Учёт ПК в таблицах, контакты — в разных списках.','Реестр техники с инвентаризацией, адресная книга из каталога домена с ролью редактора.','Актуальные данные о ПК и сотрудниках в одном месте.'],
- ['files','«Мои файлы»: передача с проверкой','Файлы с производства шли через флешки и личные мессенджеры.','Приложение и раздел портала: отправка, проверка службой безопасности, одобрение по одному или пачкой.','Прозрачный и контролируемый путь файлов внутрь сети.'],
- ['about','Приложения IT HUB для Windows и Android','Портал в браузере терялся среди вкладок, уведомлений не было.','Собственное приложение: вкладки разделов, уведомления, подписанные автообновления с тестовым каналом.','Портал всегда под рукой, ИТ получает уведомления на ПК и телефон.'],
- ['keyward','Пароли, сеть и инфраструктура','Пароли от оборудования хранились в файлах.','Менеджер паролей с журналом; кластер виртуализации, VPN, сеть, телефония.','Доступы под контролем, инфраструктура задокументирована.']];
+const GO='<svg class="i s go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const MP=(()=>{try{return Object.assign({heads:true,noacc:false,badges:true,compact:false},JSON.parse(localStorage.getItem('demo-menu-prefs')||'{}'))}catch(e){return{heads:true,noacc:false,badges:true,compact:false}}})();
+const DEVS=[['PC-0412','Компьютер · Windows 11 · IT HUB 0.8.9',true,'сейчас'],['PC-0377','Компьютер · Windows 10 · IT HUB 0.8.9',true,'вчера'],['Телефон Демо','Android 15 · вход по пин-коду',false,'3 дн. назад']];
+function vSettings(){const sw=k=>`<input class="set-sw" type="checkbox" data-mopt="${k}"${MP[k]?' checked':''}>`;
+ return `<div class="hv-head"><h1>Настройки</h1><span class="hv-ts">Демо-пользователь · demo.admin</span></div>
+<div class="set-grid">
+ <div class="hv-card set"><div class="set-h">Уведомления</div>
+  <a class="set-r" href="#" data-sd="sev"><div><b>Сообщать о новых инцидентах</b><span>Только о серьёзных: высокие и чрезвычайные</span></div>${GO}</a>
+  <a class="set-r" href="#" data-sd="cats"><div><b>Категории инцидентов</b><span>Включено 8 из 8</span></div>${GO}</a>
+  <a class="set-r" href="#" data-sd="dev"><div><b>Устройства для уведомлений</b><span>${DEVS.filter(x=>x[2]).map(x=>x[0]).join(', ')}</span></div>${GO}</a></div>
+ <div class="hv-card set"><div class="set-h">Оформление</div>
+  <div class="set-r"><div><b>Тема</b><span>Действует на весь портал в этом браузере</span></div>
+   <div class="set-seg" id="setThm" role="group" aria-label="Тема оформления"><button type="button" data-thm="light">Светлая</button><button type="button" data-thm="dark">Тёмная</button><button type="button" data-thm="auto">Как в системе</button></div></div>
+  <label class="set-r set-pin"><div><b>Боковое меню закреплено</b><span>Иначе меню открывается кнопкой в шапке</span></div><input class="set-sw" type="checkbox" id="setPin"></label></div>
+ <div class="hv-card set" id="setMenu"><div class="set-h">Меню</div>
+  <div class="set-r"><div><b>Порядок и видимость разделов</b><span>Перетаскивайте прямо в меню — «Настроить меню» внизу слева</span></div><button type="button" class="set-btn" id="setMenuEdit">Настроить</button></div>
+  <label class="set-r set-pin"><div><b>Группы в меню</b><span>Заголовки «ИТ-разделы», «Сотруднику», «Справочники»; выкл. — сплошной список</span></div>${sw('heads')}</label>
+  <label class="set-r set-pin"><div><b>Скрывать разделы без доступа</b><span>Иначе они видны в меню с замком</span></div>${sw('noacc')}</label>
+  <label class="set-r set-pin"><div><b>Счётчики у пунктов</b><span>Красный кружок у «Документооборота»</span></div>${sw('badges')}</label>
+  <label class="set-r set-pin"><div><b>Компактное меню</b><span>Только значки, подпись — при наведении (на компьютере)</span></div>${sw('compact')}</label>
+  <div class="set-r"><div><b>Одинаково на всех устройствах</b><span>Хранится в вашем профиле: браузер, IT HUB на компьютере и телефоне</span></div><span class="set-n">вкл.</span></div>
+  <div class="set-r"><div><b>Сбросить меню</b><span>Порядок, скрытые пункты и вид — как по умолчанию</span></div><button type="button" class="set-btn" id="setMenuReset">Сбросить</button></div></div>
+ <div class="hv-card set"><div class="set-h">Устройства и вход</div>
+  <a class="set-r" href="#" data-sd="dev"><div><b>Мои устройства</b><span>Подключено: ${DEVS.length} · телефоны со входом по пин-коду и компьютеры</span></div>${GO}</a>
+  <div class="set-r"><div><b>Вход выполнен</b><span>Доменный вход Windows · demo.admin@demo.local</span></div><span class="set-n">сегодня в ${tm(0)}</span></div></div>
+ <div class="hv-card set"><div class="set-h">О портале</div>
+  <div class="set-r"><div><b>demo IT HUB</b><span>demo.local · Отдел ИТ</span></div><span class="set-n">вн. 1000</span></div>
+  <a class="set-r" href="#" data-sd="app"><div><b>Приложение для телефона и Windows</b><span>Скачать и установить</span></div>${GO}</a></div>
+</div>`}
+function toast(t){let e=document.getElementById('dToastG');if(!e){e=document.createElement('div');e.id='dToastG';e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel,#1b2233);color:inherit;border:1px solid var(--line,#2a3447);border-radius:10px;padding:10px 18px;z-index:99;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function applyMenuPrefs(){const s=$('#side');if(!s)return;s.querySelectorAll('.navg').forEach(e=>e.style.display=MP.heads?'':'none');
+ document.querySelectorAll('.edocnt').forEach(e=>e.style.display=MP.badges?'':'none');document.documentElement.classList.toggle('demo-compact',!!MP.compact)}
+function bSettings(){
+ const seg=$('#setThm'),markThm=()=>{const m=window.hubTheme?hubTheme.get():'dark';seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.thm===m))};
+ seg.onclick=e=>{const b=e.target.closest('button[data-thm]');if(b&&window.hubTheme){hubTheme.set(b.dataset.thm);markThm()}};markThm();
+ const pin=$('#setPin');pin.checked=document.documentElement.getAttribute('data-sb')==='pin';pin.onchange=()=>{if(window.hubSidebar)hubSidebar(pin.checked?'pin':'off')};
+ view.querySelectorAll('[data-mopt]').forEach(cb=>cb.onchange=()=>{MP[cb.dataset.mopt]=cb.checked;try{localStorage.setItem('demo-menu-prefs',JSON.stringify(MP))}catch(e){}applyMenuPrefs();toast('Сохранено в профиле')});
+ $('#setMenuReset').onclick=()=>{Object.assign(MP,{heads:true,noacc:false,badges:true,compact:false});try{localStorage.removeItem('demo-menu-prefs')}catch(e){}applyMenuPrefs();render();toast('Меню сброшено')};
+ $('#setMenuEdit').onclick=()=>toast('На демо-стенде порядок меню не меняется');
+ const SEV=[[2,'Обо всех: от предупреждений и выше'],[3,'О важных: от средней важности и выше'],[4,'Только о серьёзных: высокие и чрезвычайные'],[5,'Только о чрезвычайных']];
+ const CATS=['Видеонаблюдение','Резервное копирование','Сеть','Серверы','Хранилища','IP-телефония','Доступы и безопасность','Сертификаты и лицензии'];
+ const D={sev:`<h2>Уведомления об инцидентах</h2><p class="d-dim">С какой важности приходят уведомления в приложение IT HUB.</p>${SEV.map(([k,t])=>`<label style="display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><input type="radio" name="sev"${k===4?' checked':''}> ${t}</label>`).join('')}`,
+  cats:`<h2>Категории инцидентов</h2><p class="d-dim">Какие системы присылают уведомления.</p>${CATS.map(c=>`<label style="display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><input type="checkbox" checked> ${c}</label>`).join('')}`,
+  dev:`<h2>Мои устройства</h2><p class="d-dim">Компьютеры и телефоны с приложением IT HUB.</p><table class="d-tbl"><tbody>${DEVS.map(x=>`<tr><td><b>${x[0]}</b><br><span class="d-dim">${x[1]}</span></td><td>${x[2]?pill('ok','уведомления вкл.'):pill('dim','уведомления выкл.')}<br><span class="d-dim">${x[3]}</span></td></tr>`).join('')}</tbody></table>`,
+  app:`<h2>Приложение IT HUB</h2><p class="d-dim">Нативная оболочка портала: отдельное окно, вход, уведомления об инцидентах.</p><dl class="d-kv"><dt>Windows</dt><dd>Tauri (Rust) · установщик MSI · автообновление</dd><dt>Android</dt><dd>Kotlin · вход по пин-коду · push-уведомления</dd><dt>Версия</dt><dd>0.8.9</dd></dl><p class="d-dim">На демо-стенде установщики не выкладываются.</p>`};
+ view.querySelectorAll('[data-sd]').forEach(a=>a.onclick=e=>{e.preventDefault();openDrawer(D[a.dataset.sd])})}
+const PCAT=[['all','Все проекты'],['mon','Мониторинг'],['sec','Безопасность и доступы'],['ref','Учёт и справочники'],['biz','Сервисы для бизнеса'],['app','Приложения']];
+const PROJ=[
+ {c:'mon',l:'#home',col:'#f0b429',t:'Единый ИТ-портал',a:'Сбои замечали со слов пользователей; каждая система открывалась отдельно, со своим входом.',b:'Портал с входом по доменной учётной записи: сводка на главной, лента инцидентов, уведомления, меню по ролям.',r:'Одна точка входа для ИТ и сотрудников; о проблеме ИТ узнаёт раньше пользователя.',s:['PHP','Linux','AD/LDAP','Zabbix API']},
+ {c:'mon',l:'video/',col:'#57a2ff',t:'Мониторинг видеонаблюдения',a:'Неработающая камера обнаруживалась, когда запись уже была нужна.',b:'Опрос 360+ камер и регистраторов, карта объекта, события и статистика доступности, отчёты.',r:'Состояние всех камер на одном экране, пропажа видна сразу, доступность ~99 %.',s:['Zabbix','PHP','Python','ApexCharts']},
+ {c:'mon',l:'backups/',col:'#2fd08a',t:'Центр резервного копирования',a:'Задания копирования работали «молча»: сбой мог висеть неделями.',b:'Сводка заданий, история по дням, заполненность хранилищ, расписание, роли, предупреждения.',r:'Каждое утро видно, что скопировалось, а что нет; сбой — инцидент, а не сюрприз.',s:['PowerShell','PHP','Bash','NAS/СХД']},
+ {c:'mon',l:'net/',col:'#38bdf8',t:'Мониторинг сети',a:'Отказ коммутатора или точки доступа находили по звонкам из цеха.',b:'Сбор состояния устройств с контроллера Omada в Zabbix, раздел «Сеть» с историей и проблемами.',r:'Видно, какой участок сети упал, ещё до звонков.',s:['TP-Link Omada','Zabbix','Python']},
+ {c:'mon',l:'notify.html',col:'#f0575c',t:'Инциденты и уведомления',a:'Сообщения о сбоях терялись в почте и чатах.',b:'Единая лента инцидентов из всех систем, важность, категории, подписка по устройствам, push в приложение.',r:'Нужный человек узнаёт о сбое за секунды и только о том, что важно ему.',s:['Zabbix','PHP','Push']},
+ {c:'sec',l:'access/',col:'#a78bfa',t:'Матрица доступов',a:'На вопрос «кто имеет доступ к папке?» отвечали вручную.',b:'Сбор прав с хранилищ и групп домена в одну таблицу, подсветка прав в обход групп, журнал изменений.',r:'Аудит доступа за минуты вместо часов.',s:['AD','PowerShell','PHP']},
+ {c:'sec',l:'keyward/',col:'#7c5cfc',t:'Менеджер паролей Keyward',a:'Пароли от оборудования хранились в файлах и у отдельных людей.',b:'Хранилище с шифрованием, ролями по категориям, историей паролей, архивом, журналом и проверкой стойкости.',r:'Доступы под контролем: кто, когда и какой пароль смотрел.',s:['React','Node.js','PostgreSQL','AES-256-GCM']},
+ {c:'sec',l:'files/',col:'#c084fc',t:'«Мои файлы»: передача с проверкой',a:'Файлы с производства шли через флешки и личные мессенджеры.',b:'Отправка с телефона и ПК, проверка службой безопасности, одобрение по одному или пачкой.',r:'Прозрачный и контролируемый обмен файлами без флешек.',s:['PHP','SQLite','Android']},
+ {c:'ref',l:'reestr/',col:'#f97316',t:'Реестр ИТ',a:'Учёт ПК и IP-адресов вёлся в таблицах и быстро устаревал.',b:'Реестр техники и адресов с автоматической инвентаризацией, сверкой с доменом и пингом.',r:'Кто за каким ПК, какое железо, какой адрес свободен — в одном месте.',s:['AD','PowerShell','PHP']},
+ {c:'ref',l:'contacts/',col:'#fbbf24',t:'Адресная книга',a:'Контакты сотрудников были в разных списках и устаревали.',b:'Справочник из каталога домена, правки через редактора с журналом, фото и подразделения.',r:'Актуальные контакты для всех, включая телефоны и приложение.',s:['AD/LDAP','PHP']},
+ {c:'ref',l:'phone/',col:'#22d3ee',t:'IP-телефония',a:'Номера, аппараты и кнопки быстрого набора не сверялись между собой.',b:'Реестр номеров из АТС и домена, телефонные книги, сверка кнопок быстрого набора, отчёты.',r:'Расхождения в номерах и кнопках видны сразу.',s:['Yeastar','Yealink','AD']},
+ {c:'biz',l:'edo/',col:'#3fb6a0',t:'Электронный документооборот',a:'Входящие и исходящие письма регистрировались в журнале, сроки контролировались вручную.',b:'Сайт канцелярии: регистрация, резолюции, исполнение, согласование исходящих, архив, поиск, роли из домена.',r:'Документ не теряется, сроки и просрочки видны, счётчик — прямо в портале.',s:['Django','PostgreSQL','Celery','Docker','Kerberos']},
+ {c:'biz',l:'',col:'#94a3b8',t:'Табло дислокации вагонов',a:'Отдел логистики собирал положение вагонов вручную из выгрузок.',b:'Табло на ТВ в зале: откуда, где сейчас, куда, сколько км и последняя операция; данные — из Excel-выгрузки.',r:'Логисты видят картину по вагонам на большом экране без ручной сводки.',s:['Python','Excel','ТВ-табло']},
+ {c:'app',l:'#apps',col:'#f0b429',t:'Приложения IT HUB для Windows и Android',a:'Портал в браузере терялся среди вкладок, уведомлений не было.',b:'Своё приложение: вкладки разделов, push об инцидентах, вход по пин-коду на телефоне, подписанные обновления с тестовым каналом.',r:'Портал всегда под рукой, инциденты приходят сразу.',s:['Rust','Tauri','Kotlin','Android']}];
+let pcat='all';
 const STACK=['Linux','Windows Server и AD','Zabbix','PHP','Python','Bash','PowerShell','Hyper-V','WireGuard','Rust и Tauri','Kotlin и Android','Git'];
 let tabI=0;const TABS=[['Главная','Сводка: камеры на связи, резервные копии за неделю, события за сутки.'],['Видеонаблюдение','Раздел портала в отдельной вкладке приложения, цвет панели — под раздел.'],['Резервное копирование','Задания и хранилища; инцидент приходит уведомлением, даже если окно свёрнуто.'],['Контакты','Адресная книга; «+» открывает любой раздел в новой вкладке.']];
 const CV={exp:[['2022 — н. в.','Начальник отдела ИТ','Промышленное предприятие (производство)',['Полное управление ИТ-инфраструктурой предприятия','Отказоустойчивые кластеры Hyper-V, СХД','Корпоративная сеть TP-Link Omada, ВОЛС для новых объектов','IP-телефония Yeastar S300, мониторинг Zabbix','Модернизация серверной: СКС, кабель-менеджмент, инженерная инфраструктура','Политика ИБ: VPN-доступ, блокировка RDP, контроль USB, фильтрация трафика','Собственный ИТ-портал и приложения IT HUB — этот стенд']],
@@ -1720,24 +1804,40 @@ const CV={exp:[['2022 — н. в.','Начальник отдела ИТ','Пр�
  ['2012 — 2017','Главный специалист отдела ИТ','Коммерческий банк',['Внедрение и поддержка системы ДБО','Администрирование сетевого и серверного оборудования']],
  ['2007 — 2012','Старший техник-эксперт','Сеть компьютерных магазинов',['Диагностика и ремонт техники','Администрирование локальных сетей торговых точек']]],
  skills:['ИТ-инфраструктура enterprise-уровня','Кластеры Hyper-V, виртуализация, миграции','СХД: Dell PowerVault, HPE MSA, Synology','Резервное копирование','LAN/WAN, VLAN, VPN','Проектирование и внедрение ВОЛС','Мониторинг Zabbix','Информационная безопасность','Управление ИТ-отделом, подрядчиками, бюджетом','Внедрение 1С:WMS, ERP, интеграции']};
-function vAbout(){return `<div class="d-card"><div class="d-hd"><h1>Баранов Константин</h1><p style="color:var(--txt);font-size:16px">IT Director / Head of IT Infrastructure · Алматы / Талдыкорган, Казахстан</p></div>
- <p style="margin:12px 0;color:var(--dim)">ИТ-руководитель с 18-летним опытом построения, модернизации и управления корпоративной ИТ-инфраструктурой в банковском и промышленном секторах: отказоустойчивые системы, виртуализация, сети, информационная безопасность, управление ИТ-подразделением. Проекты полного цикла — от СКС/ВОЛС и серверных до кластеров, мониторинга и восстановления после сбоев.</p>
- <div class="d-tags"><span>+7 701 715 85 56</span><span>KonstantinBaranov.kz@yandex.kz</span><span>Высшее: информационные системы</span><span>Русский — родной, английский — технический</span></div></div>
- <div class="d-grid d-g2" style="align-items:start"><div class="d-card"><h3>Опыт</h3>${CV.exp.map(([y,p,c,l])=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="d-dim" style="font-size:12.5px">${y}</div><b>${p}</b> <span class="d-dim">· ${c}</span><ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--dim)">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
- <div class="d-card"><h3>Ключевые компетенции</h3><div class="d-tags">${CV.skills.map(s=>`<span>${s}</span>`).join('')}</div><h3 style="margin-top:18px">Стек этого стенда</h3><div class="d-tags">${STACK.map(s=>`<span>${s}</span>`).join('')}</div></div></div>`+head('Проекты','Демо-стенд: портал вымышленного предприятия. Оформление — как у рабочего портала, данные выдуманы. Все разделы в меню слева работают.')+
- `<div class="d-card"><h3>Стек</h3><div class="d-tags">${STACK.map(s=>`<span>${s}</span>`).join('')}</div></div>
- <div class="d-grid d-g2">${PROJ.map(([v,t,a,b,c])=>`<div class="d-card d-proj"><h3 style="margin:0">${t}</h3><dl><div><dt>Было</dt><dd>${a}</dd></div><div><dt>Сделал</dt><dd>${b}</dd></div><div><dt>Стало</dt><dd>${c}</dd></div></dl>${v!=='about'?`<a class="d-btn" href="${v.endsWith('/')?v:'#'+v}">Открыть раздел</a>`:''}</div>`).join('')}</div>
- <div class="d-hd"><h1 style="font-size:20px">Приложения IT HUB</h1><p>Нативная оболочка над порталом: вход один раз, вкладки разделов, уведомления об инцидентах. Windows — Rust и Tauri, Android — Kotlin. Обновления подписаны и выходят сначала в тестовый канал для ИТ, затем всем.</p></div>
+function vAbout(){const L=PROJ.filter(p=>pcat==='all'||p.c===pcat),cnt=k=>k==='all'?PROJ.length:PROJ.filter(p=>p.c===k).length;
+ return `<div class="pf-hero"><div class="pf-ava">КБ</div><div style="min-width:0"><div class="pf-kick">Портфолио · ИТ-руководитель</div><h1>Баранов Константин</h1>
+ <p class="pf-role">IT Director / Head of IT Infrastructure · Алматы / Талдыкорган, Казахстан</p>
+ <p class="pf-lead">18 лет строю и развиваю корпоративную ИТ-инфраструктуру в банковском и промышленном секторах. Не только поддерживаю — <b>создаю собственные системы</b>, которые делают ИТ прозрачным для руководства: мониторинг, резервное копирование, доступы, учёт, документооборот и приложения.</p>
+ <div class="pf-cta"><a class="d-btn" href="tel:+77017158556">+7 701 715 85 56</a><a class="d-btn g" href="mailto:KonstantinBaranov.kz@yandex.kz">KonstantinBaranov.kz@yandex.kz</a><a class="d-btn g" href="#pf-projects" data-scroll>Смотреть проекты ↓</a></div></div></div>
+ <div class="pf-kpi">${[['18 лет','в ИТ, из них 10+ — руководство'],[PROJ.length,'собственных систем на одном портале'],['360+','камер под мониторингом'],['~100','заданий резервного копирования'],['790+','устройств и адресов в реестре'],['2','приложения: Windows и Android']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
+ <div class="pf-sec"><h2>Чем полезен компании</h2></div>
+ <div class="pf-val">${[['#2fd08a','Инфраструктура без простоев','Отказоустойчивые кластеры Hyper-V, СХД, резервное копирование с проверкой, мониторинг всего, что может упасть.'],['#57a2ff','Прозрачность для руководства','Состояние ИТ на одном экране: инциденты, копии, доступность, отчёты — без «всё работает, честно».'],['#a78bfa','Безопасность и контроль доступа','Матрица прав, менеджер паролей с журналом, контроль передачи файлов, VPN, политики ИБ.'],['#f0b429','Автоматизация вместо рутины','Собственные инструменты там, где готовые не подходят или дороги: от реестра ИТ до документооборота.']].map(([c,t,p])=>`<div class="d-card"><i style="background:${c}"></i><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>
+ <div class="pf-sec" id="pf-projects"><h2>Проекты</h2><p>Все системы ниже я спроектировал и внедрил на действующем предприятии. Здесь они показаны на демо-стенде: оформление и логика — как в рабочих системах, данные вымышлены. Нажмите «Открыть демо» — раздел работает.</p></div>
+ <div class="pf-chips">${PCAT.map(([k,t])=>`<button class="d-chip ${k===pcat?'on':''}" data-pc="${k}">${t} · ${cnt(k)}</button>`).join('')}</div>
+ <div class="pf-grid">${L.map(p=>`<div class="d-card pf-card" style="--pc:${p.col}"><div class="pf-ch"><i></i><span>${PCAT.find(x=>x[0]===p.c)[1]}</span></div><h3>${p.t}</h3>
+  <dl><div><dt>Было</dt><dd>${p.a}</dd></div><div><dt>Сделал</dt><dd>${p.b}</dd></div><div class="pf-res"><dt>Результат</dt><dd>${p.r}</dd></div></dl>
+  <div class="pf-tags">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>
+  ${p.l?`<a class="d-btn" href="${p.l}"${p.l==='#apps'?' data-scroll':''}>${p.l==='#apps'?'Смотреть ниже ↓':'Открыть демо →'}</a>`:'<span class="pf-na">Отдельная служба — на стенде не показана</span>'}</div>`).join('')}</div>
+ <div class="pf-sec" id="apps"><h2>Приложения IT HUB</h2><p>Нативная оболочка над порталом: вход один раз, вкладки разделов, уведомления об инцидентах. Windows — Rust и Tauri, Android — Kotlin. Обновления подписаны и выходят сначала в тестовый канал для ИТ, затем всем.</p></div>
  <div class="d-grid d-g2" style="align-items:start"><div class="d-win"><div class="d-tbar">${TABS.map((t,i)=>`<button class="d-tab ${i===tabI?'on':''}" data-t="${i}">${t[0]}</button>`).join('')}<button class="d-tab" aria-label="Новая вкладка">+</button></div><div class="d-wb"><h3 style="margin:0 0 8px">${TABS[tabI][0]}</h3><p class="d-dim" style="margin:0">${TABS[tabI][1]}</p><div class="d-toast"><b>Инцидент</b><br>Omada: шлюз не в сети</div></div></div>
- <div class="d-phone"><div class="d-dim" style="display:flex;justify-content:space-between;font-size:12px"><span>09:41</span><span>IT HUB</span></div><div class="d-card" style="padding:10px;margin-top:10px;border-left:4px solid var(--bad);font-size:12px"><b>Камера 137 — нет связи</b><br><span class="d-dim">14 мин назад</span></div><div class="d-tiles">${[['Видеонаблюдение','#57a2ff'],['Резервное копирование','#2fd08a'],['Сеть','#38bdf8'],['Мои файлы','#a78bfa'],['Адресная книга','#f0b429'],['Реестр','#f0575c']].map(([t,c])=>`<div><i style="background:${c}"></i>${t}</div>`).join('')}</div></div></div>
- <div class="d-card"><h3>Как я работаю</h3><div class="d-steps">${[['Задача и документация','Сначала описание: что меняем, зачем, как откатить. Документация в git: ядро проекта, журнал, грабли.'],['Изменение с резервной копией','Скрипт сам копирует файлы до правки и сверяет контрольную сумму исходника: если файл уже другой — ничего не трогает.'],['Проверка','Синтаксис, прогон на копии, вывод команд — работа не считается сделанной без вывода.'],['Тестовый канал','Приложения сначала обновляются у ИТ, затем одной командой — у всех.'],['Фиксация','Журнал изменений и решения записываются, чтобы ошибка не повторилась.']].map(([t,p])=>`<div class="d-step"><div><b>${t}</b><p>${p}</p></div></div>`).join('')}</div></div>`}
-function bAbout(){view.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tabI=+b.dataset.t;render()})}
+ <div class="d-phone"><div class="d-dim" style="display:flex;justify-content:space-between;font-size:12px"><span>09:41</span><span>IT HUB</span></div><div class="d-card" style="padding:10px;margin-top:10px;border-left:4px solid var(--bad);font-size:12px"><b>КПП-13 — нет связи</b><br><span class="d-dim">14 мин назад</span></div><div class="d-tiles">${[['Видеонаблюдение','#57a2ff'],['Резервное копирование','#2fd08a'],['Сеть','#38bdf8'],['Мои файлы','#a78bfa'],['Адресная книга','#f0b429'],['Реестр','#f0575c']].map(([t,c])=>`<div><i style="background:${c}"></i>${t}</div>`).join('')}</div></div></div>
+ <div class="d-grid d-g2" style="align-items:start;margin-top:22px"><div class="d-card"><h3>Опыт</h3><div class="pf-tl">${CV.exp.map(([y,p,c,l])=>`<div class="pf-tli"><div class="d-dim" style="font-size:12.5px">${y}</div><b>${p}</b> <span class="d-dim">· ${c}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>
+ <div><div class="d-card"><h3>Ключевые компетенции</h3><div class="d-tags">${CV.skills.map(s=>`<span>${s}</span>`).join('')}</div></div>
+ <div class="d-card" style="margin-top:16px"><h3>Технологии в моих проектах</h3><div class="d-tags">${[...STACK,'Django','PostgreSQL','React','Node.js','Docker','TP-Link Omada','Yeastar'].map(s=>`<span>${s}</span>`).join('')}</div></div>
+ <div class="d-card" style="margin-top:16px"><h3>Образование и языки</h3><p class="d-dim" style="margin:0">Высшее: информационные системы.<br>Русский — родной, английский — технический.</p></div></div></div>
+ <div class="d-card" style="margin-top:16px"><h3>Как я работаю</h3><div class="d-steps">${[['Задача и документация','Сначала описание: что меняем, зачем, как откатить. Документация в git: ядро проекта, журнал, грабли.'],['Изменение с резервной копией','Скрипт сам копирует файлы до правки и сверяет контрольную сумму исходника: если файл уже другой — ничего не трогает.'],['Проверка','Синтаксис, прогон на копии, вывод команд — работа не считается сделанной без вывода.'],['Тестовый канал','Приложения сначала обновляются у ИТ, затем одной командой — у всех.'],['Фиксация','Журнал изменений и решения записываются, чтобы ошибка не повторилась.']].map(([t,p])=>`<div class="d-step"><div><b>${t}</b><p>${p}</p></div></div>`).join('')}</div></div>
+ <div class="pf-end"><div><h2>Готов обсудить задачи вашей компании</h2><p>Руководство ИТ, построение инфраструктуры, внедрение мониторинга и собственных систем.</p></div><div class="pf-cta"><a class="d-btn" href="tel:+77017158556">Позвонить</a><a class="d-btn g" href="mailto:KonstantinBaranov.kz@yandex.kz">Написать на почту</a></div></div>`}
+function bAbout(){view.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tabI=+b.dataset.t;render()});
+ view.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{pcat=b.dataset.pc;const y=window.scrollY;render();window.scrollTo(0,y)});
+ view.querySelectorAll('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+ view.querySelectorAll('.pf-card a[href="#home"]').forEach(a=>a.onclick=e=>{e.preventDefault();location.hash='';location.reload()})}
 
 /* ===== Маршрутизация: адрес вида #video ===== */
+try{setTimeout(applyMenuPrefs,0)}catch(e){}
 const R={video:[vVideo,bVideo],backups:[vBackups],keyward:[vPw,bPw],net:[vNet],access:[vAccess,bAccess],phone:[vPhone],notify:[vNotify],files:[vFiles,bFiles],edo:[vEdo,bEdo],reestr:[vReestr,bReestr],contacts:[vContacts,bContacts],guides:[vGuides],settings:[vSettings,bSettings],about:[vAbout,bAbout]};
 let cur='home';
 function render(){if(cur==='home')return;const r=R[cur];view.innerHTML=r[0]();if(r[1])r[1]()}
-const REAL={video:'video/',backups:'backups/',net:'net/',access:'access/',phone:'phone/',notify:'notify.html',files:'files/',reestr:'reestr/',contacts:'contacts/',edo:'edo/'};
+const REAL={video:'video/',backups:'backups/',net:'net/',access:'access/',phone:'phone/',notify:'notify.html',files:'files/',reestr:'reestr/',contacts:'contacts/',edo:'edo/',keyward:'keyward/'};
 function go(){const h=location.hash.slice(1);if(REAL[h]){location.replace(REAL[h]);return;}cur=R[h]?h:'home';home.hidden=cur!=='home';view.hidden=cur==='home';
  document.querySelectorAll('#side .nav').forEach(a=>a.classList.toggle('on',(a.dataset.id||'home')===cur));
  $('#side').classList.remove('open');$('#scrim').classList.remove('on');drw.classList.remove('open');render();window.scrollTo(0,0)}
