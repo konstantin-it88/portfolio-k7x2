@@ -420,10 +420,10 @@ function renderOverview() {
   const total = allHosts.length;
   const pct = total ? Math.round(ok / total * 100) : 0;
 
-  // --- KPI с яркими иконками ---
+  // --- MTI с яркими иконками ---
   renderOvStatus(ok, fail, run, catFail, total);   // строка статуса вместо плиток (OVERVIEW-STATUS v1)
 
-  // --- Итог снимка ушёл в шестую плитку KPI (02.09.2026): панель
+  // --- Итог снимка ушёл в шестую плитку MTI (02.09.2026): панель
   // «Последние копии» на две трети была пустой. ---
   // renderOvKpiWritten(); — итог записи теперь в строке статуса (OVERVIEW-STATUS v1)
 
@@ -2673,7 +2673,7 @@ async function plBuildCombinedLog(batchKey) {
     }
     // Имя задания: своего названия у заданий нет (при создании ставится имя
     // плана), поэтому в шапке шестнадцать раз подряд стояло «FILESERVER46».
-    // Берём последний сегмент источника - «Коммерческий департамент» говорит
+    // Берём последний сегмент источника - «Департамент Альтаир» говорит
     // оператору сразу, о каком задании речь.
     const name = plRunTitle(r);
     // «файлов: 0» читалось как «ничего не скопировалось, что-то не так», хотя ноль
@@ -3433,7 +3433,7 @@ function plJobRowHtml(uid, job) {
     + '<div class="pl-job-card-head"><span class="pl-job-card-title">Задание</span>'
     + '<button type="button" class="pl-job-remove" onclick="plRemoveJobRow(\'' + uid + '\')" aria-label="Удалить задание"><i class="ti ti-trash" aria-hidden="true"></i></button></div>'
     + '<div class="pl-form-row">'
-    + '<div><label>Источник (откуда)</label><input type="text" id="plSrc_' + uid + '" value="' + plEsc(src) + '" placeholder="\\\\FILESERVER44\\Склад №2"></div>'
+    + '<div><label>Источник (откуда)</label><input type="text" id="plSrc_' + uid + '" value="' + plEsc(src) + '" placeholder="\\\\FILESERVER44\\Производство Гамма 2"></div>'
     + '<div><label>Назначение (куда)</label><input type="text" id="plDst_' + uid + '" value="' + plEsc(dst) + '" placeholder="\\\\BACKUP\\Backup\\44\\Основное"></div>'
     + '</div>'
     + '<div><label>Режим</label>'
@@ -3797,9 +3797,9 @@ async function renderOvRobo() {
   box.innerHTML = html;
 }
 
-// ===== Обзор: шестая KPI-плитка «Записано» =====
+// ===== Обзор: шестая MTI-плитка «Записано» =====
 // Раньше эти четыре числа занимали целую панель «Последние копии», в которой
-// две трети площади было пусто. В строке KPI они стоят на своём месте: это
+// две трети площади было пусто. В строке MTI они стоят на своём месте: это
 // такой же итог снимка, как «Успешно» или «Ошибки».
 function renderOvKpiWritten() {
   var box = document.getElementById('ovKpis');
@@ -3831,7 +3831,7 @@ function renderOvKpiWritten() {
 // ===== Обзор: полоса оповещений =====
 // Вместо двух постоянных панелей («Всё в норме» + «Активные оповещения»),
 // которые в нормальном состоянии занимали пол-экрана и не сообщали ничего
-// сверх нулей в KPI. Полосы нет, когда проблем нет.
+// сверх нулей в MTI. Полосы нет, когда проблем нет.
 // ERR-UI-V1: причина ошибки бэкапа (acronis_error от монитора 7.1.10, по-русски) — в уведомлениях, полосе Обзора и Истории.
 function errEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function errShort(e) {
@@ -3867,7 +3867,7 @@ function renderOvAlertBar() {
 
 // ===== Исключения задания: человеческий ввод <-> аргументы robocopy =====
 // Служба подставляет значение в /XD и /XF как есть, поэтому каждый путь
-// обязан быть в кавычках: в них бывают пробелы («Коммерческий департамент»).
+// обязан быть в кавычках: в них бывают пробелы («Департамент Альтаир»).
 // Оператору кавычки печатать не нужно — форма ставит и снимает их сама,
 // а несколько значений разделяются точкой с запятой (пробел разделителем
 // быть не может ровно из-за пробелов в путях).

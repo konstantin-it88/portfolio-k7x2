@@ -977,7 +977,7 @@ body.bk-viewer .bk-viewer-note { display: inline-flex; }
 .hist-plan-hint { opacity: .55; font-size: 12px; }
 
 /* Колонка «Задание» в таблице пакета (03.09.2026). Имя обрезаем: названия вроде
-   «Департамент права и безопасности» иначе растягивают таблицу и вытесняют
+   «Департамент Каскад» иначе растягивают таблицу и вытесняют
    «Замечание», которое оператору нужнее. Полное имя - в подсказке. */
 .plb-th-job { text-align: left; }
 .plb-job-cell { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -576,7 +576,7 @@
     var ak = t.closest('[data-ack]'); if (ak && r2) { var on = ak.getAttribute('data-ack') === '1';
       var doAck = function (note) { api('ack', { k: r2.k, on: on ? 1 : 0, note: note || '' }).then(function () { toast(on ? 'Отмечен: проверен, работает' : 'Отметка снята'); return load(true); }).catch(function (er) { toast(er.message); }); };
       if (!on) { doAck(''); return; }
-      ask({ title: 'Проверен, работает', icon: 'i-check', text: esc(r2.fio) + '<br><span class="mut">Снова попадёт в «Проверку» через ' + (D.ack_days || 180) + ' дн.</span>', input: 'Заметка (необязательно): филиал Capital, подрядчик, сверено с отделом кадров…', ok: 'Отметить' }).then(function (v) { if (v === null || v === false) return; doAck(v === true ? '' : v); }); return; }
+      ask({ title: 'Проверен, работает', icon: 'i-check', text: esc(r2.fio) + '<br><span class="mut">Снова попадёт в «Проверку» через ' + (D.ack_days || 180) + ' дн.</span>', input: 'Заметка (необязательно): филиал Подразделение Аврора, подрядчик, сверено с отделом кадров…', ok: 'Отметить' }).then(function (v) { if (v === null || v === false) return; doAck(v === true ? '' : v); }); return; }
     if (t.closest('[data-toarch]') && r2) { ask({ title: 'Перевести в архив?', icon: 'i-arch', danger: true, ok: 'В архив', text: esc(r2.fio) + '<br><span class="mut">Запись пропадёт из книги и Outlook при следующей раздаче, пароль сохранится. Вернуть можно из «Архива».</span>' }).then(function (v) { if (!v) return;
       api('man_flag', { k: r2.k, flag: 'arch' }).then(function () { toast('Переведён в архив'); return load(true); }).catch(function (er) { toast(er.message); }); }); return; }
     if (t.closest('[data-unarch]') && r2) { api('man_flag', { k: r2.k, flag: '' }).then(function () { toast('Возвращён в книгу'); return load(true); }).catch(function (er) { toast(er.message); }); return; }
@@ -623,7 +623,7 @@
     var fld = function (id, t, val, ph, extra) { return '<label class="fl"><span>' + t + '</span><input id="mf-' + id + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '"' + (extra || '') + '></label>'; };
     $('mtitle').textContent = r ? 'Изменить контакт' : 'Новый контакт';
     $('mbody').innerHTML = '<form id="mform" class="mform" autocomplete="off">' +
-      fld('fio', 'ФИО или название *', v.fio, 'Иванов Иван Иванович / Филиал Capital, приёмная', ' required maxlength="120"') +
+      fld('fio', 'ФИО или название *', v.fio, 'Иванов Иван Иванович / Филиал Подразделение Аврора, приёмная', ' required maxlength="120"') +
       fld('title', 'Должность', v.title, '', ' maxlength="120"') +
       fld('dept', 'Подразделение', v.dept, 'можно выбрать из списка', ' list="mf-depts" maxlength="120"') +
       '<datalist id="mf-depts">' + Object.keys(depts).sort(function (a, b) { return a.localeCompare(b, 'ru'); }).map(function (d) { return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>' +
