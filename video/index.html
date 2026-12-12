@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<script src="demo-fetch.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Видеонаблюдение — демо-стенд</title>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<meta name="theme-color" content="#0a1120">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Мониторинг">
+<link rel="apple-touch-icon" href="assets/icon-pwa-192.png">
+<script>/* SB-PIN v2 - состояние меню до отрисовки, чтобы не мигало */
+(function () {
+  try {
+    var v = localStorage.getItem('portal-sidebar');
+    if (v !== 'pin' && v !== 'off') v = (window.innerWidth >= 1200) ? 'pin' : 'off';
+    document.documentElement.setAttribute('data-sb', v);
+  } catch (e) {
+    document.documentElement.setAttribute('data-sb', 'pin');
+  }
+})();</script>
+</head>
+<body>
+
+<div class="layout">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="sidebar">
+    <!-- VIDEO-BKSTYLE-NAV v1 -->
+    <div class="vbk-brand">
+      <div class="vbk-ico"><i class="ti ti-video"></i></div>
+      <div><div class="vbk-title">Видеонаблюдение</div><div class="vbk-sub">Демо-предприятие</div></div>
+    </div>
+    <div class="nav-group">Мониторинг</div>
+    <div class="nav-item active" data-page="overview"><i class="ti ti-home"></i> Обзор</div>
+    <div class="nav-item" data-page="cameras"><i class="ti ti-camera"></i> Видеокамеры</div>
+    <div class="nav-item" data-page="nvr"><i class="ti ti-server-2"></i> Видеорегистраторы</div>
+    <div class="nav-item" data-page="map"><i class="ti ti-map"></i> Карта объекта</div>
+    <div class="nav-group">Аналитика</div>
+    <div class="nav-item" data-page="events"><i class="ti ti-bell"></i> События<span class="nav-badge" id="sidebarEventsBadge" style="display:none;"></span></div>
+    <div class="nav-item" data-page="stats"><i class="ti ti-chart-bar"></i> Статистика</div>
+    <div class="nav-item" data-page="reports"><i class="ti ti-file-text"></i> Отчёты</div>
+        <div class="nav-group">Общее</div>
+    <div class="nav-item" data-page="videoip"><i class="ti ti-network"></i> Реестр IP</div>
+    <div class="nav-item" data-page="settings"><i class="ti ti-settings"></i> Настройки</div>
+    
+    <!-- LOGOUT-BTN v1 -->
+    <a class="nav-logout" href="../" title="Выйти и вернуться на страницу входа" target="_top"><i class="ti ti-logout"></i> Выйти</a>
+
+    <div class="side-footer">
+      <div class="side-block"><b>Система</b><span class="dot"></span>Работает</div>
+      <div class="side-block"><b>Zabbix сервер</b><span class="dot"></span>Подключен</div>
+      <div class="side-updated"><b>Обновлено</b><span id="sidebarUpdated">—</span></div>
+      <div class="side-company">© 2026 Демо-предприятие</div>
+      <div class="side-meta">Отдел ИТ · v2.0.0</div>
+
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="mobile-burger" id="mobileBurger" title="Меню"><i class="ti ti-menu-2"></i></div>
+        <button class="sidebar-toggle sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+        <div>
+          <h1 id="pageTitle">Обзор системы</h1>
+          <p id="pageSubtitle">Общее состояние видеонаблюдения</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="user-chip" id="userChip">
+          <i class="ti ti-user-circle"></i>
+          <span id="userChipName">Демо-пользователь</span>
+          <a href="../" class="user-logout" title="Выйти" target="_top"><i class="ti ti-logout"></i></a>
+        </div>
+        <div class="theme-toggle">
+          <span data-theme-btn="light"><i class="ti ti-sun"></i></span>
+          <span data-theme-btn="dark" class="active"><i class="ti ti-moon"></i></span>
+        </div>
+        <div class="notif-wrap" id="notifWrap">
+          <div class="bell" id="notifBell">
+            <i class="ti ti-bell"></i>
+            <span class="badge" id="notifBadge" style="display:none;">0</span>
+          </div>
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="notif-head">
+              <span>Уведомления</span>
+              <a href="#" data-page="events">Все события</a>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="empty-note">Загрузка...</div>
+            </div>
+            <div class="notif-hint">
+              <b>link flapping</b> — камера пропадала из сети меньше чем на 3 минуты.
+            </div>
+          </div>
+        </div>
+        <div class="updated-block">Последнее обновление<b id="updatedTime">—</b></div>
+        <div class="refresh-btn" id="refreshBtn"><i class="ti ti-refresh"></i></div>
+      </div>
+    </div>
+
+    <div id="page-overview">
+
+    <div class="ovst-v" id="ovStatus"><span class="ovs-muted">Загрузка состояния…</span></div><!-- OV-STATUS v1 -->
+    <div class="kpi-grid kpi-grid-5">
+      <div class="card kpi kpi-vs">
+        <div class="label">Видеосерверы <span class="kpi-icon"><i class="ti ti-server"></i></span></div>
+        <div class="vs-list" id="vsList"><div class="vs-loading">—</div></div>
+      </div>
+
+      <div class="card kpi">
+        <div class="label">Всего видеокамер <span class="kpi-icon"><i class="ti ti-video"></i></span></div>
+        <div class="value" id="kpiTotal">—</div>
+        <div class="sub">Все зарегистрированные видеокамеры</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="label">Доступные <span class="kpi-icon"><i class="ti ti-circle-check"></i></span></div>
+        <div class="value-row"><div class="value green" id="kpiUp">—</div><span class="kpi-trend up" id="kpiUpTrend"></span></div>
+        <div class="sub" id="kpiUpSub">—</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill" id="kpiUpBar" style="background:var(--green)"></div></div>
+      </div>
+
+      <div class="card kpi">
+        <div class="label">Недоступные <span class="kpi-icon"><i class="ti ti-alert-circle"></i></span></div>
+        <div class="value-row"><div class="value red" id="kpiDown">—</div><span class="kpi-trend down" id="kpiDownTrend"></span></div>
+        <div class="sub" id="kpiDownSub">—</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill" id="kpiDownBar" style="background:var(--red)"></div></div>
+      </div>
+
+      <div class="card kpi">
+        <div class="label">Среднее время простоя <span class="kpi-icon"><i class="ti ti-clock"></i></span></div>
+        <div class="value orange" id="kpiAvgDown">—</div>
+        <div class="sub">По текущим недоступным видеокамерам</div>
+      </div>
+
+    </div>
+
+    <div class="row2">
+
+      <div class="card">
+        <div class="panel-head">Общая доступность</div>
+        <div class="donut-wrap">
+          <div id="donutChart" style="width:100%;"></div>
+          <div class="legend">
+            <div class="legend-row"><span class="legend-dot" style="background:var(--green)"></span>Доступные видеокамеры<b id="legUp">—</b></div>
+            <div class="legend-row"><span class="legend-dot" style="background:var(--red)"></span>Недоступные видеокамеры<b id="legDown">—</b></div>
+            <div class="legend-row"><span class="legend-dot" style="background:var(--blue)"></span>Всего видеокамер<b id="legTotal">—</b></div>
+          </div>
+        </div>
+        <div class="footnote"><i class="ti ti-refresh"></i> Данные обновляются каждые 30 секунд</div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <span>Доступность за период</span>
+          <div class="periods" id="trendPeriods">
+            <div class="pbtn" data-period="day">День</div>
+            <div class="pbtn" data-period="week">Неделя</div>
+            <div class="pbtn active" data-period="month">Месяц</div>
+            <div class="pbtn" data-period="year">Год</div>
+          </div>
+        </div>
+        <div id="trendChart" class="trend-svg"></div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head" id="statsPanelTitle">Статистика за месяц</div>
+        <div class="stat-block"><div class="num blue" id="statAvailability">—</div><div class="lbl">Средняя за месяц</div></div>
+        <div class="stat-block"><div class="num orange" id="statIncidents">—</div><div class="lbl">Инцидентов</div></div>
+        <div class="stat-block"><div class="num" id="statAvgDown">—</div><div class="lbl">Ср. длительность падения</div></div>
+        <div class="stat-block"><div class="num green" id="statMtbf">—</div><div class="lbl">Ср. между сбоями</div></div>
+        <a href="#" class="stat-btn" data-page="stats"><i class="ti ti-chart-line"></i> Подробнее в статистике</a>
+      </div>
+
+    </div>
+
+    <div class="row3">
+      <div class="card">
+        <div class="panel-head sverka-head" id="topHead" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleTopProblems()">
+          <span><i class="ti ti-flame" style="vertical-align:-2px;margin-right:6px;color:var(--orange)"></i>Топ проблемных видеокамер</span>
+          <span style="display:flex;align-items:center;gap:10px;">
+            <span id="topMeta" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+            <i class="ti ti-chevron-down sverka-arrow"></i>
+          </span>
+        </div>
+        <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:8px 0 10px;">За последний месяц — хронические проблемы</div>
+        <div id="topBody" class="sverka-collapsed">
+          <div id="topProblems">
+            <div class="empty-note">Загрузка...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">Состояние видеокамер</div>
+        <div class="filters">
+          <div class="search-input">
+            <i class="ti ti-search"></i>
+            <input type="text" id="search" placeholder="Поиск видеокамеры..." onkeyup="onSearchInput()">
+          </div>
+          <div class="pill active" data-filter="ALL">Все</div>
+          <div class="pill" data-filter="UP"><span class="dot" style="background:var(--green)"></span>Доступные</div>
+          <div class="pill" data-filter="DOWN"><span class="dot" style="background:var(--red)"></span>Недоступные</div>
+          <div class="pill" data-filter="COMMENT"><i class="ti ti-alert-triangle" style="font-size:13px;color:#f0a020"></i>С комментарием</div>
+        </div>
+
+        <div class="cam-head"><div></div><div>Видеокамера</div><div>IP-адрес</div><div>Статус</div><div>Последняя проверка</div><div>Offline / Online</div></div>
+        <div id="camList"></div>
+
+        <div class="cam-pagination">
+            <div class="per-page">
+                Показывать по:
+                <select id="perPage" onchange="onPerPageChange()">
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="all">Все</option>
+                </select>
+            </div>
+            <div class="page-center">
+                <span class="page-info" id="pageInfo"></span>
+                <div class="page-row">
+                    <button class="page-btn" id="prevPageBtn" onclick="changePage(-1)"><i class="ti ti-chevron-left"></i></button>
+                    <span class="page-nums" id="pageNums"></span>
+                    <button class="page-btn" id="nextPageBtn" onclick="changePage(1)"><i class="ti ti-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+
+    </div>
+
+    
+    <div id="page-map" style="display:none;">
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div id="mapCanvasWrap" class="map-canvas-wrap"></div>
+      </div>
+    </div>
+
+    <div id="page-events" style="display:none;">
+
+      <div class="card" id="syncCaption" style="margin-bottom:14px;padding:16px 18px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <i class="ti ti-refresh" style="color:var(--blue);font-size:18px;"></i>
+          <span style="font-weight:600;font-size:14px;color:var(--text);">Автоматическая синхронизация</span>
+          <span style="margin-left:auto;color:var(--green,#5dca8f);font-size:11px;background:rgba(93,202,143,0.12);padding:3px 10px;border-radius:20px;display:flex;align-items:center;gap:5px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green,#5dca8f);display:inline-block;"></span>обновление каждые 2 мин</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;" class="sync-steps">
+          <div style="background:var(--bg,#0d1424);border:1px solid var(--border,#2a3550);border-radius:8px;padding:10px;">
+            <div style="color:var(--blue);font-size:12px;margin-bottom:3px;">① Реестр → Zabbix</div>
+            <div style="color:var(--muted);font-size:11px;line-height:1.4;">добавляет новые рабочие камеры в мониторинг</div>
+          </div>
+          <div style="background:var(--bg,#0d1424);border:1px solid var(--border,#2a3550);border-radius:8px;padding:10px;">
+            <div style="color:var(--green,#5dca8f);font-size:12px;margin-bottom:3px;">② Сверка карточек</div>
+            <div style="color:var(--muted);font-size:11px;line-height:1.4;">находит камеры без фото, профиля или с новым именем</div>
+          </div>
+          <div style="background:var(--bg,#0d1424);border:1px solid var(--border,#2a3550);border-radius:8px;padding:10px;">
+            <div style="color:var(--yellow,#f5c518);font-size:12px;margin-bottom:3px;">③ Карта FPinger</div>
+            <div style="color:var(--muted);font-size:11px;line-height:1.4;">сверяет реестр с картой размещения камер</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border,#2a3550);padding-top:10px;color:var(--muted);font-size:11.5px;">
+          Последняя синхронизация: <span id="syncLastTime" style="color:var(--text);">—</span>
+        </div>
+      </div>
+      <div class="card" id="videoipCheckCard" style="margin-bottom:14px;">
+        <div class="panel-head sverka-head" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleSverka()">
+          <span style="display:flex;align-items:center;gap:9px;">
+            <i class="ti ti-chevron-right sverka-arrow" id="sverkaArrow" style="transition:transform .2s;color:var(--muted);"></i>
+            <span><i class="ti ti-file-search" style="vertical-align:-2px;margin-right:6px;color:var(--blue)"></i>Сверка видеокамер с картой FPinger</span>
+          </span>
+          <span id="videoipCheckMeta" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+        </div>
+        <div id="videoipCheckBody" class="sverka-collapsed"><div class="empty-note">Загрузка...</div></div>
+      </div>
+
+      <div class="card" id="cardsCheckCard" style="margin-bottom:14px;">
+        <div class="panel-head sverka-head" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleCards()">
+          <span style="display:flex;align-items:center;gap:9px;">
+            <i class="ti ti-chevron-right sverka-arrow" id="cardsArrow" style="transition:transform .2s;color:var(--muted);"></i>
+            <span><i class="ti ti-id" style="vertical-align:-2px;margin-right:6px;color:var(--blue)"></i>Сверка карточек видеокамер</span>
+          </span>
+          <span id="cardsCheckMeta" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+        </div>
+        <div id="cardsCheckBody" class="sverka-collapsed"><div class="empty-note">Загрузка...</div></div>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="filters" style="margin-bottom:12px;">
+          <div class="search-input">
+            <i class="ti ti-search"></i>
+            <input type="text" id="eventsSearch" placeholder="Поиск по камере..." onkeyup="onEventsSearchInput()">
+          </div>
+          <div class="pill active" data-events-type="ALL">Все</div>
+          <div class="pill" data-events-type="DOWN"><span class="dot" style="background:var(--red)"></span>Падения</div>
+          <div class="pill" data-events-type="UP"><span class="dot" style="background:var(--green)"></span>Восстановления</div>
+          <div class="pill" id="hideFlapsPill" onclick="toggleHideFlaps()" title="Убрать из ленты краткие сбои (&lt;3 мин) — это сетевой шум, а не аварии"><span class="dot" style="background:var(--orange)"></span>Скрыть link flapping</div>
+        </div>
+        <div class="periods" id="eventsPeriods">
+          <div class="pbtn" data-events-period="day">День</div>
+          <div class="pbtn" data-events-period="week">Неделя</div>
+          <div class="pbtn active" data-events-period="month">Месяц</div>
+          <div class="pbtn" data-events-period="year">Год</div>
+          <div class="pbtn" data-events-period="">Всё время</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hist-head">
+          <div></div><div>Событие</div><div>IP-адрес</div><div>Простой</div><div>Время</div>
+        </div>
+        <div id="eventsHistoryList">
+          <div class="empty-note">Загрузка...</div>
+        </div>
+        <div class="flap-legend">
+          <b>link flapping</b> — камера пропадала из сети меньше чем на 3 минуты. Это сетевой шум, а не авария: в счётчик падений и в статистику не идёт. Если у одной камеры их много — проверьте кабель, питание, порт коммутатора.
+        </div>
+        <div class="cam-pagination">
+            <div class="per-page">
+                Показывать по:
+                <select id="eventsPerPage" onchange="onEventsPerPageChange()">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                    <option value="all">Все</option>
+                </select>
+            </div>
+            <div class="page-center">
+                <span class="page-info" id="eventsPageInfo"></span>
+                <div class="page-row">
+                    <button class="page-btn" id="eventsPrevBtn" onclick="changeEventsPage(-1)"><i class="ti ti-chevron-left"></i></button>
+                    <span class="page-nums" id="eventsPageNums"></span>
+                    <button class="page-btn" id="eventsNextBtn" onclick="changeEventsPage(1)"><i class="ti ti-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="page-cameras" style="display:none;">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="filters" id="camerasFilters">
+          <div class="search-input">
+            <i class="ti ti-search"></i>
+            <input type="text" id="camerasSearchInput" placeholder="Поиск по имени или IP" onkeyup="onCamerasSearch()">
+          </div>
+          <div class="pill active" data-cfilter="all" onclick="setCamerasFilter('all')">Все</div>
+          <div class="pill" data-cfilter="up" onclick="setCamerasFilter('up')"><span class="dot" style="background:var(--green)"></span>Доступные</div>
+          <div class="pill" data-cfilter="down" onclick="setCamerasFilter('down')"><span class="dot" style="background:var(--red)"></span>Недоступные</div>
+          <div class="pill" data-cfilter="comment" onclick="setCamerasFilter('comment')"><i class="ti ti-alert-triangle" style="font-size:13px;color:#f0a020"></i>С комментарием</div>
+          <select id="camerasShopFilter" onchange="onShopFilterChange()" style="background:var(--panel-soft);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:7px 10px;font-size:13px;cursor:pointer;">
+            <option value="">Все подразделения</option>
+          </select>
+          <div id="camerasCount" class="cam-count-chip"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cam-head-page"><div></div><div>Видеокамера</div><div>IP-адрес</div><div>Статус</div><div>Подразделение</div><div></div></div>
+        <div class="stats-scroll" id="camerasList" style="max-height:calc(100vh - 320px);min-height:300px;"><div class="empty-note">Загрузка...</div></div>
+        <div class="cam-pagination">
+            <div class="per-page">
+                Показывать по:
+                <select id="camerasPerPage" onchange="onCamerasPerPage()">
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="all">Все</option>
+                </select>
+            </div>
+            <div class="page-center">
+                <span class="page-info" id="camerasPageInfo"></span>
+                <div class="page-row">
+                    <button class="page-btn" id="camerasPrevBtn" onclick="changeCamerasPage(-1)"><i class="ti ti-chevron-left"></i></button>
+                    <span class="page-nums" id="camerasPageNums"></span>
+                    <button class="page-btn" id="camerasNextBtn" onclick="changeCamerasPage(1)"><i class="ti ti-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно карточки камеры -->
+    <div id="cameraCardModal" class="card-modal" onclick="if(event.target===this)closeCameraCard()">
+      <div class="card-inner">
+        <div id="cameraCardBody"><div class="empty-note">Загрузка...</div></div>
+      </div>
+    </div>
+
+    
+    
+    <div id="page-reports" style="display:none;">
+      <div class="card" style="max-width:760px;">
+        <div class="panel-head"><span><i class="ti ti-file-spreadsheet" style="vertical-align:-2px;margin-right:6px;color:var(--blue)"></i>Отчёт по видеокамерам (Видео IP)</span></div>
+        <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:-4px 0 16px;">Выгрузка таблицы «Видео IP» в Excel с группировкой по регистраторам (256 / 128-1 / 128-2). Колонки: № камеры, IP, состояние, наименование.</div>
+        <a href="#" onclick="return false" class="card-btn primary" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;" download>
+          <i class="ti ti-download"></i> Скачать Excel
+        </a>
+      </div>
+    </div>
+
+    <div id="page-videoip" style="display:none;">
+      <div class="card">
+
+          <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:12px 0 14px;">Видеокамеры, рабочие места и оборудование. Сверка с картой FPinger берёт отсюда видеокамеры со статусом «Рабочее»</div>
+          <div class="stats-kpi-grid" id="viKpiGrid">
+            <div class="stats-kpi kpi-all" style="cursor:pointer;" onclick="viKpiFilter('')"><div class="k-label">Всего записей</div><div class="k-value" id="viKpiTotal">—</div></div>
+            <div class="stats-kpi kpi-work" style="cursor:pointer;" onclick="viKpiFilter('Рабочее')"><div class="k-label">Рабочих</div><div class="k-value" id="viKpiWork" style="color:var(--green);">—</div></div>
+            <div class="stats-kpi kpi-off" style="cursor:pointer;" onclick="viKpiFilter('Не рабочее')"><div class="k-label">Нерабочих</div><div class="k-value" id="viKpiOff" style="color:var(--red);">—</div></div>
+            <div class="stats-kpi"><div class="k-label">На сверку с картой</div><div class="k-value" id="viKpiSync" style="color:var(--blue);">—</div></div>
+          </div>
+          <div id="videoipSummary" class="vi-summary"></div>
+          <div class="vi-reports-grid">
+            <a href="#" onclick="return false" class="vi-report-card" download>
+              <div class="vi-report-top"><span class="vi-report-ico blue"><i class="ti ti-server-2"></i></span><span class="vi-report-title">По регистраторам</span></div>
+              <div class="vi-report-desc">Excel: камеры, сгруппированные по видеорегистраторам</div>
+              <div class="vi-report-dl"><i class="ti ti-download"></i> Скачать</div>
+            </a>
+            <a href="#" onclick="return false" class="vi-report-card" download>
+              <div class="vi-report-top"><span class="vi-report-ico green"><i class="ti ti-users"></i></span><span class="vi-report-title">По пользователям</span></div>
+              <div class="vi-report-desc">Excel: записи, сгруппированные по владельцам</div>
+              <div class="vi-report-dl"><i class="ti ti-download"></i> Скачать</div>
+            </a>
+            <a href="#" onclick="return false" class="vi-report-card" download>
+              <div class="vi-report-top"><span class="vi-report-ico orange"><i class="ti ti-square-plus"></i></span><span class="vi-report-title">Свободные адреса</span></div>
+              <div class="vi-report-desc">Excel: список незанятых IP по сетям</div>
+              <div class="vi-report-dl"><i class="ti ti-download"></i> Скачать</div>
+            </a>
+          </div>
+          <div style="margin:6px 0 4px;">
+            <button class="card-btn vi-add-btn" onclick="openAddCamera()"><i class="ti ti-plus"></i> Добавить камеру</button>
+          </div>
+
+          <div id="addCameraModal" class="flap-modal" onclick="if(event.target===this)closeAddCamera()">
+            <div class="flap-modal-card" style="max-width:480px;">
+              <div class="flap-modal-body" style="padding:0;">
+                <div style="padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;">
+                  <div style="width:34px;height:34px;border-radius:9px;background:rgba(91,108,240,.15);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="ti ti-plus"></i></div>
+                  <div style="font-size:17px;font-weight:600;color:var(--text);">Добавить камеру</div>
+                  <button class="card-btn" style="margin-left:auto;padding:6px 9px;" onclick="closeAddCamera()"><i class="ti ti-x"></i></button>
+                </div>
+                <div style="padding:20px 22px;">
+                  <div class="ac-label">Регистратор <span style="color:var(--blue);">— выберите первым</span></div>
+                  <select id="viNewReg" class="ac-field" onchange="viBuildLists()">
+                    <option value="">Выберите регистратор</option>
+                    <option value="256">256</option>
+                    <option value="128-1">128-1</option>
+                    <option value="128-2">128-2</option>
+                  </select>
+                  <div id="viAddHint" class="vi-add-hint" style="display:none;margin:8px 0 0;"></div>
+                  <div id="acTabsWrap" style="display:none;margin-top:12px;">
+                    <div class="ac-tabs">
+                      <div class="ac-tab active" data-tab="slots" onclick="acSwitchTab('slots')">Освободившиеся слоты · <span id="acSlotsCount">0</span></div>
+                      <div class="ac-tab" data-tab="free" onclick="acSwitchTab('free')">Свободные адреса · <span id="acFreeCount">0</span></div>
+                    </div>
+                    <div id="acListHint" class="ac-list-hint"></div>
+                    <div id="acList" class="ac-list"></div>
+                  </div>
+
+                  <div style="display:flex;gap:10px;margin-top:16px;">
+                    <div style="flex:1;">
+                      <div class="ac-label">IP-адрес</div>
+                      <input type="text" id="viNewIp" class="ac-field mono" placeholder="192.0.0.1" onkeydown="if(event.key==='Enter')viAdd()" onblur="viCheckIp()">
+                    </div>
+                    <div style="width:96px;">
+                      <div class="ac-label">№ камеры</div>
+                      <input type="text" id="viNewNum" class="ac-field" style="text-align:center;" placeholder="№">
+                    </div>
+                  </div>
+                  <div style="text-align:right;margin-top:6px;">
+                    <span onclick="viSuggestIp()" style="font-size:11.5px;color:var(--blue);cursor:pointer;"><i class="ti ti-refresh" style="font-size:12px;"></i> Подобрать свободный IP</span>
+                  </div>
+
+                  <div style="display:flex;gap:10px;margin-top:16px;">
+                    <div style="flex:1;">
+                      <div class="ac-label">Тип</div>
+                      <select id="viNewType" class="ac-field">
+                        <option value="camera">Видеокамера</option>
+                        <option value="user">Пользователь</option>
+                                </select>
+                    </div>
+                    <div style="flex:1;">
+                      <div class="ac-label">Состояние</div>
+                      <select id="viNewState" class="ac-field">
+                        <option value="Рабочее">Рабочее</option>
+                        <option value="Не рабочее">Не рабочее</option>
+                        <option value="">Без состояния</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style="margin-top:16px;">
+                    <div class="ac-label">Наименование или владелец</div>
+                    <input type="text" id="viNewName" class="ac-field" placeholder="Например: Склад готовой продукции" onkeydown="if(event.key==='Enter')viAdd()">
+                  </div>
+
+                  <button class="card-btn primary" style="width:100%;justify-content:center;margin-top:20px;" onclick="viAdd()"><i class="ti ti-plus"></i> Добавить камеру</button>
+                  <div id="viAddSubnet" style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="filters" style="margin:14px 0 12px;">
+            <div class="search-input">
+              <i class="ti ti-search"></i>
+              <input type="text" id="viSearch" placeholder="Поиск по адресу, имени или владельцу" onkeyup="viCurrentPage=1;renderVideoip()">
+            </div>
+            <select id="viReg" class="vi-select" onchange="viCurrentPage=1;renderVideoip()">
+              <option value="">Все регистраторы</option>
+              <option value="256">256</option>
+              <option value="128-1">128-1</option>
+              <option value="128-2">128-2</option>
+              <option value="_none">Без регистратора</option>
+            </select>
+            <select id="viType" class="vi-select" onchange="viCurrentPage=1;renderVideoip()">
+              <option value="">Все типы</option>
+              <option value="camera">Видеокамеры</option>
+              <option value="user">Пользователи</option>
+            </select>
+            <select id="viState" class="vi-select" onchange="viCurrentPage=1;renderVideoip()">
+              <option value="">Любое состояние</option>
+              <option value="Рабочее">Рабочее</option>
+              <option value="Не рабочее">Не рабочее</option>
+              <option value="_prochee">Прочее</option>
+              
+            </select>
+            <span id="viCount" class="vi-count"></span>
+          </div>
+          <div id="videoipList"><div class="empty-note">Загрузка...</div></div>
+          <div class="cam-pagination">
+            <div class="per-page">
+                Показывать по:
+                <select id="viPerPage" onchange="onViPerPageChange()">
+                    <option value="25">25</option>
+                    <option value="50" selected>50</option>
+                    <option value="100">100</option>
+                    <option value="all">Все</option>
+                </select>
+            </div>
+            <div class="page-center">
+                <span class="page-info" id="viPageInfo"></span>
+                <div class="page-row">
+                    <button class="page-btn" id="viPrevBtn" onclick="goToViPage(viCurrentPage - 1)"><i class="ti ti-chevron-left"></i></button>
+                    <span class="page-nums" id="viPageNums"></span>
+                    <button class="page-btn" id="viNextBtn" onclick="goToViPage(viCurrentPage + 1)"><i class="ti ti-chevron-right"></i></button>
+                </div>
+            </div>
+          </div>
+              </div>
+    </div>
+
+<div id="page-nvr" style="display:none;">
+    <div id="nvrList"><div class="empty-note">Загрузка...</div></div>
+</div>
+    <div id="page-settings" style="display:none;">
+      <div class="card settings-section">
+        <button class="settings-toggle" id="shopsToggleBtn" onclick="toggleShopsPanel()">
+          <span><i class="ti ti-building-factory-2" style="vertical-align:-2px;margin-right:8px;color:var(--blue)"></i>Управление списком подразделений</span>
+          <i class="ti ti-chevron-down" id="shopsToggleIcon"></i>
+        </button>
+        <div id="shopsPanel" class="settings-collapse" style="display:none;">
+          <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:12px 0 14px;">Список подразделений для карточек камер</div>
+          <div class="settings-add-row">
+            <input type="text" id="newShopInput" placeholder="Название нового подразделения..." onkeydown="if(event.key==='Enter')addShopPrompt()">
+            <button class="card-btn primary" onclick="addShopPrompt()"><i class="ti ti-plus"></i> Добавить</button>
+          </div>
+          <div id="shopsAdminList"><div class="empty-note">Загрузка...</div></div>
+        </div>
+      </div>
+      <div class="card settings-section">
+        <button class="settings-toggle" id="usersToggleBtn" onclick="toggleUsersPanel()">
+          <span><i class="ti ti-users" style="vertical-align:-2px;margin-right:8px;color:var(--blue)"></i>Управление пользователями</span>
+          <i class="ti ti-chevron-down" id="usersToggleIcon"></i>
+        </button>
+        <div id="usersPanel" class="settings-collapse" style="display:none;">
+          <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:12px 0 14px;line-height:1.5;">
+            Доступ к сайту даёт членство в доменной группе <b>VideoMonitor</b> — список ниже подтягивается из неё автоматически.
+            Добавляет и убирает людей администратор домена, здесь назначается только роль.
+          </div>
+
+
+          <div id="usersAdminList"><div class="empty-note">Загрузка...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-stats" style="display:none;">
+      <div class="stats-toolbar" style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+        <div class="pbtns" id="statsPeriods">
+          <button class="pbtn" data-stats-period="week" onclick="setStatsPeriod('week')">Неделя</button>
+          <button class="pbtn active" data-stats-period="month" onclick="setStatsPeriod('month')">Месяц</button>
+          <button class="pbtn" data-stats-period="year" onclick="setStatsPeriod('year')">Год</button>
+        </div>
+      </div>
+
+      <div class="stats-kpi-grid">
+        <div class="stats-kpi"><div class="k-label">Общий аптайм</div><div class="k-value" id="kpiUptime">—</div></div>
+        <div class="stats-kpi"><div class="k-label">Всего инцидентов</div><div class="k-value" id="kpiIncidents">—</div></div>
+        <div class="stats-kpi"><div class="k-label">Ср. длительность падения</div><div class="k-value" id="statsAvgDown">—</div></div>
+        <div class="stats-kpi"><div class="k-label">Ср. между сбоями</div><div class="k-value" id="kpiMtbf">—</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="panel-head"><span><i class="ti ti-medal" style="vertical-align:-2px;margin-right:6px;color:var(--orange)"></i>Рейтинг надёжности видеокамер</span></div>
+        <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:-4px 0 6px;">Худшие по доступности — сверху</div>
+        <div id="relScale" style="font-size:11px;color:var(--muted);margin:0 0 12px;"></div>
+        <div class="search-input" style="max-width:320px;margin:0 0 14px;">
+          <i class="ti ti-search"></i>
+          <input type="text" id="relSearch" placeholder="Поиск по имени или IP" onkeyup="onRelSearch(this.value)">
+        </div>
+        <div class="rel-head">
+          <div></div><div>Видеокамера</div><div class="rel-head-ip">IP-адрес</div><div>Аптайм</div><div>Инцид.</div><div>Ср. простой</div><div>MTBF</div><div>Оценка</div>
+        </div>
+        <div class="stats-scroll" id="reliabilityRows"><div class="empty-note">Загрузка...</div></div>
+        <div class="rel-hint"><b>MTBF</b> — среднее время между падениями (наработка на отказ): чем больше, тем реже падает камера. Показывается от 2 падений за период — при одном падении величина не имеет смысла.</div>
+      </div>
+
+        <div class="card">
+          <div class="panel-head"><span><i class="ti ti-plug-connected-x" style="vertical-align:-2px;margin-right:6px;color:var(--orange)"></i>Нестабильная связь</span></div>
+          <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:-4px 0 12px;">Камеры с частыми кратковременными обрывами — проверьте сеть</div>
+          <div id="flapRows"><div class="empty-note">Загрузка...</div></div>
+          <div class="rel-hint" id="flapHint"></div>
+        </div>
+      <div class="stats-two-col">
+        <div class="card">
+          <div class="panel-head"><span><i class="ti ti-calendar-stats" style="vertical-align:-2px;margin-right:6px;color:var(--blue)"></i>Когда чаще падают</span></div>
+          <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:-4px 0 12px;">Число падений по дням недели и часам</div>
+          <div id="heatmapGrid"><div class="empty-note">Загрузка...</div></div>
+          <div class="heat-legend">
+            <span>реже</span>
+            <div class="sw" style="background:var(--panel-soft)"></div>
+            <div class="sw" style="background:#2a3f6b"></div>
+            <div class="sw" style="background:#3b5bdb"></div>
+            <div class="sw" style="background:#8f6ad6"></div>
+            <div class="sw" style="background:var(--red)"></div>
+            <span>чаще</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head sverka-head" id="zonesHead" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleZones()">
+            <span><i class="ti ti-map-pin" style="vertical-align:-2px;margin-right:6px;color:#9775fa"></i>Статистика по подразделениям</span>
+            <span style="display:flex;align-items:center;gap:10px;">
+              <span id="zonesMeta" style="font-size:12px;color:var(--muted);font-weight:400;"></span>
+              <i class="ti ti-chevron-down sverka-arrow"></i>
+            </span>
+          </div>
+          <div class="panel-sub" style="font-size:12px;color:var(--muted);margin:-4px 0 12px;">Аптайм по подразделениям</div>
+          <div id="zonesBody"><div id="zonesRows"><div class="empty-note">Загрузка...</div></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="panel-head"><span><i class="ti ti-report" style="vertical-align:-2px;margin-right:6px;color:var(--green)"></i>Автоматический отчёт</span></div>
+            <div class="panel-sub" style="font-size:12px;color:var(--muted);">Еженедельная сводка в Telegram и выгрузка в Excel</div>
+          </div>
+          <div class="report-actions">
+            <button class="report-btn" onclick="exportStatsExcel()"><i class="ti ti-file-spreadsheet"></i> Экспорт в Excel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="page-footer">
+      <div class="pf-left">
+        <span class="pf-item pf-conn" id="pfConn" style="display:none"><span class="dot" id="connDot"></span>Связь с сервером <b id="connState">работает</b></span>
+        <span class="pf-item" title="Сервер видеопортала"><i class="ti ti-server-2"></i>Сервер <b>SRV-APP</b></span>
+        <span class="pf-item"><span class="dot" id="zbxDot"></span>Zabbix <b id="zbxState">подключён</b></span>
+        <span class="pf-item"><i class="ti ti-clock"></i>Данные на <b id="footerUpdated">—</b></span>
+      </div>
+      <div class="pf-right">
+        <span class="pf-company">© 2026 Демо-предприятие</span><span class="pf-sep">·</span>Отдел ИТ<span class="pf-sep">·</span>версия 2.0.0
+      </div>
+    </div>
+
+
+  </div>
+
+</div>
+
+
+    
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+<script src="assets/js/session.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/charts.js"></script>
+<script>window.CURRENT_USER_ROLE = "admin";</script>
+
+<script src="assets/js/stats.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/settings.js"></script>
+<script src="assets/js/videoip.js"></script>
+<script src="assets/js/nvr.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/ovstatus.js"></script>
+<script src="assets/js/ovpanels.js"></script>
+<script src="assets/js/cameras.js"></script>
+<script src="assets/js/camspage.js"></script>
+<script src="assets/js/nvrx.js"></script>
+<script src="assets/js/pfoot.js"></script>
+<script src="assets/js/mapx.js"></script>
+<script src="assets/js/setx.js"></script>
+<script src="assets/js/repx.js"></script>
+<script>
+/* мобильное меню-шторка */
+(function(){
+  var root=document.documentElement;
+  function closeDrawer(){root.removeAttribute('data-drawer');}
+  function openDrawer(){root.setAttribute('data-drawer','open');}
+  var b=document.getElementById('mobileBurger'); if(b)b.addEventListener('click',openDrawer);
+  var bd=document.getElementById('drawerBackdrop'); if(bd)bd.addEventListener('click',closeDrawer);
+  document.querySelectorAll('.sidebar .nav-item').forEach(function(el){el.addEventListener('click',closeDrawer);});
+})();
+
+/* мини-меню пользователя (аватар -> имя + выйти) */
+(function(){
+  var chip=document.getElementById('userChip'); if(!chip) return;
+  if(!chip.querySelector('.user-menu')){
+    var nameEl=document.getElementById('userChipName');
+    var nm=nameEl?nameEl.textContent.trim():'';
+    var m=document.createElement('div'); m.className='user-menu';
+    m.innerHTML='<div class="user-menu-name">'+(nm||'Пользователь')+'</div>'
+      +'<a href="../" target="_top"><i class="ti ti-logout"></i> Выйти</a>';
+    chip.appendChild(m);
+  }
+  chip.addEventListener('click',function(e){
+    if(e.target.closest('.user-menu')) return;      /* клик по пункту меню — не мешаем */
+    e.stopPropagation(); chip.classList.toggle('open');
+  });
+  document.addEventListener('click',function(){ chip.classList.remove('open'); });
+})(); /* userChipMenu */
+
+
+/* свайп справа->налево = возврат на Обзор (кроме Обзора и Карты) */
+(function(){
+  var sx=0, sy=0, tracking=false;
+  function visible(id){ var e=document.getElementById(id); return e && e.style.display!=='none' && e.offsetParent!==null; }
+  function inScrollable(el){
+    // жест внутри горизонтально прокручиваемого блока (напр. тепловая карта)
+    // НЕ должен считаться свайпом-домой — иначе листаешь карту вбок, а уходишь на «Обзор»
+    while(el && el !== document.body){
+      if(el.scrollWidth > el.clientWidth + 4){
+        var ov = getComputedStyle(el).overflowX;
+        if(ov === 'auto' || ov === 'scroll') return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){ tracking=false; return; }
+    var t=e.touches[0];
+    // не считаем жест от самого левого края (там браузерный «назад»)
+    if(t.clientX < 30){ tracking=false; return; }
+    if(inScrollable(e.target)){ tracking=false; return; }   // прокручиваемый блок — не свайп
+    sx=t.clientX; sy=t.clientY; tracking=true;
+  }, {passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!tracking) return; tracking=false;
+    var t=(e.changedTouches&&e.changedTouches[0]); if(!t) return;
+    var dx=t.clientX-sx, dy=t.clientY-sy;
+    // свайп влево, явно горизонтальный, достаточной длины
+    if(dx > -70) return;
+    if(Math.abs(dx) < Math.abs(dy)*1.5) return;
+    // не на Обзоре (некуда возвращать) и не на Карте (там панорама)
+    if(visible('page-overview') || visible('page-map')) return;
+    if(typeof switchPage==='function') switchPage('overview');
+  }, {passive:true});
+})(); /* swipeHome */
+
+
+/* зеркалим время последнего обновления из шапки в подвал сайдбара */
+(function(){
+  var src = document.getElementById('updatedTime');
+  var dst = document.getElementById('sidebarUpdated');
+  if(!src || !dst) return;
+  function sync(){ dst.textContent = src.textContent || '—'; }
+  sync();
+  new MutationObserver(sync).observe(src, {childList:true, characterData:true, subtree:true});
+})(); /* sidebarUpdatedMirror */
+
+
+/* зеркалим время последнего обновления в футер страницы */
+(function(){
+  var src = document.getElementById('updatedTime');
+  var dst = document.getElementById('footerUpdated');
+  if(!src || !dst) return;
+  function sync(){ dst.textContent = src.textContent || '—'; }
+  sync();
+  new MutationObserver(sync).observe(src, {childList:true, characterData:true, subtree:true});
+})(); /* footerUpdatedMirror */
+
+</script>
+<script>
+if(false){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', {scope:'/video/'})
+      .then(function(reg){ console.log('PWA: service worker зарегистрирован'); })
+      .catch(function(err){ console.log('PWA: ошибка регистрации SW', err); });
+  });
+}
+</script>
+<style>#netOverlay button{-webkit-tap-highlight-color:transparent;cursor:pointer;transition:background .12s,transform .08s}#netOverlay button:hover{background:#1f2b45 !important}#netOverlay button:active{background:#2e3d63 !important;transform:scale(.94)}#netOverlay button:focus-visible{outline:2px solid #6c72e8;outline-offset:2px}</style><div id="netOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:#0a1120;align-items:center;justify-content:center;padding:24px;text-align:center">
+  <div style="max-width:340px">
+    <i class="ti ti-wifi-off" style="font-size:44px;color:#e5484d"></i>
+    <div style="font-size:18px;font-weight:700;color:#e8edf5;margin:14px 0 8px">Нет доступа к серверу</div>
+    <div style="font-size:13px;color:#9aa4b2;line-height:1.6">Мониторинг работает только внутри сети предприятия. Подключитесь по WiFi предприятия или включите VPN.</div>
+    <div id="netOverlayAge" style="font-size:12px;color:#c3ccda;margin-top:12px;font-family:ui-monospace,Consolas,monospace"></div>
+    <button onclick="if(window.netRecheck){netRecheck(this)}else{location.reload()}" style="margin-top:18px;padding:9px 22px;border-radius:8px;border:1px solid #2a3550;background:#182238;color:#e8edf5;font-size:13px;cursor:pointer">Повторить</button>
+  </div>
+</div>
+<script>/* SB-PIN v2 - переключатель «закрепить / свернуть меню», общий на весь портал */
+(function () {
+  var root = document.documentElement;
+  function apply(v) {
+    root.setAttribute('data-sb', v);
+    try { localStorage.setItem('portal-sidebar', v); } catch (e) {}
+  }
+  function toggle() {
+    apply(root.getAttribute('data-sb') === 'pin' ? 'off' : 'pin');
+  }
+  function bind() {
+    var ids = ['sbPin', 'collapse'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = document.getElementById(ids[i]);
+      if (b) b.addEventListener('click', toggle);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();</script>
+</body>
+</html>
