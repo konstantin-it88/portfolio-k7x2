@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Документы — демо-стенд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141b2b;--top:#0d1422;--bar:#1a2234;--card:#18202f;--line:#2a3447;--txt:#e7ebf2;--dim:#9aa4b6;--teal:#3fb6a0;--teal2:#56c9b3;--warn:#e7b443;--bad:#ef5f5f;--ok:#4cc38a;--link:#6aa5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+header{background:var(--top);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 30px;flex-wrap:wrap}
+header h1{margin:0;font:700 22px 'Bitter',Georgia,serif}header .u{display:flex;align-items:center;gap:20px;color:#cfd6e2;font-size:14.5px}
+.btn{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:8px;padding:10px 22px;font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.btn.t{background:var(--teal);border-color:var(--teal);color:#0d1d1a}.btn.t:hover{background:var(--teal2)}
+nav{background:var(--bar);border-bottom:1px solid var(--line);padding:12px 30px;display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--dim);text-decoration:none;padding:10px 18px;border-radius:8px;font-size:16px;cursor:pointer}nav a.on{background:var(--top);color:var(--txt);font-weight:600}
+main{padding:30px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+h2{margin:0 0 20px;font:700 24px 'Bitter',Georgia,serif}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 18px}.chip{border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:22px;padding:9px 18px;font:inherit;font-size:16px;cursor:pointer}.chip.on{background:#e8ebf1;color:#111827}
+.srch{display:flex;gap:12px}.srch input{flex:1;background:var(--top);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:14px 16px;font:inherit;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:22px}th{text-align:left;color:var(--dim);font-weight:600;font-size:14.5px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;white-space:normal;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:top}tbody tr:hover{background:#1d2638}
+a.num{color:var(--link);text-decoration:underline;cursor:pointer}
+.st{display:inline-block;border-radius:14px;padding:3px 13px;font-size:14px;white-space:nowrap}.st.w{background:#3a2f14;color:var(--warn)}.st.b{background:#3d1c22;color:var(--bad)}.st.o{background:#163527;color:var(--ok)}.st.i{background:#1b2c4a;color:#8bb4ff}.st.d{background:#252e3f;color:var(--dim)}
+.bad{color:var(--bad)}.dim{color:var(--dim)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:50px 16px;overflow:auto;z-index:9}.ov.on{display:flex}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:12px;width:min(780px,100%);padding:26px 28px;position:relative}
+.dlg .x{position:absolute;right:16px;top:14px}.kv{display:grid;grid-template-columns:200px 1fr;gap:10px 18px;margin:16px 0}.kv dt{color:var(--dim)}.kv dd{margin:0}
+.dlg h3{font:700 17px 'Bitter',serif;margin:22px 0 8px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{display:grid;gap:6px;font-size:13.5px;color:var(--dim)}.f input,.f select,.f textarea{background:var(--top);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:10px 12px;font:inherit}.f .w{grid-column:1/-1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#22304a;border:1px solid var(--line);padding:12px 20px;border-radius:10px;display:none}.toast.on{display:block}
+.back{color:var(--dim);font:500 13px 'IBM Plex Sans',sans-serif;text-decoration:none;margin-right:6px}
+@media(max-width:900px){main,header,nav{padding-left:14px;padding-right:14px}table thead{display:none}table tr{display:grid;border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:3px 4px}td[data-l]::before{content:attr(data-l)': ';color:var(--dim)}.kv,.f{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1><a class="back" href="../#edo" title="Вернуться в IT HUB">← IT HUB</a> Электронный документооборот · Демо-предприятие</h1><div class="u">Пользователь: Демо-пользователь (Администратор)<a class="btn" href="../">Выйти</a></div></header>
+<nav id="nav"><a data-v="docs" class="on">Документы</a><a data-v="log">Журнал</a><a data-v="arch">Архив</a><a data-v="ntf">Уведомления</a><a data-v="set">Настройки</a></nav>
+<main id="main"></main>
+<div class="ov" id="ov"><div class="dlg" id="dlg"></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)];
+const today=new Date(2026,11,12),fd=d=>d.toLocaleDateString('ru-RU'),addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const SND=['ТОО «Вектор»','АО «Демо-Логистик»','ТОО «Альфа-Снаб»','ИП Сергеев А.В.','ТОО «ТехноПарк»','Акимат района (демо)','ТОО «Омега Сервис»','АО «Энергосбыт-Демо»','ТОО «Северный терминал»','Налоговое управление (демо)'];
+const TEM=['запрос коммерческого предложения','претензия по срокам поставки','акт сверки взаиморасчётов за ноябрь','уведомление о плановом отключении электроэнергии','письмо о продлении договора','запрос документов для тендера','счёт-фактура на оплату услуг связи','информационное письмо о смене реквизитов','приглашение на семинар по охране труда','ответ на претензию','предложение о сотрудничестве','запрос на предоставление отчётности'];
+const DLV=['Электронная почта','Курьер','Почта','Нарочно','Портал ЭДО'];
+const EXE=['Смирнов А.','Ахметова А.','Волков Д.','Ким О.','Орлов Т.','Петрова С.','Нурланов О.'];
+const DOCS=[];for(let i=0;i<22;i++){const inc=R()<.7,dd=-ri(0,20),due=ri(-4,10);
+ const st=i<4?'ruk':i<11?'exe':i<14?'rev':'done';
+ DOCS.push({n:1540+i*2+ri(0,1),date:addD(dd),out:`${pad2(ri(1,9))}-${ri(10,40)}/${ri(10,99)} от ${fd(addD(dd-ri(1,3)))}`,inc,who:pick(SND),tem:pick(TEM),dlv:pick(DLV),exe:st==='ruk'||st==='rev'?'—':pick(EXE),due:st==='ruk'||st==='rev'?null:addD(due),st,res:st==='ruk'?'':pick(['Подготовить ответ в срок','Рассмотреть и доложить','Для исполнения','Ознакомить подразделения','Согласовать с юристом'])})}
+function pad2(n){return String(n).padStart(2,'0')}
+DOCS.sort((a,b)=>b.n-a.n);
+const over=d=>d.due&&d.st==='exe'&&d.due<today;
+const STN={ruk:['Ждёт руководителя','w'],rev:['На рассмотрении','w'],exe:['На исполнении','i'],done:['Исполнен','o']};
+let F='all',Q='',V='docs';
+const LOG=[];['Зарегистрирован входящий','Наложена резолюция','Назначен исполнитель','Документ исполнен','Продлён срок','Отправлен исходящий'].forEach((a,i)=>{for(let k=0;k<3;k++)LOG.push([fd(addD(-i-k)),`${pad2(ri(8,18))}:${pad2(ri(0,59))}`,pick(['Демо-пользователь','Смирнов А.','Ким О.','Канцелярия']),a,'№ '+pick(DOCS).n])});
+function cnt(f){return DOCS.filter(d=>d.st!=='done'&&flt(d,f)).length}
+function flt(d,f){return f==='all'||f==='in'&&d.inc||f==='out'&&!d.inc||f==='ruk'&&d.st==='ruk'||f==='exe'&&d.st==='exe'||f==='late'&&over(d)}
+function stHtml(d){if(over(d))return'<span class="st b">Просрочен</span>';const s=STN[d.st];return`<span class="st ${s[1]}">${s[0]}</span>`}
+function row(d){return`<tr><td data-l="Номер"><a class="num" data-n="${d.n}">${d.n}</a></td><td data-l="Дата">${fd(d.date)}</td><td data-l="Номер исх.">${d.out}</td><td data-l="${d.inc?'Отправитель':'Адресат'}">${d.who}</td><td data-l="Тема">${d.tem}</td><td data-l="Вид доставки">${d.dlv}</td><td data-l="Исполнитель">${d.exe}</td><td data-l="Срок" class="${over(d)?'bad':''}">${d.due?fd(d.due):'—'}</td><td>${stHtml(d)}</td></tr>`}
+function table(L){return`<table><thead><tr><th>Номер</th><th>Дата</th><th>Номер исх.</th><th>Отправитель / адресат</th><th>Тема</th><th>Вид доставки</th><th>Исполнитель</th><th>Срок</th><th>Статус</th></tr></thead><tbody>${L.map(row).join('')||'<tr><td colspan="9" class="dim">Документы не найдены</td></tr>'}</tbody></table>`}
+const CH=[['all','Все'],['in','Входящие'],['out','Исходящие'],['ruk','Ждут руководителя'],['exe','На исполнении'],['late','Просрочено']];
+function vDocs(){const L=DOCS.filter(d=>d.st!=='done'&&flt(d,F)&&(!Q||(d.n+' '+d.out+' '+d.who+' '+d.tem+' '+d.exe+' '+d.res).toLowerCase().includes(Q.toLowerCase())));
+ return`<div class="card"><h2>Документы в работе</h2><button class="btn t" id="reg">Регистрация</button><div class="chips">${CH.map(([k,t])=>`<button class="chip ${k===F?'on':''}" data-f="${k}">${t} · ${cnt(k)}</button>`).join('')}</div>
+ <div class="srch"><input id="q" placeholder="Поиск по номеру, номеру исходящего, отправителю, теме, исполнителю, резолюции" value="${Q}"><button class="btn t" id="go">Найти</button></div>${table(L)}</div>`}
+function vArch(){return`<div class="card"><h2>Архив</h2><p class="dim">Исполненные и закрытые документы. Хранятся с полной историей движения.</p>${table(DOCS.filter(d=>d.st==='done'))}</div>`}
+function vLog(){return`<div class="card"><h2>Журнал</h2><table><thead><tr><th>Дата</th><th>Время</th><th>Пользователь</th><th>Действие</th><th>Документ</th></tr></thead><tbody>${LOG.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function vNtf(){const L=DOCS.filter(d=>d.st==='ruk'||over(d)||d.st==='rev');return`<div class="card"><h2>Уведомления</h2><table><tbody>${L.map(d=>`<tr><td>${over(d)?'<span class="st b">Срок истёк</span>':d.st==='ruk'?'<span class="st w">Нужна резолюция</span>':'<span class="st w">На рассмотрении</span>'}</td><td>Документ <a class="num" data-n="${d.n}">№ ${d.n}</a> — ${d.tem}</td><td class="dim">${d.who}</td></tr>`).join('')}</tbody></table><p class="dim">Эти же уведомления приходят в портал IT HUB: счётчик в меню «Документооборот».</p></div>`}
+function vSet(){return`<div class="card"><h2>Настройки</h2><div class="f"><label>Префикс номера<input value="ВХ-" disabled></label><label>Срок исполнения по умолчанию, дней<input value="10" disabled></label><label>Руководитель для резолюций<input value="Директор направления" disabled></label><label>Уведомлять за, дней до срока<input value="2" disabled></label><label class="w">Почтовый ящик канцелярии<input value="office@demo.local" disabled></label></div><p class="dim">Демо-стенд: настройки только для просмотра.</p></div>`}
+function render(){$('#main').innerHTML={docs:vDocs,log:vLog,arch:vArch,ntf:vNtf,set:vSet}[V]();
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===V));
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;render()});
+ document.querySelectorAll('[data-n]').forEach(a=>a.onclick=()=>card(+a.dataset.n));
+ const q=$('#q');if(q){const go=()=>{Q=q.value;render()};$('#go').onclick=go;q.onkeydown=e=>{if(e.key==='Enter')go()}}
+ const r=$('#reg');if(r)r.onclick=reg}
+function open(h){$('#dlg').innerHTML='<button class="btn x" id="cx">✕</button>'+h;$('#ov').classList.add('on');$('#cx').onclick=close}
+function close(){$('#ov').classList.remove('on')}
+$('#ov').onclick=e=>{if(e.target.id==='ov')close()};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
+function card(n){const d=DOCS.find(x=>x.n===n);
+ open(`<h2>${d.inc?'Входящий':'Исходящий'} № ${d.n} от ${fd(d.date)}</h2>${stHtml(d)}
+ <dl class="kv"><dt>Номер исходящего</dt><dd>${d.out}</dd><dt>${d.inc?'Отправитель':'Адресат'}</dt><dd>${d.who}</dd><dt>Тема</dt><dd>${d.tem}</dd><dt>Вид доставки</dt><dd>${d.dlv}</dd><dt>Резолюция</dt><dd>${d.res||'<span class="dim">ещё нет</span>'}</dd><dt>Исполнитель</dt><dd>${d.exe}</dd><dt>Срок</dt><dd class="${over(d)?'bad':''}">${d.due?fd(d.due):'—'}</dd><dt>Файлы</dt><dd>📎 Скан_${d.n}.pdf</dd></dl>
+ <h3>Движение документа</h3><table><tbody><tr><td>${fd(d.date)}</td><td>Канцелярия</td><td>Зарегистрирован</td></tr>${d.st!=='ruk'?`<tr><td>${fd(d.date)}</td><td>Директор направления</td><td>${d.res?'Резолюция: '+d.res:'Передан на рассмотрение'}</td></tr>`:''}${d.exe!=='—'?`<tr><td>${fd(addD(Math.min(0,(d.date-today)/864e5+1)))}</td><td>${d.exe}</td><td>${d.st==='done'?'Исполнено':'Принят к исполнению'}</td></tr>`:''}</tbody></table>
+ ${d.st==='ruk'?`<h3>Резолюция</h3><div class="f"><label>Исполнитель<select id="re">${EXE.map(x=>`<option>${x}</option>`)}</select></label><label>Срок<input type="date" id="rd" value="${addD(7).toISOString().slice(0,10)}"></label><label class="w">Текст резолюции<input id="rt" value="Подготовить ответ в срок"></label></div><p><button class="btn t" id="rok">Наложить резолюцию</button></p>`:''}
+ ${d.st==='exe'?`<p><button class="btn t" id="dok">Отметить исполненным</button></p>`:''}<p class="dim" style="font-size:13px">Демо-стенд: изменения живут только в этой вкладке.</p>`);
+ const a=$('#rok');if(a)a.onclick=()=>{d.st='exe';d.exe=$('#re').value;d.due=new Date($('#rd').value);d.res=$('#rt').value;LOG.unshift([fd(today),'сейчас','Демо-пользователь','Наложена резолюция','№ '+d.n]);close();render();toast('Резолюция наложена, документ передан исполнителю')};
+ const b=$('#dok');if(b)b.onclick=()=>{d.st='done';LOG.unshift([fd(today),'сейчас','Демо-пользователь','Документ исполнен','№ '+d.n]);close();render();toast('Документ перенесён в архив')}}
+function reg(){open(`<h2>Регистрация документа</h2><div class="f"><label>Тип<select id="gt"><option>Входящий</option><option>Исходящий</option></select></label><label>Вид доставки<select id="gv">${DLV.map(x=>`<option>${x}</option>`)}</select></label><label>Номер исходящего<input id="go2" placeholder="например, 05-12/34"></label><label>Дата исходящего<input type="date" id="gd" value="${today.toISOString().slice(0,10)}"></label><label class="w">Отправитель / адресат<input id="gw" value="ТОО «Вектор»"></label><label class="w">Тема<input id="gs" placeholder="Кратко о чём документ"></label><label class="w">Файл<input type="file"></label></div><p><button class="btn t" id="gok">Зарегистрировать</button></p>`);
+ $('#gok').onclick=()=>{const n=Math.max(...DOCS.map(d=>d.n))+1;DOCS.unshift({n,date:today,out:($('#go2').value||'б/н')+' от '+fd(new Date($('#gd').value)),inc:$('#gt').value==='Входящий',who:$('#gw').value||'—',tem:$('#gs').value||'без темы',dlv:$('#gv').value,exe:'—',due:null,st:'ruk',res:''});LOG.unshift([fd(today),'сейчас','Демо-пользователь','Зарегистрирован входящий','№ '+n]);close();F='all';render();toast('Документ № '+n+' зарегистрирован')}}
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>{V=a.dataset.v;render()});
+render();
+</script></body></html>

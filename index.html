@@ -1737,7 +1737,7 @@ function bAbout(){view.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ta
 const R={video:[vVideo,bVideo],backups:[vBackups],keyward:[vPw,bPw],net:[vNet],access:[vAccess,bAccess],phone:[vPhone],notify:[vNotify],files:[vFiles,bFiles],edo:[vEdo,bEdo],reestr:[vReestr,bReestr],contacts:[vContacts,bContacts],guides:[vGuides],settings:[vSettings,bSettings],about:[vAbout,bAbout]};
 let cur='home';
 function render(){if(cur==='home')return;const r=R[cur];view.innerHTML=r[0]();if(r[1])r[1]()}
-const REAL={video:'video/',backups:'backups/',net:'net/',access:'access/',phone:'phone/',notify:'notify.html',files:'files/',reestr:'reestr/',contacts:'contacts/'};
+const REAL={video:'video/',backups:'backups/',net:'net/',access:'access/',phone:'phone/',notify:'notify.html',files:'files/',reestr:'reestr/',contacts:'contacts/',edo:'edo/'};
 function go(){const h=location.hash.slice(1);if(REAL[h]){location.replace(REAL[h]);return;}cur=R[h]?h:'home';home.hidden=cur!=='home';view.hidden=cur==='home';
  document.querySelectorAll('#side .nav').forEach(a=>a.classList.toggle('on',(a.dataset.id||'home')===cur));
  $('#side').classList.remove('open');$('#scrim').classList.remove('on');drw.classList.remove('open');render();window.scrollTo(0,0)}
