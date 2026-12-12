@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="../demo-fetch.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup Center — Демо-предприятие</title>
+<meta name="theme-color" content="#0a1120">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.44.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>/* BK-SIDEBAR-PIN v1 - состояние меню до отрисовки, чтобы не мигало */
+(function () {
+  try {
+    var v = localStorage.getItem('portal-sidebar');
+    if (v !== 'pin' && v !== 'off') v = (window.innerWidth >= 1200) ? 'pin' : 'off';
+    document.documentElement.setAttribute('data-sb', v);
+  } catch (e) {
+    document.documentElement.setAttribute('data-sb', 'pin');
+  }
+})();</script>
+</head>
+<body class="">
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-stack-2" aria-hidden="true"></i></div>
+    <div>
+      <div class="brand-title">Резервное копирование</div>
+      <div class="brand-sub">Демо-предприятие</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-group">Acronis</div>
+    <div class="nav-item active" data-page="overview"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Обзор</div>
+    <div class="nav-item" data-page="servers"><i class="ti ti-server-2" aria-hidden="true"></i> Серверы</div>
+    <div class="nav-item" data-page="monitoring"><i class="ti ti-activity" aria-hidden="true"></i> Мониторинг</div>
+    <div class="nav-item" data-page="history"><i class="ti ti-history" aria-hidden="true"></i> История</div>
+    <div class="nav-item" data-page="analytics"><i class="ti ti-chart-line" aria-hidden="true"></i> Аналитика</div>
+    <div class="nav-item" data-page="reports"><i class="ti ti-file-report" aria-hidden="true"></i> Отчёты</div>
+    <div class="nav-item" data-page="schedule"><i class="ti ti-calendar-month" aria-hidden="true"></i> Расписание</div>
+    <div class="nav-group">Robocopy</div>
+    <div class="nav-item" data-page="plans"><i class="ti ti-calendar-time" aria-hidden="true"></i> Планы и задания</div>
+    <div class="nav-group">Общее</div>
+    <div class="nav-item" data-page="infra"><i class="ti ti-topology-star-3" aria-hidden="true"></i> Инфраструктура</div>
+    <div class="nav-item" data-page="storages"><i class="ti ti-database" aria-hidden="true"></i> Хранилища</div>
+    <div class="nav-item" data-page="hardware"><i class="ti ti-cpu" aria-hidden="true"></i> Состояние NAS</div>
+    <div class="nav-item" data-page="power"><i class="ti ti-bolt" aria-hidden="true"></i> Состояние ИБП</div>
+    <div class="nav-item" data-page="notifications"><i class="ti ti-bell" aria-hidden="true"></i> Уведомления</div>
+    <div class="nav-item" data-page="settings"><i class="ti ti-settings" aria-hidden="true"></i> Настройки</div>
+    <div class="nav-item" data-page="about"><i class="ti ti-info-circle" aria-hidden="true"></i> О системе</div>
+  </nav>
+  <!-- LOGOUT-BTN v1 -->
+  <a class="nav-logout" href="../" title="Выйти и вернуться на страницу входа" target="_top"><i class="ti ti-logout" aria-hidden="true"></i> Выйти</a>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn drawer-toggle" id="drawerToggle" aria-label="Меню"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <button class="icon-btn sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+      <div>
+        <div class="page-title" id="pageTitle">Обзор системы</div>
+        <div class="page-sub" id="pageSub">Общая сводка по всем серверам</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="room-temp" id="roomTemp"></span>
+      <button class="icon-btn" id="refreshBtn" aria-label="Обновить"><i class="ti ti-refresh" aria-hidden="true"></i></button>
+      <div class="theme-toggle">
+        <span data-theme-btn="light" title="Светлая тема"><i class="ti ti-sun"></i></span>
+        <span data-theme-btn="dark" class="active" title="Тёмная тема"><i class="ti ti-moon"></i></span>
+      </div>
+            <div class="user-chip" id="userChip">
+        <i class="ti ti-user-circle" aria-hidden="true"></i>
+        <div class="user-menu">
+          <div class="user-menu-name">Абенов Арман Александрович</div>
+          <a href="../" target="_top"><i class="ti ti-logout" aria-hidden="true"></i> Выйти</a>
+        </div>
+      </div>
+          </div>
+  </div>
+
+  <div class="content">
+
+    <section id="page-overview" class="page">
+      <div id="ovKpis"></div>
+      <div id="ovRoboRun"></div>
+      <div id="ovAlertBar"></div>
+      <div class="ov-grid-2">
+        <div class="panel">
+          <div class="panel-title-row">
+            <span class="panel-title">Задания резервного копирования <span class="panel-tag">Acronis</span></span>
+            <span class="panel-link" onclick="switchPage('monitoring')">Все →</span>
+          </div>
+          <div id="ovJobs"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title-row">
+            <span class="panel-title">Копирование на хранилища <span class="panel-tag">Robocopy</span></span>
+            <span class="ovrb-sumh" id="ovRoboSum"></span><span class="ovrb-note" style="margin:0;">за сутки</span><span class="panel-link" style="margin-left:14px;" onclick="switchPage('plans')">Все →</span>
+          </div>
+          <div id="ovRobo"><div class="empty-hint">Загрузка…</div></div>
+        </div>
+      </div>
+      <div class="ov-grid-3">
+        <div class="panel">
+          <div class="panel-title-row">
+            <span class="panel-title">Использование хранилищ</span>
+            <span class="panel-link" onclick="switchPage('storages')">Подробнее →</span>
+          </div>
+          <div id="ovStorages"><div class="empty-hint">Загрузка…</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Успешность бэкапов</div>
+          <div class="ov-rate-num" id="ovRateNum">—</div>
+          <div id="ovRateSub" style="font-size:11px;color:var(--text-muted);margin-top:2px;">загрузка…</div>
+          <div style="position:relative;height:80px;margin-top:8px;"><canvas id="ovRateChart" role="img" aria-label="Успешность по дням"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Скорость резервного копирования</div>
+          <div style="position:relative;height:150px;"><canvas id="ovSpeedChart" role="img" aria-label="График скорости резервного копирования"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-servers" class="page" style="display:none;">
+      <div class="hist-filters">
+        <div class="search-wrap" style="flex:0 1 260px;"><i class="ti ti-search" aria-hidden="true"></i><input type="text" class="search-input" id="serversSearch" placeholder="Поиск по имени сервера"></div>
+        <div class="hist-count" id="serversUpdated"></div>
+      </div>
+      <div id="serversTable"></div>
+    </section>
+
+    <section id="page-storages" class="page" style="display:none;">
+      <div id="stSummary"></div>
+
+      <div class="ov-grid-2u">
+        <div class="panel">
+          <div class="panel-title">Использование ёмкости</div>
+          <div class="ov-donut-wrap">
+            <canvas id="stDonut" role="img" aria-label="Использование ёмкости хранилищ"></canvas>
+            <div class="ov-donut-center"><div class="ov-donut-num" id="stDonutPct">0%</div><div class="ov-donut-lbl">занято</div></div>
+          </div>
+          <div id="stDonutLegend" class="ov-donut-legend"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title-row">
+            <span class="panel-title">Тренд заполнения</span>
+            <span class="panel-link" style="cursor:default;color:var(--text-muted);">суммарно</span>
+          </div>
+          <div style="position:relative;height:180px;"><canvas id="stTrend" role="img" aria-label="Тренд заполнения хранилищ"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Серверы хранилищ</div>
+        <div id="storagesCards"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+      <div class="panel" id="stArchPanel"><div id="stArch"><div class="empty-hint">Загрузка…</div></div></div>
+    </section>
+
+    <section id="page-schedule" class="page" style="display:none;">
+      <div id="scSummary"></div>
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="panel-title-row">
+          <span class="panel-title">Полные копии по числам месяца</span>
+          <span class="panel-link" style="cursor:default;color:var(--text-muted);" id="scTimeHint"></span>
+        </div>
+        <div id="scDays"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+      <div id="scAttention"></div>
+      <div class="panel">
+        <div class="panel-title">Серверы и планы</div>
+        <div id="scTable"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+    </section>
+
+    <section id="page-infra" class="page" style="display:none;">
+      <div id="ifTop"></div>
+      <div id="ifBody"><div class="empty-hint">Загрузка…</div></div>
+    </section>
+
+    <section id="page-hardware" class="page" style="display:none;">
+      <div id="hwCards"><div class="empty-hint">Загрузка…</div></div>
+    </section>
+    <section id="page-power" class="page" style="display:none;">
+      <div id="pwCards"><div class="empty-hint">Загрузка…</div></div>
+    </section>
+    <section id="page-plans" class="page" style="display:none;">
+      <div class="pl-tabs">
+        <button class="pl-tab active" data-ptab="list" onclick="plSwitchTab('list')">Планы</button>
+        <button class="pl-tab" data-ptab="audit" onclick="plSwitchTab('audit')">Помощник<span id="plAuditBadge" class="pl-tab-badge" style="display:none;">0</span></button>
+        <button class="pl-tab" data-ptab="servers" onclick="plSwitchTab('servers')">Серверы</button>
+        <button class="pl-tab" data-ptab="progress" onclick="plSwitchTab('progress')">Статистика</button>
+        <button class="pl-tab" data-ptab="history" onclick="plSwitchTab('history')">История</button>
+      </div>
+
+      <div id="ptab-list" class="pl-tabpane">
+        <div id="plSummary"></div>
+        <div class="pl-list-header">
+          <span class="panel-title">Планы резервного копирования</span>
+          <span class="bk-viewer-note"><i class="ti ti-eye" aria-hidden="true"></i> Доступ только для просмотра</span><button id="plNewPlanBtn" class="btn-accent" onclick="plNewPlan()"><i class="ti ti-plus" aria-hidden="true"></i> Новый план</button>
+        </div>
+        <div id="plList"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+
+      <div id="ptab-create" class="pl-tabpane" style="display:none;">
+        <div class="panel">
+          <div class="panel-title" id="plFormTitle">Новый план резервного копирования</div>
+          <div id="plCreateMsg"></div>
+          <div class="pl-form">
+            <label>Название плана</label>
+            <input type="text" id="plName" placeholder="FILESERVER44 → BACKUP">
+
+            <div class="pl-form-row">
+              <div><label>Владелец</label><input type="text" id="plOwner" placeholder="ваш логин" readonly></div>
+            </div>
+
+            <div class="pl-jobs-section">
+              <label>Задания копирования</label>
+              <div id="plJobsList" class="pl-jobs-list"></div>
+              <button type="button" class="btn-accent pl-add-job-compact" onclick="plAddJobRow()"><i class="ti ti-plus" aria-hidden="true"></i> Добавить копирование</button>
+              <div id="plJobsErr" class="pl-jobs-err" style="display:none;"></div>
+            </div>
+
+            <div class="pl-sched">
+              <div class="pl-sched-title"><i class="ti ti-clock" aria-hidden="true"></i> Расписание запуска</div>
+              <div class="pl-form-row">
+                <div style="flex:1 1 100%;"><label>Когда запускать</label>
+                  <input type="hidden" id="plSchedType" value="manual">
+                  <div class="pl-seg" id="plSchedSeg">
+                    <button type="button" class="pl-seg-btn on" data-val="manual" onclick="plSetSchedType('manual')">Вручную</button>
+                    <button type="button" class="pl-seg-btn" data-val="daily" onclick="plSetSchedType('daily')">Ежедневно</button>
+                    <button type="button" class="pl-seg-btn" data-val="weekdays" onclick="plSetSchedType('weekdays')">По будням</button>
+                    <button type="button" class="pl-seg-btn" data-val="weekly" onclick="plSetSchedType('weekly')">Еженедельно</button>
+                    <button type="button" class="pl-seg-btn" data-val="every_n_hours" onclick="plSetSchedType('every_n_hours')">Каждые N часов</button>
+                    <button type="button" class="pl-seg-btn" data-val="times_of_day" onclick="plSetSchedType('times_of_day')">Гибридное</button>
+                  </div>
+                </div>
+                <div id="plSchedTimeWrap" style="display:none;"><label>Время запуска</label>
+                  <div class="pl-time">
+                    <select id="plSchedHour" class="pl-time-sel" onchange="plSchedSummary()"></select>
+                    <span class="pl-time-colon">:</span>
+                    <select id="plSchedMin" class="pl-time-sel" onchange="plSchedSummary()"></select>
+                  </div>
+                </div>
+                <div id="plSchedHoursWrap" style="display:none;"><label>Интервал (часов)</label><input type="number" id="plSchedHours" oninput="plSchedSummary()" value="6" min="1" max="24"></div>
+              </div>
+              <div id="plSchedTimesWrap" class="pl-sched-times" style="display:none;">
+                <label>Времена запуска (можно несколько)</label>
+                <div class="pl-time-chips" id="plSchedTimesChips"></div>
+                <div class="pl-time-add-row">
+                  <div class="pl-time">
+                    <select id="plSchedTimesHour" class="pl-time-sel"></select>
+                    <span class="pl-time-colon">:</span>
+                    <select id="plSchedTimesMin" class="pl-time-sel"></select>
+                  </div>
+                  <button type="button" class="pl-btn pl-btn-edit" onclick="plAddSchedTime()"><i class="ti ti-plus" aria-hidden="true"></i> Добавить время</button>
+                </div>
+              </div>
+              <div id="plSchedDaysWrap" style="display:none;margin-top:8px;">
+                <label>Дни недели</label>
+                <div class="pl-days">
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="1"> Пн</label>
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="2"> Вт</label>
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="3"> Ср</label>
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="4"> Чт</label>
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="5"> Пт</label>
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="6"> Сб</label>
+                  <label class="pl-day"><input type="checkbox" onchange="plSchedSummary()" value="7"> Вс</label>
+                </div>
+              </div>
+              <div id="plSchedSummary" class="pl-sched-sum"></div>
+            </div>
+
+
+            <div class="pl-form-actions">
+              <button class="btn-accent" id="plSubmitBtn" onclick="plCreatePlan()">Создать план</button>
+              <button onclick="plSwitchTab('list')">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ptab-audit" class="pl-tabpane" style="display:none;">
+        <div id="plAuditBox"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+      <div id="ptab-servers" class="pl-tabpane" style="display:none;">
+        <div id="srvSummary"></div>
+        <div class="panel-title-row" style="margin:6px 0 10px;">
+          <span class="panel-title">Серверы и учётные данные для копирования</span>
+        </div>
+        <div class="srv-info"><i class="ti ti-info-circle" aria-hidden="true"></i><div>Учётные данные каждого сервера хранятся один раз и шифруются (Windows DPAPI на SRV296). При создании плана подтягиваются автоматически по имени сервера из пути — напр. \\FILESERVER44\… → FILESERVER44.</div></div>
+        <div class="srv-toolbar"><button id="srvNewBtn" class="btn-accent" onclick="srvNewForm()"><i class="ti ti-plus" aria-hidden="true"></i> Добавить сервер</button><div class="search-wrap"><i class="ti ti-search" aria-hidden="true"></i><input type="text" class="search-input" id="srvSearch" placeholder="Поиск по имени сервера" oninput="srvApplyFilter()"></div></div>
+
+        <div id="srvFormWrap" style="display:none;">
+          <div class="panel">
+            <div class="panel-title" id="srvFormTitle">Новый сервер</div>
+            <div id="srvFormMsg"></div>
+            <div class="pl-form">
+              <div class="pl-form-row">
+                <div><label>Имя сервера (как в UNC-пути)</label><input type="text" id="srvName" placeholder="FILESERVER44"></div>
+                <div><label>Хост / IP (необязательно)</label><input type="text" id="srvHost" placeholder="10.40.190.44"></div>
+              </div>
+              <div class="pl-cred">
+                <div class="pl-cred-title"><i class="ti ti-lock" aria-hidden="true"></i> Учётные данные (локальная учётка сервера для бэкапа)</div>
+                <div class="pl-form-row">
+                  <input type="text" id="srvUser" placeholder="Логин (напр. backup или FILESERVER44\backup)" autocomplete="off">
+                  <input type="password" id="srvPass" placeholder="Пароль" autocomplete="new-password">
+                </div>
+                <div class="pl-cred-note">Пароль шифруется на SRV296, в браузер не возвращается.</div>
+              </div>
+              <label>Доступ</label>
+              <select id="srvNote"><option value="чтение">чтение</option><option value="чтение/запись">чтение/запись</option></select>
+              <div class="pl-form-actions">
+                <button class="btn-accent" id="srvSubmitBtn" onclick="srvSave()">Сохранить</button>
+                <button onclick="srvCancelForm()">Отмена</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="srvList" class="srv-grid"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+
+      <div id="ptab-progress" class="pl-tabpane" style="display:none;">
+        <div class="panel-title" style="margin-bottom:14px;">Статистика копирования</div>
+        <div id="plStats"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+
+      <div id="ptab-history" class="pl-tabpane" style="display:none;">
+        <div class="panel-title" style="margin-bottom:12px;">История запусков</div>
+        <div id="plHistory"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+    </section>
+
+    <section id="page-monitoring" class="page" style="display:none;">
+      <div id="monKpis"></div>
+      <div class="hist-filters">
+        <div class="search-wrap" style="flex:0 1 260px;"><i class="ti ti-search" aria-hidden="true"></i><input type="text" class="search-input" id="monSearch" placeholder="Поиск по имени сервера"></div>
+        <span class="hist-filter-sep"></span>
+        <div id="monStatusFilters" class="hist-filter-line"></div>
+        <div class="hist-count" id="monUpdated"></div>
+      </div>
+      <div class="grid" id="monGrid"></div>
+    </section>
+
+    <section id="page-history" class="page" style="display:none;">
+      <div class="hist-filters">
+        <div class="search-wrap" style="flex:0 1 260px;"><i class="ti ti-search" aria-hidden="true"></i><input type="text" class="search-input" id="historySearch" placeholder="Поиск по имени сервера"></div>
+        <span class="hist-filter-sep"></span>
+        <div id="historyPeriodFilters" class="hist-filter-line"></div>
+        <span class="hist-filter-sep"></span>
+        <div id="historyStatusFilters" class="hist-filter-line"></div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;white-space:nowrap;"><input type="checkbox" id="historyAnomalyToggle" class="hist-anomaly-checkbox" onchange="historyPage=1;renderHistory()"> Только с аномалиями</label>
+        <div class="hist-count" id="historyCount"></div>
+      </div>
+      <div class="panel panel-flat"><div id="historyTable"></div><div id="historyPager"></div></div>
+    </section>
+
+    <section id="page-analytics" class="page" style="display:none;">
+      <div id="anKpis"></div>
+      <!-- ANALYTICS-V2 -->
+      <div class="split-2 an2-grid">
+        <div class="panel">
+          <div class="panel-title-row"><span class="panel-title">Успешность по дням</span><span class="an2-hint">7 дней · зелёный ≥ 95%, жёлтый ≥ 80%</span></div>
+          <div style="position:relative;height:130px;"><canvas id="an2Rate" role="img" aria-label="Успешность резервного копирования по дням"></canvas></div>
+          <div id="an2RateNote" class="an2-note"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title-row"><span class="panel-title">Скорость за 7 дней</span><span class="an2-hint">средняя и максимальная, МБ/с</span></div>
+          <div style="position:relative;height:130px;"><canvas id="an2Speed" role="img" aria-label="Скорость резервного копирования за 7 дней"></canvas></div>
+          <div id="an2SpeedNote" class="an2-note"></div>
+        </div>
+      </div>
+      <div class="panel" id="an2ProbPanel" style="display:none;">
+        <div class="panel-title">Проблемы сейчас</div>
+        <div id="anProblems"></div>
+      </div>
+      <div class="panel panel-flat">
+        <div class="panel-title-row"><span class="panel-title">Серверы</span><span class="an2-hint">последняя копия · нажмите на заголовок колонки — сортировка, на сервер — история скорости</span></div>
+        <div id="an2Table"><div class="empty-hint">Загрузка…</div></div>
+      </div>
+      <div id="anOld" style="position:absolute;left:-9999px;width:600px;height:300px;overflow:hidden;" aria-hidden="true">
+        <canvas id="speedByHostChart"></canvas><canvas id="statusDonutChart"></canvas><div id="anTopVolume"></div>
+      </div>
+    </section>
+
+    <section id="page-notifications" class="page" style="display:none;">
+      <div class="panel-title" style="margin-bottom:8px;">Сейчас на контроле</div>
+      <div id="notifLive"></div>
+      <div class="panel-title" style="margin:18px 0 8px;">Оборудование и электропитание</div>
+      <div id="notifHw"><div class="empty-hint">Загрузка…</div></div>
+      <div class="panel-title" style="margin:18px 0 8px;">История событий · 30 дней</div>
+      <div id="notifHistory"><div class="empty-hint">Загрузка…</div></div>
+    </section>
+
+    <section id="page-reports" class="page" style="display:none;"><!-- REPORTS-V4 -->
+      <div class="rp4-wrap">
+        <div class="panel rp4-box">
+          <div class="rp4-tb">
+            <label class="rp4-srch"><i class="ti ti-search" aria-hidden="true"></i><input id="rp4Q" type="search" placeholder="Фильтр: сервер, ВМ, NAS, Robocopy…" oninput="rp4Filter(this.value)"></label>
+            <button type="button" class="rp4-bt" id="rp4All" onclick="rp4AllOn()"><i class="ti ti-checks" aria-hidden="true"></i> Выбрать все</button>
+            <button type="button" class="rp4-bt" id="rp4None" onclick="rp4Clear()"><i class="ti ti-square-off" aria-hidden="true"></i> Снять</button>
+          </div>
+          <div id="rp4List"></div>
+        </div>
+        <div class="panel rp4-file">
+          <div id="rp4Cnt"></div><div id="rp4CntSub"></div>
+          <div class="rp4-cap">История и успешность за</div>
+          <div id="rp4Seg"></div>
+          <button id="rp4Btn" class="btn-accent" onclick="rp4Download()"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i> Скачать Excel</button>
+          <div id="rp4Hint" class="rp4-hint"></div><div id="rp4Last"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page" style="display:none;">
+      <div class="panel">
+        <div class="panel-title">Доступ к разделу «Резервное копирование»</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.6;max-width:680px;margin:0 0 18px;">
+          Доступ к этому разделу управляется через членство в группе Active Directory
+          <b>BackupMonitor</b> в домене <b>demo.local</b> — отдельно от доступа к видеонаблюдению.
+          Чтобы предоставить или отозвать доступ, обратитесь к системному администратору:
+          он добавит или исключит нужную учётную запись из этой группы в домене. Список ниже
+          показывает, кто состоит в группе прямо сейчас, и подтягивается из AD при каждом
+          открытии страницы — отдельно вести и синхронизировать его не нужно.
+          <br><br>
+          <b>Роли внутри раздела.</b> «Полный» — создаёт, правит, удаляет и запускает планы
+          копирования. «Просмотр» — видит те же экраны, историю и логи, но ничего не меняет:
+          кнопки изменения ему не показываются, а запрос в обход интерфейса сервер отклоняет.
+          Новый участник группы получает «Просмотр». Свою роль понизить нельзя.
+        </p>
+        <table class="data-table">
+          <thead><tr><th>Пользователь</th><th>Логин</th><th>Роль в разделе</th></tr></thead>
+          <tbody>
+                                        <tr>
+                <td>Гусев Бауыржан</td>
+                <td style="color:var(--text-muted);">MEsenov2</td>
+                <td>
+                                                        <select class="bk-role-sel" onchange="bkSetRole('MEsenov2', this)">
+                      <option value="admin">Полный</option>
+                      <option value="viewer" selected>Просмотр</option>
+                    </select>
+                                  </td>
+              </tr>
+                            <tr>
+                <td>Омаров Павел</td>
+                <td style="color:var(--text-muted);">DLebedev6</td>
+                <td>
+                                                        <select class="bk-role-sel" onchange="bkSetRole('DLebedev6', this)">
+                      <option value="admin" selected>Полный</option>
+                      <option value="viewer">Просмотр</option>
+                    </select>
+                                  </td>
+              </tr>
+                            <tr>
+                <td>Абенов Арман Александрович</td>
+                <td style="color:var(--text-muted);">BZaycev3</td>
+                <td>
+                                                        <select class="bk-role-sel" onchange="bkSetRole('BZaycev3', this)">
+                      <option value="admin" selected>Полный</option>
+                      <option value="viewer">Просмотр</option>
+                    </select>
+                                  </td>
+              </tr>
+                            <tr>
+                <td>Абенов Тимур</td>
+                <td style="color:var(--text-muted);">ARahimov4</td>
+                <td>
+                                                        <select class="bk-role-sel" onchange="bkSetRole('ARahimov4', this)">
+                      <option value="admin">Полный</option>
+                      <option value="viewer" selected>Просмотр</option>
+                    </select>
+                                  </td>
+              </tr>
+                            <tr>
+                <td>Смирнов Ринат</td>
+                <td style="color:var(--text-muted);">sgusev3</td>
+                <td>
+                                                        <select class="bk-role-sel" onchange="bkSetRole('sgusev3', this)">
+                      <option value="admin" selected>Полный</option>
+                      <option value="viewer">Просмотр</option>
+                    </select>
+                                  </td>
+              </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="page-about" class="page" style="display:none;">
+      <div class="panel" id="aboutPanel"></div>
+      <div class="panel" style="margin-top:14px;">
+        <div class="panel-title">Как работает мониторинг резервного копирования Acronis</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin:0;">
+          На каждом из 16 серверов с Acronis Backup Agent установлен скрипт-монитор, который
+          запускается по расписанию и читает журналы Acronis, не вмешиваясь в его работу.
+          Монитор определяет статус последнего задания резервного копирования — успех или
+          ошибку — и отдельно отслеживает каталогизацию: служебную операцию после бэкапа,
+          чья ошибка не считается провалом самого бэкапа. С версии 7.1 монитор также следит
+          за самим процессом копирования — измеряет скорость записи, объём уже скопированных
+          данных и оценивает время до завершения, а при отсутствии прогресса сигнализирует
+          о зависании. Все данные монитор передаёт через PC0306 Sender в PC0306, откуда их
+          и забирает этот дашборд.
+        </p>
+      </div>
+      <div class="panel" style="margin-top:14px;">
+        <div class="panel-title">Как работает модуль «Планы и задания» (графический Robocopy)</div>
+        <p style="font-size:13px;color:var(--text-dim);line-height:1.7;margin:0;">
+          Это отдельный модуль поверх того же сайта — графический аналог Robocopy для сценариев
+          копирования, которые раньше запускались вручную через bat-файлы. Оператор заводит в
+          справочнике серверы с учётными записями (пароли хранятся зашифрованными и в браузер
+          не возвращаются) и создаёт планы: откуда и куда копировать и в каком режиме —
+          зеркало (синхронизирует папки, удаляя в цели лишнее), копирование, перенос с удалением
+          источника или копирование файлов по маске. Задания запускаются вручную или по
+          расписанию: отдельная служба на сервере SRV296 реально выполняет robocopy и
+          показывает прогресс, статистику и историю запусков с логами.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="pl-server-clock">
+  <i class="ti ti-server" aria-hidden="true"></i>
+  <span>SRV270</span>
+  <span class="pl-server-clock-dot">&bull;</span>
+  <i class="ti ti-clock" aria-hidden="true"></i>
+  <span class="pl-server-clock-time" id="plServerClockTime">&mdash;</span>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+    <div id="modalTitle" class="modal-title"></div>
+    <div class="chart-wrap"><canvas id="histChart" role="img" aria-label="История скорости"></canvas></div>
+  </div>
+</div>
+
+<script>window.CURRENT_USER = "BZaycev3";</script>
+<script>window.BK_ROLE = "admin";</script>
+<script src="assets/app.js"></script>
+<script>/* BK-SIDEBAR-PIN v1 - переключатель «закрепить / свернуть меню» */
+(function () {
+  var root = document.documentElement;
+  function apply(v) {
+    root.setAttribute('data-sb', v);
+    try { localStorage.setItem('portal-sidebar', v); } catch (e) {}
+    var s = document.getElementById('sidebar');
+    var o = document.getElementById('drawerOverlay');
+    if (s) s.classList.remove('open');
+    if (o) o.classList.remove('open');
+  }
+  function bind() {
+    var b = document.getElementById('sbPin');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      apply(root.getAttribute('data-sb') === 'pin' ? 'off' : 'pin');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();</script>
+</body>
+</html>

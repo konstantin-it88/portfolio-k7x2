@@ -1,0 +1,1 @@
+{"jobs": [{"id": 30, "name": "IPPHONE", "source_path": "\\\\SRV296\\IPPHONE", "dest_path": "\\\\10.40.190.30\\Backup\\Day 1\\SRV296\\IPPHONE", "op_type": "MIRROR", "enabled": true, "file_mask": "", "exclude_dirs": "", "exclude_files": "\"*.cred\" \"_BACKUP_LOG_*.txt\" \"*.token\"", "min_age": 0, "max_age": 0}]}

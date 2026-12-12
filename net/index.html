@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="../demo-fetch.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Center — Демо-предприятие</title>
+<meta name="theme-color" content="#0a1120">
+<link rel="stylesheet" href="assets/css/net.css">
+<style>/* NET-REDESIGN v1 (v17): вкладки сайтов, «Требует внимания», «Сайты» */
+.sitebar{display:flex;gap:2px;margin:0 0 16px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:thin}
+.sitebar[hidden]{display:none}
+.stab{display:flex;flex-direction:column;gap:2px;padding:9px 16px 10px;cursor:pointer;user-select:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;color:var(--text-soft)}
+.stab:hover{color:var(--text);background:var(--panel-soft);border-radius:10px 10px 0 0}
+.stab.active{border-bottom-color:var(--blue);color:var(--text)}
+.stab .sn{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px}
+.stab .ss{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stab .sb{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--red-soft);color:var(--red)}
+.ov2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:16px}
+@media(max-width:1100px){.ov2{grid-template-columns:1fr}}
+.attn{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--border)}
+.attn:first-child{border-top:0;padding-top:2px}
+.attn .nm{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attn .mt{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attn .bd{flex:1;min-width:0}
+.attn .ag{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.attn .ag.old{color:var(--red)} .attn .ag.new{color:var(--orange)}
+.card.attncard{display:flex;flex-direction:column}
+#attn{flex:1;display:flex;flex-direction:column}
+.attn-ok{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 8px;
+  color:var(--green);font-weight:600;text-align:center}
+.attn-ok small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.attn-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;
+  color:var(--blue);text-decoration:none}
+.srow{display:grid;grid-template-columns:minmax(0,1.2fr) 74px minmax(0,1fr) 66px;align-items:center;gap:12px;
+  padding:9px 6px;border-top:1px solid var(--border);cursor:pointer;border-radius:8px}
+.srow:hover{background:var(--panel-soft)}
+.srow.hd{cursor:default;border-top:0;font-size:11px;color:var(--muted);padding-top:0}
+.srow.hd:hover{background:none}
+.srow .n{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;overflow:hidden;white-space:nowrap}
+.srow .c{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text-soft)}
+.srow .c.bad{color:var(--red);font-weight:600}
+.srow .bar{margin:0;height:6px}
+.srow .w{font-size:12px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.srow .w b{color:var(--text);font-weight:600}
+.tbl.withsite .c2{width:22%} .tbl.withsite .c4{width:17%} .tbl.withsite .c5{width:15%}
+.tbl .c7{width:12%;color:var(--text-soft)}
+.tbl:not(.withsite) .c7{display:none}
+/* NET-BKSTYLE v1 (v19): тёмная тема — токены Backup Center (backups/assets/style.css :root), светлая уже LIGHT-W11 */
+html[data-theme="dark"]{
+  --bg:#0a1120; --panel:#131b2e; --panel-soft:#182238;
+  --text:#c9d1d9; --muted:#9aa0ab; --border:#232d42; --text-soft:#9aa0ab;
+  --blue:#3b82f6; --blue-soft:rgba(59,130,246,.14);
+  --green:#22c55e; --green-soft:rgba(34,197,94,.12);
+  --red:#ef4444; --red-soft:rgba(239,68,68,.13);
+  --orange:#f59e0b; --orange-soft:rgba(245,158,11,.13);
+  --radius:12px; --shadow:none;
+}
+html[data-theme="dark"] body{-webkit-font-smoothing:auto}
+html[data-theme="dark"] .sidebar{background:#0d1526;border-right-color:var(--border)}
+html[data-theme="dark"] .nav-item{padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:400;color:var(--muted)}
+html[data-theme="dark"] .nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+html[data-theme="dark"] .nav-item.active{background:rgba(59,130,246,.14);color:var(--blue)}
+/* шапка меню — как .brand в Backup Center */
+.brand.bk{display:flex;align-items:center;gap:10px;padding:0 6px 18px;text-decoration:none;color:inherit}
+.brand.bk .brand-icon{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:8px;color:var(--muted);background:transparent}
+.brand.bk .brand-icon .i{width:16px;height:16px}
+.brand.bk:hover .brand-icon{border-color:var(--blue);color:var(--text)}
+.brand.bk .brand-title{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text);line-height:1.3}
+.brand.bk .brand-sub{font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+/* вес шрифта как в Backup Center: без 700–800 */
+#kpis .kpi2 .val,.st2 .val{font-weight:600}
+.hero h1{font-weight:600}
+.stab{font-weight:500}.stab.active{font-weight:600}
+/* NET-CALM v1 (v20): меньше жирного и рамок — глаз цепляется только за то, что упало */
+.hero{align-items:center}
+.hero > div:not(.headright){flex:1;min-width:0}
+.tblwrap{border:0;border-radius:0}
+.tbl th{background:none;font-weight:500}
+.tbl td{border-bottom-color:rgba(127,140,160,.10)}
+.tbl .c2{font-weight:500}
+.tbl .c4,.tbl .c5,.tbl .c3{color:var(--muted)}
+.tico{background:none;border:0;width:22px;color:var(--muted)}
+.st{font-weight:500;font-size:12px}
+.st.ok{color:var(--muted)} .st.ok .dot{background:var(--green)}
+.st.off{color:var(--red)}
+.pill{font-weight:500}
+.filters .pill,.cnt{background:transparent}
+.cnt{font-weight:500;color:var(--muted)}
+#kpis .kpi2 .val,.st2 .val{font-size:20px}
+.attn .nm{font-weight:500}
+.attn .ag{font-weight:500}
+.attn .tico{color:var(--red)}
+.ov2.one #attn{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));column-gap:36px}
+.ov2.one .attn:nth-child(2){border-top:0;padding-top:2px}
+.ov2.one .attn-more{grid-column:1/-1}
+.okbar{font-weight:500}
+.panel-head{font-weight:600}
+.srow .n{font-weight:500}
+.foot{color:var(--muted)}
+/* NET-SEG v1 (v21): фильтры одним сегментом, выбранное — мягкой заливкой, без двойной рамки */
+.seg{display:inline-flex;align-items:center;gap:2px;height:32px;padding:3px;box-sizing:border-box;
+  border:1px solid var(--border);border-radius:9px;background:transparent}
+.seg:not(:has(.pill:not([hidden]))){display:none}
+.filters .seg .pill{border:0;background:transparent;box-shadow:none;height:24px;padding:0 11px;border-radius:6px;
+  font-size:12px;font-weight:500;color:var(--muted)}
+.filters .seg .pill:hover{color:var(--text);background:var(--panel-soft)}
+.filters .seg .pill.active{background:var(--blue-soft);color:var(--blue);box-shadow:none}
+.filters .seg .pill.active[data-st="up"]{background:var(--green-soft);color:var(--green)}
+.filters .seg .pill.active[data-st="down"]{background:var(--red-soft);color:var(--red)}
+.tagsel{background-color:transparent;font-weight:500;font-size:12px;color:var(--muted);padding:0 28px 0 11px;border-radius:9px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+.tagsel:hover{border-color:var(--border);color:var(--text)}
+.search-box{background:transparent;border-radius:9px}
+.search-box:focus-within{border-color:var(--blue)}
+.cnt{border:0;padding:0 4px;font-size:12px}
+/* NET-EMPTY v1 (v22): пустое — тихо, без рамок */
+.agecol .ah{font-weight:600}
+.agecol .dev{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:9px 2px}
+.agecol .ah + .dev{border-top:0}
+.agecol .dev .nm{font-weight:500}
+.agecol .dev.none{justify-content:flex-start;padding:4px 2px;font-size:12px;color:var(--muted)}
+.agecol .dev.none.ok{color:var(--green)}
+/* NET-POLISH v1 (v23): клиенты — тонкие спокойные полосы, имя обычным начертанием */
+.crow{margin-bottom:12px}
+.crow .cn{font-weight:500}
+.crow .bar{height:4px;margin:6px 0 0}
+.crow .bar i{background:var(--blue)} .crow .bar i.warn{background:var(--orange)}
+.about-row b{font-weight:500}
+/* NET-LIGHT v1 (v18): легче — без теней и толстых плиток */
+.content .card{box-shadow:none}
+.sitebar{overflow-y:hidden;gap:22px;margin-bottom:14px}
+.stab{flex-direction:row;align-items:center;gap:7px;padding:7px 0 9px;border-radius:0!important;font-weight:600;font-size:13px}
+.stab:hover{background:none}
+.stab .sb{background:none;padding:0;font-size:12px}
+.okbar{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:12px;margin:0 0 14px;
+  background:var(--green-soft);color:var(--green);font-size:13px;font-weight:600}
+.okbar .i{width:17px;height:17px}.okbar span{color:var(--text-soft);font-weight:500}
+.okbar.bad{background:var(--red-soft);color:var(--red)}
+#kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--panel);
+  border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden}
+@media(max-width:900px){#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#kpis .card{border:0;border-left:1px solid var(--border);border-radius:0;background:none;padding:12px 18px;gap:4px}
+#kpis .card:first-child{border-left:0}
+#kpis .kpi2 .ic,#kpis .foot2{display:none}
+#kpis .kpi2 .val{font-size:22px;font-weight:700}
+#kpis .kpi2 .val small{font-size:13px}
+#kpis .sparkwrap,#kpis .spark{height:22px}
+.st2 .lbl{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.st2 .val{font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.st2 .val small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.st2 .val.bad{color:var(--red)}
+.st2 .ln{height:3px;border-radius:2px;background:var(--panel-soft);margin-top:8px;overflow:hidden}
+.st2 .ln i{display:block;height:3px;background:var(--blue)} .st2 .ln i.warn{background:var(--orange)} .st2 .ln i.bad{background:var(--red)}
+.ov2.one{grid-template-columns:1fr}
+.ov2{margin-top:0;margin-bottom:14px}
+.ov2 .card{padding:14px 16px}
+.attn{padding:7px 0}
+.tbl td{padding:7px 12px}
+.tbl .c4 i{display:inline;margin-left:6px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.st .dot{background:currentColor}
+.st.off i{font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}
+</style>
+<script>/* SB-PIN v2 - состояние меню до отрисовки, чтобы не мигало */
+(function () {
+  try {
+    var v = localStorage.getItem('portal-sidebar');
+    if (v !== 'pin' && v !== 'off') v = (window.innerWidth >= 1200) ? 'pin' : 'off';
+    document.documentElement.setAttribute('data-sb', v);
+  } catch (e) {
+    document.documentElement.setAttribute('data-sb', 'pin');
+  }
+})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M3 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M4 6.5l7 -1.1v6.1h-7z"/><path d="M11 5.2l9 -1.4v7.7h-9z"/><path d="M4 13.5h7v6.1l-7 -1.1z"/><path d="M11 13.5h9v7.7l-9 -1.4z"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v12a8 3 0 0 0 16 0v-12"/><path d="M12 15l.01 0"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 16a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l.01 0"/><path d="M7 17l.01 0"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 1.71"/><path d="M15 19l2 2l4 -4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></symbol>
+<symbol id="i-switch" viewBox="0 0 24 24"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M7 12l0 .01"/><path d="M10 12l0 .01"/><path d="M13 12l0 .01"/><path d="M16 12l0 .01"/></symbol>
+<symbol id="i-router" viewBox="0 0 24 24"><path d="M3 13m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M17 17l0 .01"/><path d="M13 17l0 .01"/><path d="M15 13v-2"/><path d="M11.75 8.75a4 4 0 0 1 6.5 0"/><path d="M8.5 6.5a8 8 0 0 1 13 0"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol>
+<symbol id="i-usercircle" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></symbol>
+</defs></svg>
+
+<div class="layout">
+  <aside class="sidebar" id="side">
+    <a class="brand bk" href="../" title="На главную портала">
+      <div class="brand-icon"><svg class="i"><use href="#i-net"/></svg></div>
+      <div><div class="brand-title">Network Center</div><div class="brand-sub">Демо-предприятие</div></div>
+    </a>
+    <a class="nav-item active" href="#" data-filter="all"><svg class="i"><use href="#i-net"/></svg><span>Все устройства</span></a>
+    <a class="nav-item" href="#" data-filter="switch"><svg class="i"><use href="#i-switch"/></svg><span>Коммутаторы</span></a>
+    <a class="nav-item" href="#" data-filter="ap"><svg class="i"><use href="#i-wifi"/></svg><span>Точки доступа</span></a>
+    <a class="nav-item" href="#" data-filter="offline"><svg class="i"><use href="#i-alert"/></svg><span>Не в сети</span></a>
+    <a class="nav-item" href="#" data-filter="clients"><svg class="i"><use href="#i-user"/></svg><span>Клиенты</span></a>
+    <div class="navsep"></div>
+    <a class="nav-item" href="#" data-filter="about"><svg class="i"><use href="#i-info"/></svg><span>О системе</span></a>
+    <div class="navsep"></div>
+    <a class="nav-item" href="../" target="_top"><svg class="i"><use href="#i-logout"/></svg><span>Выйти</span></a>
+  </aside>
+
+  <div class="content">
+    <div class="hero">
+        <button class="icon-btn sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+      <div>
+        <h1 id="h1">Сетевая инфраструктура</h1>
+        <div class="sub" id="subline">Загрузка данных…</div>
+      </div>
+      <div class="headright">
+        <button class="icon-btn" id="csvbtn" type="button" title="Экспорт списка в CSV">
+          <svg class="i"><use href="#i-down"/></svg></button>
+        <a class="icon-btn" href="https://10.40.88.10" target="_blank" rel="noopener" title="Открыть контроллер Omada">
+          <svg class="i"><use href="#i-ext"/></svg></a>
+        <button class="icon-btn" id="reloadbtn" type="button" title="Обновить сейчас">
+          <svg class="i"><use href="#i-refresh"/></svg></button>
+        <div class="theme-toggle">
+          <span data-theme-btn="light" title="Светлая тема"><svg class="i"><use href="#i-sun"/></svg></span>
+          <span data-theme-btn="dark" class="active" title="Тёмная тема"><svg class="i"><use href="#i-moon"/></svg></span>
+        </div>
+        <div class="user-chip" id="userchip" title="Demo">
+          <svg class="i"><use href="#i-usercircle"/></svg>
+          <div class="user-menu">
+            <div class="user-menu-name">Demo</div>
+            <a href="../" target="_top"><svg class="i s"><use href="#i-logout"/></svg>Выйти</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sitebar" id="sitebar" hidden></div>
+    <div class="okbar" id="okbar" hidden></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="ov2" id="gridrow">
+      <div class="card attncard" id="attncard">
+        <div class="panel-head"><span class="ph"><span class="kpi-icon red sm">
+          <svg class="i s"><use href="#i-alert"/></svg></span>Требует внимания</span><span class="r" id="attncnt"></span></div>
+        <div id="attn"></div>
+      </div>
+      <div class="card" id="rcard">
+        <div class="panel-head"><span id="rtitle">Ресурсы сети</span><span class="r" id="rsub">сейчас</span></div>
+        <div id="meters"></div>
+      </div>
+    </div>
+
+    <div class="card" id="agecard" hidden style="margin-top:16px">
+      <div class="panel-head">Не в сети — по давности<span class="r" id="offcnt"></span></div>
+      <div class="agewrap" id="ages"></div>
+    </div>
+
+    <div class="card" id="clientcard" hidden style="margin-top:16px">
+      <div class="panel-head">Клиенты<span class="r" id="clsub"></span></div>
+      <div class="two2">
+        <div><div class="subh">Проводные — по сетям</div><div id="clnets"></div></div>
+        <div><div class="subh">Wi-Fi — по сетям SSID</div><div id="clssids"></div></div>
+      </div>
+    </div>
+
+    <div id="aboutwrap" hidden>
+      <div class="card">
+        <div class="panel-head">Параметры мониторинга</div>
+        <div id="abouttbl"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="panel-head">Как устроен мониторинг сети</div>
+        <div class="about-text">
+          К коммутаторам и точкам доступа раздел не обращается вовсе — все данные берутся
+          у контроллера Omada, который и так знает состояние всего парка. На сервере PC0306
+          по расписанию запускается сборщик: он получает токен по Open API, забирает сводку
+          панели, список устройств и список клиентов, приводит их к плоским значениям и шлёт
+          через PC0306 Sender на хост <b>OMADA-CONTROLLER</b>. Настройки самого контроллера
+          при этом не меняются, SNMP на устройствах не нужен.
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="panel-head">Что раздел показывает</div>
+        <div class="about-text">
+          Сколько коммутаторов, точек доступа и маршрутизаторов на связи и сколько потеряно;
+          как давно упало каждое устройство — сегодня, на этой неделе или дольше недели;
+          занятость портов, загрузку канала в интернет и суммарное потребление PoE; сколько
+          клиентов сейчас в сети — проводных по VLAN и по Wi-Fi по именам сетей, отдельно
+          гостевых. Списки можно искать, фильтровать по состоянию, сортировать по любой
+          колонке и выгружать в CSV. Мини-графики в плитках показывают, как значение менялось
+          за последние сутки.
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="panel-head">Чего раздел пока не умеет</div>
+        <div class="about-text">
+          Нет карточки отдельного устройства: по клику на строку ничего не открывается.
+          Нет загрузки конкретных портов коммутатора, уровня сигнала и списка клиентов на
+          конкретной точке доступа. История хранится в PC0306, но на странице показана только
+          за сутки и только в плитках — полноценных графиков с выбором периода нет. Управлять
+          устройствами отсюда нельзя: перезагрузка и любые изменения делаются в самом
+          контроллере Omada.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="devcard" style="margin-top:16px">
+      <div class="panel-head"><span id="tabletitle">Все устройства</span></div>
+
+      <div class="filters">
+        <div class="search-box">
+          <svg class="i s"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Поиск по имени, адресу, модели">
+        </div>
+        <div class="seg">
+          <div class="pill active" data-st="all">Все</div>
+          <div class="pill" data-st="up"><span class="dot"></span>В сети</div>
+          <div class="pill" data-st="down"><span class="dot red"></span>Не в сети</div>
+        </div>
+        <select class="tagsel" id="tagf" title="Фильтр по тегам Omada">
+          <option value="">Все теги</option>
+        </select>
+        <div class="cnt" id="tblcount"></div>
+      </div>
+
+      <div class="tblwrap">
+        <table class="tbl" id="tbl">
+          <thead><tr>
+            <th class="c1"></th>
+            <th class="c2" data-sort="n">Наименование</th>
+            <th class="c7" data-sort="st">Сайт</th>
+            <th class="c3" data-sort="ip">IP-адрес</th>
+            <th class="c4" data-sort="m">Модель и прошивка</th>
+            <th class="c5" data-sort="mac">MAC-адрес</th>
+            <th class="c6" data-sort="s">Статус</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="empty" id="tblempty" hidden>ничего не найдено</div>
+
+      <div class="cam-pagination" id="pager">
+        <div class="per-page">Показывать по:
+          <select id="perpage">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="all">Все</option>
+          </select>
+        </div>
+        <div class="page-center">
+          <span class="page-info" id="pageinfo"></span>
+          <div class="page-row">
+            <button class="page-btn" id="prevpg" type="button" title="Назад"><svg class="i s"><use href="#i-chev-l"/></svg></button>
+            <span class="page-nums" id="pagenums"></span>
+            <button class="page-btn" id="nextpg" type="button" title="Вперёд"><svg class="i s fx"><use href="#i-chev-l"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Демо-предприятие · Отдел ИТ · данные из Omada Controller</span>
+      <span id="upd"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var D = null, H = null, filter = 'all';
+  // NET-SITES v1: DALL — ответ API целиком (все сайты), D — то, что видно на выбранном сайте
+  var DALL = null, site = '', MAIN_SITE = 'demo';
+  try { site = localStorage.getItem('net-site') || ''; } catch(e){}
+  var stFilter = 'all', tagFilter = '', page = 1, perPage = 20, sortKey = 's', sortDir = 1;
+
+  var TITLES = {all:'Все устройства', switch:'Коммутаторы', ap:'Точки доступа',
+                offline:'Не в сети', clients:'Клиенты', about:'О системе'};
+  var NET_VERSION = 'v23';
+  var HEADS = {
+    all:     ['Сетевая инфраструктура', 'Мониторинг устройств и состояния сети в реальном времени'],
+    switch:  ['Коммутаторы', 'Доступность и занятость портов'],
+    ap:      ['Точки доступа', 'Доступность и потребление PoE'],
+    offline: ['Не в сети', 'Что потеряно и как давно'],
+    clients: ['Клиенты', 'Кто сейчас в сети: проводные, Wi-Fi, гостевая'],
+    about:   ['О системе', 'Network Center — мониторинг сети на контроллере Omada']
+  };
+
+  function esc(s){ return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function icon(id, cls){ return '<svg class="i ' + (cls||'') + '"><use href="#' + id + '"/></svg>'; }
+  function num(n){
+    if (n == null) return '—';
+    var s = String(n), neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (neg ? '-' : '') + (p.length > 1 ? p[0] + ',' + p[1] : p[0]);
+  }
+  function pctOf(a, b){ return b ? (a / b * 100) : null; }
+
+  function plural(n, one, few, many){
+    var a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b > 1 && b < 5) return few;
+    if (b === 1) return one;
+    return many;
+  }
+
+  // «нет 46,9 ч» читалось плохо: пишем словами и с правильным окончанием
+  function agoText(h){
+    if (h == null) return '';
+    if (h < 1)  { var m = Math.max(1, Math.round(h * 60));
+                  return m + ' ' + plural(m, 'минуту', 'минуты', 'минут'); }
+    if (h < 48) { var hh = Math.round(h);
+                  return hh + ' ' + plural(hh, 'час', 'часа', 'часов'); }
+    var d = Math.round(h / 24);
+    return d + ' ' + plural(d, 'день', 'дня', 'дней');
+  }
+
+  // ---------- мини-график ----------
+  var sparkSeq = 0;
+  function spark(vals, color){
+    var v = (vals || []).filter(function(x){ return x != null; });
+    if (v.length < 2) return '';
+    var w = 120, h = 34, lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+    var rng = (hi - lo) || 1;
+    var pts = v.map(function(x, i){
+      return (i * w / (v.length - 1)).toFixed(1) + ',' + (h - 3 - (x - lo) / rng * (h - 8)).toFixed(1);
+    });
+    var gid = 'sp' + (++sparkSeq);
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">'
+      + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="' + color + '" stop-opacity=".30"/>'
+      + '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>'
+      + '<path d="M0,' + h + ' L' + pts.join(' L') + ' L' + w + ',' + h + ' Z" fill="url(#' + gid + ')"/>'
+      + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color
+      + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#5b6cf0';
+  }
+
+  // ---------- плитки ----------
+  function kpi(ico, cls, label, value, small, share, sparkVals, footCls, footText){
+    var col = cls === 'red' ? cssVar('--red') : cls === 'orange' ? cssVar('--orange')
+            : cls === 'green' ? cssVar('--green') : cssVar('--blue');
+    var sp = spark(sparkVals, col);
+    return '<div class="card kpi2">'
+      + '<div class="top"><div class="ic ' + cls + '">' + icon(ico) + '</div>'
+      + '<div class="tmain"><div class="lbl">' + esc(label) + '</div>'
+      + '<div class="val">' + esc(value) + (small ? '<small>' + esc(small) + '</small>' : '') + '</div>'
+      + '<div class="share">' + esc(share) + '</div></div></div>'
+      + (sp ? '<div class="sparkwrap">' + sp + '</div>' : '')
+      + (footText ? '<div class="foot2 ' + footCls + '"><span class="dot '
+          + (footCls === 'bad' ? 'red' : '') + '"></span>' + esc(footText) + '</div>' : '')
+      + '</div>';
+  }
+
+  // NET-LIGHT v1: число в полосе показателей (подпись, число, хвост, тонкая полоса)
+  function st2(label, val, small, cls, sub, pct, pcls){
+    return '<div class="card st2"><div class="lbl">' + esc(label) + '</div>'
+      + '<div class="val ' + (cls||'') + '">' + esc(val) + (small ? '<small>' + esc(small) + '</small>' : '') + '</div>'
+      + (sub ? '<div class="lbl" style="margin:3px 0 0">' + esc(sub) + '</div>' : '')
+      + (pct != null ? '<div class="ln"><i class="' + (pcls||'') + '" style="width:'
+          + Math.max(2, Math.min(100, Math.round(pct))) + '%"></i></div>' : '')
+      + '</div>';
+  }
+
+  // история за сутки есть только по всем сайтам вместе — на отдельном сайте графики не рисуем
+  function hs(key){ return (!site && H && H.ok && H.series && H.series[key]) ? H.series[key] : null; }
+
+  // ---------- сайты (NET-SITES v1) ----------
+  function siteOf(d){ return d.st || d.site || MAIN_SITE; }
+  function sitesList(){
+    var m = {};
+    ((DALL && DALL.devices_list) || []).forEach(function(d){
+      var k = siteOf(d);
+      m[k] = m[k] || {n:k, total:0, off:0};
+      m[k].total++; if (d.s !== 1) m[k].off++;
+    });
+    return Object.keys(m).map(function(k){ return m[k]; }).sort(function(a, b){
+      if (a.n === MAIN_SITE) return -1; if (b.n === MAIN_SITE) return 1;
+      return a.n < b.n ? -1 : 1;
+    });
+  }
+  function scope(){
+    if (!DALL || !DALL.ok || !site) return DALL;
+    var inv = (DALL.devices_list || []).filter(function(d){ return siteOf(d) === site; });
+    function cnt(t){
+      var a = inv.filter(function(d){ return d.t === t; }), on = a.filter(function(d){ return d.s === 1; }).length;
+      return {total:a.length, online:on, offline:a.length - on};
+    }
+    var dv = {gateway:cnt('gateway'), switch:cnt('switch'), ap:cnt('ap')};
+    var on = inv.filter(function(d){ return d.s === 1; }).length;
+    var x = {};
+    for (var k in DALL) x[k] = DALL[k];
+    x.devices = dv; x.devices_list = inv;
+    x.devices_total = inv.length; x.devices_online = on; x.devices_offline = inv.length - on;
+    x.offline = (DALL.offline || []).filter(function(o){ return (o.site || MAIN_SITE) === site; });
+    // NET-SITES v2: сводка своего сайта (канал, порты, PoE, клиенты) — из sites[] сборщика v4.1
+    var r = (DALL.sites || []).filter(function(z){ return z.n === site; })[0];
+    if (r) {
+      x.wan = {usage: r.wu, capacity: r.wc};
+      x.ports = {total: r.pt, used: (r.pt || 0) - (r.pf || 0), free: r.pf};
+      x.poe_watt = r.poe;
+      x.clients = {total: r.cl, wired: r.clw, wifi: r.clf, guest: r.clg, nets: r.nets || [], ssids: r.ssids || [],
+                   persite: true, split: !!(r.nets || r.ssids)};
+    } else {
+      // старый сборщик без сводки по сайтам: порты и PoE — только общие, канал — основного сайта
+      x.ports = {total:null, used:null, free:null}; x.poe_watt = null;
+      if (site !== MAIN_SITE) x.wan = {usage:null, capacity:null};
+    }
+    return x;
+  }
+  function renderSites(){
+    var bar = document.getElementById('sitebar'), ss = sitesList();
+    if (ss.length < 2) { bar.hidden = true; if (site) { site = ''; D = DALL; } return; }
+    if (site && !ss.some(function(x){ return x.n === site; })) { site = ''; D = DALL; }
+    var all = (DALL.devices_list || []), offAll = all.filter(function(d){ return d.s !== 1; }).length;
+    function tab(key, label, n, off){
+      return '<div class="stab' + (site === key ? ' active' : '') + '" data-site="' + esc(key) + '"'
+        + ' title="' + num(n - off) + ' из ' + num(n) + ' в сети">'
+        + esc(label) + (off ? '<span class="sb">' + num(off) + '</span>' : '') + '</div>';
+    }
+    bar.innerHTML = tab('', 'Все', all.length, offAll)
+      + ss.map(function(x){ return tab(x.n, x.n, x.total, x.off); }).join('');
+    bar.hidden = (filter === 'about');
+  }
+  function setSite(v){
+    site = v || '';
+    try { localStorage.setItem('net-site', site); } catch(e){}
+    D = scope(); page = 1; tagFilter = '';
+    var tf = document.getElementById('tagf'); if (tf) tf.value = '';
+    renderSites(); render();
+  }
+
+  function renderKpis(){
+    var sw = (D.devices && D.devices.switch) || {},
+        ap = (D.devices && D.devices.ap) || {},
+        gw = (D.devices && D.devices.gateway) || {},
+        w  = D.wan || {}, p = D.ports || {}, c = D.clients || {},
+        off = D.offline || [];
+    var mbps = (w.usage != null && w.capacity) ? Math.round(w.usage * w.capacity / 10) / 10 : null;
+    var ppct = p.total ? Math.round(p.used / p.total * 100) : 0;
+    var html;
+
+    if (filter === 'switch') {
+      html = kpi('i-switch', '', 'Коммутаторов всего', num(sw.total||0), '', 'в парке',
+                 null, '', '')
+           + kpi('i-check', 'green', 'В сети', num(sw.online||0), '',
+                 sw.total ? Math.round((sw.online||0)/sw.total*100) + ' % парка' : '',
+                 hs('sw.online'), 'good', 'по данным за сутки')
+           + kpi('i-alert', (sw.offline ? 'red' : 'green'), 'Не в сети', num(sw.offline||0), '',
+                 sw.offline ? 'требуют проверки' : 'все на связи',
+                 null, sw.offline ? 'bad' : 'good',
+                 sw.offline ? 'обрыв или питание' : 'все на связи')
+           + kpi('i-net', (ppct >= 90 ? 'orange' : ''), 'Порты заняты',
+                 num(p.used), ' / ' + num(p.total), ppct + ' % занято',
+                 null, 'good', 'свободно ' + num(p.free));
+    } else if (filter === 'ap') {
+      html = kpi('i-wifi', '', 'Точек доступа всего', num(ap.total||0), '', 'в парке', null, '', '')
+           + kpi('i-check', 'green', 'В сети', num(ap.online||0), '',
+                 ap.total ? Math.round((ap.online||0)/ap.total*100) + ' % парка' : '',
+                 hs('ap.online'), 'good', 'по данным за сутки')
+           + kpi('i-alert', (ap.offline ? 'orange' : 'green'), 'Не в сети', num(ap.offline||0), '',
+                 ap.offline ? 'требуют проверки' : 'все на связи',
+                 null, ap.offline ? 'bad' : 'good',
+                 ap.offline ? 'проверить PoE и кабель' : 'все на связи')
+           + kpi('i-bolt', '', 'PoE', num(D.poe_watt), ' Вт', 'потребление точек доступа',
+                 null, 'good', 'нагрузка в норме');
+    } else if (filter === 'offline') {
+      var oSw = off.filter(function(o){ return o.type === 'switch'; }).length;
+      var oAp = off.filter(function(o){ return o.type !== 'switch'; }).length;
+      var oWk = off.filter(function(o){ return o.offline_hours >= 168; }).length;
+      var oDay = off.filter(function(o){ return o.offline_hours != null && o.offline_hours < 24; }).length;
+      html = kpi('i-alert', (off.length ? 'red' : 'green'), 'Не в сети всего', num(off.length), '',
+                 off.length ? 'из ' + num(D.devices_total||0) + ' устройств' : 'парк на связи',
+                 null, off.length ? 'bad' : 'good',
+                 off.length ? num(Math.round(pctOf(off.length, D.devices_total)*10)/10) + ' % парка' : 'всё на связи')
+           + kpi('i-switch', (oSw ? 'red' : 'green'), 'Коммутаторов', num(oSw), '',
+                 oSw ? 'обрыв или питание' : 'все на связи', null, oSw ? 'bad' : 'good', '')
+           + kpi('i-wifi', (oAp ? 'orange' : 'green'), 'Точек доступа', num(oAp), '',
+                 oAp ? 'проверить PoE и кабель' : 'все на связи', null, oAp ? 'bad' : 'good', '')
+           + kpi('i-clock', (oWk ? 'red' : ''), 'Дольше недели', num(oWk), '',
+                 oDay ? 'за сутки упало ' + num(oDay) : 'за сутки потерь нет',
+                 null, oWk ? 'bad' : 'good', oWk ? 'требует решения' : '');
+    } else if (filter === 'clients') {
+      html = kpi('i-user', '', 'Клиентов всего', num(c.total), '', (site && !c.persite) ? 'по всем сайтам' : 'сейчас на сети', null, '', '')
+           + kpi('i-net', '', 'Проводные', num(c.wired), '',
+                 c.total ? Math.round((c.wired||0)/c.total*100) + ' % клиентов' : '', null, '', '')
+           + kpi('i-wifi', '', 'Wi-Fi', num(c.wifi), '',
+                 c.total ? Math.round((c.wifi||0)/c.total*100) + ' % клиентов' : '', null, '', '')
+           + kpi('i-shield', (c.guest ? 'orange' : ''), 'Гостевая сеть', num(c.guest), '',
+                 'отдельный SSID', null, '', '');
+    } else if (true) {
+      // NET-LIGHT v1: обзор — одна полоса из четырёх чисел
+      if (!site && multiSite()) {
+        var tot = D.devices_total || 0, sd = sitesDown();
+        html = st2('В сети', num(tot - off.length), '/ ' + num(tot), '', 'шлюзы ' + num(gw.online||0) + ' / ' + num(gw.total||0))
+             + st2('Не в сети', num(off.length), off.length ? 'на ' + sd + ' ' + plural(sd, 'сайте', 'сайтах', 'сайтах') : 'всё на связи', off.length ? 'bad' : '')
+             + st2('Коммутаторы', num(sw.online||0), '/ ' + num(sw.total||0), sw.offline ? 'bad' : '')
+             + st2('Точки доступа', num(ap.online||0), '/ ' + num(ap.total||0), ap.offline ? 'bad' : '');
+      } else {
+        var cnts = [];
+        if (sw.total) cnts.push(num(sw.total) + ' комм.');
+        if (ap.total) cnts.push(num(ap.total) + ' ' + plural(ap.total, 'точка', 'точки', 'точек'));
+        if (gw.total) cnts.push(gw.total > 1 ? num(gw.total) + ' шлюза' : 'шлюз');
+        var wPct = (w.usage != null && w.capacity) ? w.usage : null;
+        html = st2('Канал', mbps == null ? '—' : String(mbps).replace('.', ','),
+                   w.capacity ? 'Мбит/с из ' + num(w.capacity) : 'нет данных', '', '', wPct,
+                   wPct >= 80 ? 'bad' : (wPct >= 60 ? 'warn' : ''))
+             + st2('Порты', num(p.used), p.total == null ? 'нет данных' : '/ ' + num(p.total) + ' заняты', '', '',
+                   p.total ? p.used / p.total * 100 : null, ppct >= 90 ? 'bad' : (ppct >= 75 ? 'warn' : ''))
+             + st2('PoE', num(D.poe_watt), D.poe_watt == null ? 'нет данных' : 'Вт', '')
+             + st2('Устройства', num(D.devices_total || 0), cnts.join(' · '), '');
+      }
+    } else {
+      var gwLbl = (!site && multiSite()) ? 'Шлюзы' : 'Маршрутизатор';
+      html = kpi('i-switch', sw.offline ? 'red' : 'green', 'Коммутаторы',
+                 num(sw.online||0), ' / ' + num(sw.total||0),
+                 (sw.total ? Math.round((sw.online||0)/sw.total*100) + ' % в сети' : 'на сайте нет'),
+                 hs('sw.online'), sw.offline ? 'bad' : 'good',
+                 sw.offline ? sw.offline + ' не в сети' : 'все на связи')
+           + kpi('i-wifi', ap.offline ? 'orange' : 'green', 'Точки доступа',
+                 num(ap.online||0), ' / ' + num(ap.total||0),
+                 (ap.total ? Math.round((ap.online||0)/ap.total*100) + ' % в сети' : 'на сайте нет'),
+                 hs('ap.online'), ap.offline ? 'bad' : 'good',
+                 ap.offline ? ap.offline + ' не в сети' : 'все на связи')
+           + kpi('i-router', gw.offline ? 'red' : 'green', gwLbl,
+                 num(gw.online||0), ' / ' + num(gw.total||0),
+                 (gw.total ? Math.round((gw.online||0)/gw.total*100) + ' % в сети' : 'на сайте нет'),
+                 hs('gw.online'), gw.offline ? 'bad' : 'good',
+                 gw.offline ? gw.offline + ' не в сети' : 'в сети')
+           + ((!site && multiSite()) ? kpi('i-alert', off.length ? 'red' : 'green', 'Не в сети',
+                 num(off.length), ' / ' + num(D.devices_total || 0),
+                 off.length ? sitesDown() + ' ' + plural(sitesDown(), 'сайт', 'сайта', 'сайтов') + ' с потерями' : 'все сайты на связи',
+                 null, off.length ? 'bad' : 'good', off.length ? 'подробно — «Требует внимания»' : 'всё на связи') :
+             kpi('i-globe', (w.usage >= 80 ? 'orange' : ''), 'Канал в интернет',
+                 (mbps == null ? '—' : String(mbps).replace('.', ',')), ' Мбит/с',
+                 (w.capacity ? 'из ' + w.capacity + ' Мбит/с · ' + (w.usage || 0) + ' %' : 'нет данных'),
+                 hs('net.usage'), (w.usage >= 80 ? 'bad' : (w.capacity ? 'good' : '')),
+                 (w.capacity ? (w.usage >= 80 ? 'канал загружен' : 'нагрузка в норме') : 'по каналу сайта данных нет')));
+    }
+    document.getElementById('kpis').innerHTML = html;
+  }
+
+  // ---------- сводка «не в сети» с кольцом ----------
+  function donut(parts, size, stroke){
+    var tot = 0, i;
+    for (i = 0; i < parts.length; i++) tot += parts[i].v;
+    if (!tot) tot = 1;
+    var r = (size - stroke) / 2, c = size / 2, circ = 2 * Math.PI * r, off = 0;
+    var out = '<svg class="donut" viewBox="0 0 ' + size + ' ' + size + '">'
+      + '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" '
+      + 'stroke="var(--panel-soft)" stroke-width="' + stroke + '"/>';
+    for (i = 0; i < parts.length; i++) {
+      if (!parts[i].v) continue;
+      var seg = parts[i].v / tot * circ;
+      out += '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="'
+        + parts[i].c + '" stroke-width="' + stroke + '" stroke-dasharray="'
+        + seg.toFixed(2) + ' ' + (circ - seg).toFixed(2) + '" stroke-dashoffset="'
+        + (-off).toFixed(2) + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>';
+      off += seg;
+    }
+    return out + '</svg>';
+  }
+
+  function sitesDown(){ return sitesList().filter(function(x){ return x.off; }).length; }
+
+  // «Требует внимания»: упавшие устройства, самые давние сверху; пусто — одна зелёная строка
+  function renderAttn(){
+    var off = (D.offline || []).slice().sort(function(a, b){ return (b.offline_hours || 0) - (a.offline_hours || 0); });
+    var lim = 7, showSite = !site && multiSite();
+    var TN = {switch:'коммутатор', ap:'точка доступа', gateway:'шлюз'};
+    document.getElementById('attncnt').textContent = off.length
+      ? num(off.length) + ' ' + plural(off.length, 'устройство', 'устройства', 'устройств') : '';
+    if (!off.length) {
+      document.getElementById('attn').innerHTML = '<div class="attn-ok"><span class="kpi-icon green">'
+        + icon('i-check') + '</span><span>Все устройства на связи<small>'
+        + num(D.devices_total || 0) + ' ' + plural(D.devices_total || 0, 'устройство', 'устройства', 'устройств')
+        + (site ? ' на сайте ' + esc(site) : '') + ', упавших нет</small></span></div>';
+      return;
+    }
+    var html = off.slice(0, lim).map(function(o){
+      var h = o.offline_hours;
+      return '<div class="attn">' + devIcon(o.type)
+        + '<div class="bd"><div class="nm" title="' + esc(o.name) + '">' + esc(o.name) + '</div>'
+        + '<div class="mt">' + (showSite ? esc(o.site || MAIN_SITE) + ' · ' : '')
+        + esc(TN[o.type] || 'точка доступа') + ' · ' + esc(o.ip || '—') + '</div></div>'
+        + '<div class="ag ' + (h >= 168 ? 'old' : (h != null && h < 24 ? 'new' : '')) + '">'
+        + esc(agoText(h) || '—') + '</div></div>';
+    }).join('');
+    html += '<a class="attn-more" href="#" id="attnmore">' + (off.length > lim
+      ? 'Ещё ' + num(off.length - lim) + ' — весь список' : 'Подробно по давности')
+      + ' ' + icon('i-arrow', 's') + '</a>';
+    document.getElementById('attn').innerHTML = html;
+  }
+
+  // NET-LIGHT v1: всё в сети — зелёная строка вместо пустой карточки; ресурсы сайта — в полосе показателей
+  function renderOverview(){
+    var bar = document.getElementById('okbar'), grid = document.getElementById('gridrow');
+    if (filter === 'offline') {
+      var none = !(D.offline || []).length, tt = D.devices_total || 0;
+      bar.hidden = !none; bar.className = 'okbar';
+      if (none) bar.innerHTML = icon('i-check') + 'Все ' + num(tt) + ' ' + plural(tt, 'устройство', 'устройства', 'устройств')
+        + ' на связи' + (site ? '<span>· ' + esc(site) + '</span>' : '');
+      document.getElementById('kpis').hidden = none;
+      document.getElementById('agecard').hidden = none;
+      document.getElementById('devcard').hidden = none;
+      return;
+    }
+    if (filter !== 'all') { bar.hidden = true; return; }
+    var multi = !site && multiSite(), off = (D.offline || []).length;
+    var gw = (D.devices && D.devices.gateway) || {}, tot = D.devices_total || 0;
+    bar.hidden = !!off;
+    bar.className = 'okbar';
+    bar.innerHTML = icon('i-check') + 'Все ' + num(tot) + ' ' + plural(tot, 'устройство', 'устройства', 'устройств')
+      + ' на связи' + (gw.total ? '<span>· ' + (gw.total > 1 ? 'шлюзы онлайн' : 'шлюз онлайн') + '</span>' : '');
+    document.getElementById('attncard').hidden = !off;
+    document.getElementById('rcard').hidden = !multi;
+    grid.hidden = !off && !multi;
+    grid.className = 'ov2' + ((off && multi) ? '' : ' one');
+    if (off) renderAttn();
+    if (multi) renderSitesCard();
+  }
+
+  // правая карточка: на «Все сайты» — сайты рядом, на одном сайте — его ресурсы
+  function renderSitesCard(){
+    var ss = sitesList(), rows = (DALL.sites || []), inv = (DALL.devices_list || []);
+    document.getElementById('rtitle').textContent = 'Сайты';
+    document.getElementById('rsub').textContent = 'канал в интернет';
+    var html = '<div class="srow hd"><span>Сайт</span><span>В сети</span><span>Загрузка канала</span><span></span></div>';
+    html += ss.map(function(x){
+      var r = rows.filter(function(z){ return z.n === x.n; })[0] || {};
+      var gws = inv.filter(function(d){ return siteOf(d) === x.n && d.t === 'gateway'; });
+      var gwDown = gws.some(function(d){ return d.s !== 1; });
+      var u = r.wu, cap = r.wc, has = (u != null && cap);
+      var w = has ? '<b>' + String(u).replace('.', ',') + ' %</b>' : (gwDown ? 'шлюз вниз' : (cap ? '—' : 'нет WAN'));
+      return '<div class="srow" data-site="' + esc(x.n) + '" title="Открыть сайт ' + esc(x.n) + '">'
+        + '<span class="n"><span class="dot' + (x.off || gwDown ? ' red' : '') + '"></span>' + esc(x.n) + '</span>'
+        + '<span class="c' + (x.off ? ' bad' : '') + '">' + num(x.total - x.off) + ' / ' + num(x.total) + '</span>'
+        + '<span>' + (has ? '<div class="bar"><i class="' + (u >= 80 ? 'bad' : (u >= 60 ? 'warn' : '')) + '" style="width:'
+            + Math.max(2, Math.min(100, Math.round(u))) + '%;background:' + (u >= 60 ? '' : 'var(--blue)') + '"></i></div>'
+            + '<div class="pc" style="font-size:10.5px;color:var(--muted);margin-top:4px">из ' + num(cap) + ' Мбит/с</div>' : '') + '</span>'
+        + '<span class="w">' + w + '</span></div>';
+    }).join('');
+    document.getElementById('meters').innerHTML = html;
+  }
+
+  // ---------- три корзины по давности (экран «Не в сети») ----------
+  function renderAges(){
+    var off = (D.offline || []).slice();
+    var groups = [
+      {t:'Сегодня',        s:'меньше суток',   dot:'orange', items: off.filter(function(o){ return o.offline_hours != null && o.offline_hours < 24; })},
+      {t:'На этой неделе', s:'1–7 суток',      dot:'orange', items: off.filter(function(o){ return o.offline_hours >= 24 && o.offline_hours < 168; })},
+      {t:'Больше недели',  s:'требует решения',dot:'red',    items: off.filter(function(o){ return o.offline_hours >= 168; })}
+    ];
+    document.getElementById('offcnt').textContent =
+        off.length ? off.length + ' ' + plural(off.length, 'устройство', 'устройства', 'устройств') : 'все на связи';
+    document.getElementById('ages').innerHTML = groups.map(function(g){
+      var lim = 6, extra = g.items.length - lim;
+      var rows = g.items.slice(0, lim).map(function(o){
+        return '<div class="dev">' + devIcon(o.type)
+          + '<div><div class="nm">' + esc(o.name) + '</div>'
+          + '<div class="ip">' + esc(o.ip || '—') + (o.model ? ' · ' + esc(o.model) : '') + '</div></div>'
+          + '<div class="rt">' + esc(agoText(o.offline_hours)) + '</div></div>';
+      }).join('');
+      if (!rows) { rows = '<div class="dev none ok">' + icon('i-check', 's') + ' нет</div>'; }
+      else if (extra > 0) { rows += '<div class="dev none">и ещё ' + extra + ' — в списке ниже</div>'; }
+      return '<div class="agecol"><div class="ah"><span class="dot ' + (g.items.length ? g.dot : 'mute') + '"></span>'
+        + g.t + ' <span>· ' + g.s + '</span></div>' + rows + '</div>';
+    }).join('');
+  }
+
+  // ---------- ресурсы ----------
+  function resRow(ico, label, val, pct, sub, cls){
+    return '<div class="res"><div class="ic">' + icon(ico) + '</div><div class="body">'
+      + '<div class="r1"><span>' + esc(label) + '</span><b>' + esc(val) + '</b></div>'
+      + '<div class="bar"><i class="' + (cls||'') + '" style="width:'
+      + Math.max(2, Math.min(100, Math.round(pct))) + '%"></i></div>'
+      + '<div class="pc">' + esc(sub) + '</div></div></div>';
+  }
+
+  function renderMeters(){
+    document.getElementById('rtitle').textContent = 'Ресурсы сети';
+    document.getElementById('rsub').textContent = site ? 'сайт ' + site : 'сейчас';
+    var p = D.ports || {}, w = D.wan || {}, gw = (D.devices && D.devices.gateway) || {};
+    var pct = p.total ? Math.round(p.used / p.total * 100) : 0;
+    var poePct = Math.min(100, (D.poe_watt || 0) / 26);
+    var html = resRow('i-switch', 'Занятые порты (коммутаторы)', num(p.used) + ' / ' + num(p.total),
+                      pct, (p.total == null) ? 'нет данных по сайту' : pct + ' % занято, свободно ' + num(p.free),
+                      pct >= 90 ? 'bad' : (pct >= 75 ? 'warn' : ''))
+      + resRow('i-globe', 'Загрузка канала (интернет)',
+               (w.usage != null ? String(w.usage).replace('.', ',') : '—') + ' %',
+               w.usage || 0, (w.capacity == null && site) ? 'нет данных по каналу сайта'
+                             : 'из ' + (w.capacity || '—') + ' Мбит/с',
+               (w.usage >= 80 ? 'warn' : ''))
+      + resRow('i-bolt', 'PoE (общая нагрузка)', num(D.poe_watt) + ' Вт',
+               poePct, (D.poe_watt == null) ? 'нет данных по сайту'
+                            : (site ? 'потребление PoE на сайте' : Math.round(poePct) + ' % расчётного бюджета'), '');
+    html += '<div class="res"><div class="ic">' + icon('i-router') + '</div><div class="body">'
+      + '<div class="r1"><span>Статус шлюза</span><b style="color:var('
+      + (gw.offline ? '--red' : '--green') + ')">● ' + (gw.offline ? 'Не в сети' : 'Онлайн')
+      + '</b></div><div class="pc">' + num(gw.total || 0) + ' '
+      + plural(gw.total || 0, 'устройство', 'устройства', 'устройств') + ' в контроллере</div></div></div>';
+    document.getElementById('meters').innerHTML = html;
+  }
+
+  // ---------- тип устройства ----------
+  function devIcon(t){
+    var id = t === 'switch' ? 'i-switch' : (t === 'gateway' ? 'i-router' : 'i-wifi');
+    var ttl = t === 'switch' ? 'Коммутатор' : (t === 'gateway' ? 'Маршрутизатор' : 'Точка доступа');
+    return '<span class="tico" title="' + ttl + '">' + icon(id) + '</span>';
+  }
+
+  // ---------- таблица ----------
+  function devTags(d){
+    return String(d.g || '').split(',').map(function(x){ return x.trim(); })
+      .filter(function(x){ return x !== ''; });
+  }
+
+  // список тегов для выпадающего фильтра: у устройства их может быть несколько
+  // через запятую («AP-PRD, CIAB»), поэтому разбираем составные
+  function onThisScreen(d){
+    if (filter === 'switch' && d.t !== 'switch') return false;
+    if (filter === 'ap' && d.t !== 'ap') return false;
+    if (filter === 'offline' && d.s === 1) return false;
+    return true;
+  }
+
+  function fillTags(){
+    var sel = document.getElementById('tagf'), was = sel.value, cnt = {}, none = 0;
+    (D.devices_list || []).filter(onThisScreen).forEach(function(d){
+      var t = devTags(d);
+      if (!t.length) { none++; return; }
+      t.forEach(function(x){ cnt[x] = (cnt[x] || 0) + 1; });
+    });
+    var html = '<option value="">Все теги</option>';
+    Object.keys(cnt).sort().forEach(function(k){
+      html += '<option value="' + esc(k) + '">' + esc(k) + ' · ' + cnt[k] + '</option>';
+    });
+    if (none) html += '<option value="\u0000">без тега · ' + none + '</option>';
+    sel.innerHTML = html;
+    sel.value = was;
+    if (sel.value !== was) { sel.value = ''; tagFilter = ''; }
+  }
+
+  function ipKey(ip){
+    var p = String(ip || '').split('.');
+    if (p.length !== 4) return -1;
+    return ((+p[0]) * 16777216) + ((+p[1]) * 65536) + ((+p[2]) * 256) + (+p[3]);
+  }
+
+  function listFor(){
+    var q = (document.getElementById('q').value || '').toLowerCase().trim();
+    return (D.devices_list || []).filter(function(d){
+      if (filter === 'switch' && d.t !== 'switch') return false;
+      if (filter === 'ap' && d.t !== 'ap') return false;
+      if (filter === 'offline' && d.s === 1) return false;
+      if (filter !== 'offline') {
+        if (stFilter === 'up' && d.s !== 1) return false;
+        if (stFilter === 'down' && d.s === 1) return false;
+      }
+      if (tagFilter) {
+        var t = devTags(d);
+        if (tagFilter === '\u0000') { if (t.length) return false; }
+        else if (t.indexOf(tagFilter) < 0) return false;
+      }
+      if (!q) return true;
+      return (String(d.n||'') + ' ' + String(d.ip||'') + ' ' + String(d.m||'') + ' ' + siteOf(d)
+              + ' ' + String(d.mac||'') + ' ' + String(d.fw||'')).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function sortList(list){
+    var k = sortKey, dir = sortDir;
+    list.sort(function(a, b){
+      var r;
+      if (k === 'ip')      r = ipKey(a.ip) - ipKey(b.ip);
+      else if (k === 'st') r = siteOf(a).localeCompare(siteOf(b), 'ru');
+      else if (k === 'mac') r = String(a.mac||'').localeCompare(String(b.mac||''));
+      else if (k === 's')  r = (a.s - b.s);
+      else                 r = String(a[k]||'').localeCompare(String(b[k]||''), 'ru');
+      if (!r) r = String(a.n||'').localeCompare(String(b.n||''), 'ru');
+      return r * dir;
+    });
+    return list;
+  }
+
+  function renderPager(total){
+    var pages = perPage === 'all' ? 1 : Math.max(1, Math.ceil(total / perPage));
+    if (page > pages) page = pages;
+    var from = total ? (perPage === 'all' ? 1 : (page - 1) * perPage + 1) : 0;
+    var to   = perPage === 'all' ? total : Math.min(total, page * perPage);
+    document.getElementById('pageinfo').textContent =
+      total ? ('Показано ' + from + '–' + to + ' из ' + num(total)) : 'ничего не найдено';
+    var nums = [], i;
+    if (pages <= 7) { for (i = 1; i <= pages; i++) nums.push(i); }
+    else {
+      nums.push(1);
+      if (page > 3) nums.push('…');
+      for (i = Math.max(2, page - 1); i <= Math.min(pages - 1, page + 1); i++) nums.push(i);
+      if (page < pages - 2) nums.push('…');
+      nums.push(pages);
+    }
+    document.getElementById('pagenums').innerHTML = nums.map(function(x){
+      return x === '…' ? '<span class="page-dots">…</span>'
+        : '<button type="button" class="page-num' + (x === page ? ' active' : '') + '" data-pg="' + x + '">' + x + '</button>';
+    }).join('');
+    document.getElementById('prevpg').disabled = (page <= 1);
+    document.getElementById('nextpg').disabled = (page >= pages);
+  }
+
+  function renderTable(){
+    var list = sortList(listFor());
+    var total = list.length;
+    var pages = perPage === 'all' ? 1 : Math.max(1, Math.ceil(total / perPage));
+    if (page > pages) page = pages;
+    var slice = perPage === 'all' ? list : list.slice((page - 1) * perPage, page * perPage);
+
+    document.getElementById('tbl').classList.toggle('withsite', !site && multiSite());
+    var t = document.getElementById('tbl').getElementsByTagName('tbody')[0];
+    t.innerHTML = slice.map(function(d){
+      // прошивка приходит как «5.30.23 Build 20260509 Rel.23533» — в колонке
+      // показываем только номер, полную строку прячем в подсказку
+      var fw = String(d.fw || ''), fwShort = fw.split(' ')[0];
+      return '<tr><td class="c1">' + devIcon(d.t) + '</td>'
+        + '<td class="c2" title="' + esc(d.n) + '">' + esc(d.n) + '</td>'
+        + '<td class="c7">' + esc(siteOf(d)) + '</td>'
+        + '<td class="c3">' + esc(d.ip || '—') + '</td>'
+        + '<td class="c4">' + esc(d.m || '')
+          + (fwShort ? '<i title="' + esc(fw) + '">' + esc(fwShort) + '</i>' : '') + '</td>'
+        + '<td class="c5 mac">' + esc(d.mac || '—') + '</td>'
+        + '<td class="c6">' + (d.s === 1
+            ? '<span class="st ok"><span class="dot"></span>в сети</span>'
+            : '<span class="st off"><span class="dot"></span>' + esc(agoText(d.h) || 'не в сети') + '</span>')
+        + '</td></tr>';
+    }).join('');
+    document.getElementById('tblempty').hidden = total > 0;
+    document.getElementById('pager').hidden = total <= 10;
+    document.getElementById('tblcount').textContent =
+      num(total) + ' ' + plural(total, 'устройство', 'устройства', 'устройств');
+    document.getElementById('tabletitle').textContent = TITLES[filter] || 'Все устройства';
+    document.querySelectorAll('#tbl thead th[data-sort]').forEach(function(th){
+      th.className = th.className.replace(/ ?(asc|desc)/g, '')
+        + (th.getAttribute('data-sort') === sortKey ? (sortDir > 0 ? ' asc' : ' desc') : '');
+    });
+    renderPager(total);
+  }
+
+  function multiSite(){ return sitesList().length > 1; }
+
+  // ---------- клиенты ----------
+  function renderClients(){
+    var c = D.clients || {}, nets = c.nets || [], ssids = c.ssids || [];
+    var max = Math.max(1, Math.max.apply(null, nets.map(function(x){return x.c;}).concat([1])));
+    var maxs = Math.max(1, Math.max.apply(null, ssids.map(function(x){return x.c;}).concat([1])));
+    document.getElementById('clsub').textContent =
+      'всего ' + num(c.total) + ' · проводных ' + num(c.wired)
+      + ' · Wi-Fi ' + num(c.wifi) + ' · гостевых ' + num(c.guest);
+    function row(name, sub, n, pct, cls){
+      return '<div class="crow"><div class="cl"><span class="cn">' + esc(name) + '</span>'
+        + '<span class="cs">' + esc(sub) + '</span><b>' + num(n) + '</b></div>'
+        + '<div class="bar"><i class="' + (cls||'') + '" style="width:'
+        + Math.max(2, Math.round(pct)) + '%"></i></div></div>';
+    }
+    document.getElementById('clnets').innerHTML = nets.length
+      ? nets.map(function(x){
+          return row(x.n, x.vid != null ? 'VLAN ' + x.vid : '', x.c, x.c / max * 100, '');
+        }).join('')
+      : '<div class="empty">нет данных</div>';
+    document.getElementById('clssids').innerHTML = ssids.length
+      ? ssids.map(function(x){
+          var guest = /guest|гост/i.test(x.n);
+          return row(x.n, guest ? 'гостевая' : 'Wi-Fi', x.c, x.c / maxs * 100, guest ? 'warn' : '');
+        }).join('')
+      : '<div class="empty">нет данных</div>';
+  }
+
+  function renderAbout(){
+    var rows = [
+      ['Контроллер', 'TP-Link Omada OC400 · 10.40.88.10'],
+      ['Сайтов контроллера', num(sitesList().length) + ' · ' + sitesList().map(function(x){ return x.n; }).join(', ')],
+      ['Устройств под наблюдением', num((DALL.devices_list || []).length)],
+      ['Клиентов сейчас', num(DALL.clients ? DALL.clients.total : 0)],
+      ['Способ сбора', 'Omada Open API v3 — без SNMP и без доступа к устройствам'],
+      ['Источник данных', 'PC0306 Server (10.40.190.16), хост OMADA-CONTROLLER'],
+      ['Сборщик', '/opt/omada/omada_collect.py на PC0306, по расписанию'],
+      ['Интервал сбора', '~5 минут'],
+      ['Автообновление страницы', 'данные — каждую минуту, графики — раз в 5 минут'],
+      ['Глубина мини-графиков', '24 часа, 30 точек'],
+      ['Доступ к разделу', 'доменная группа NetworkMonitor'],
+      ['Версия раздела', NET_VERSION]
+    ];
+    document.getElementById('abouttbl').innerHTML = rows.map(function(r){
+      return '<div class="about-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+    }).join('');
+  }
+
+  // ---------- экраны ----------
+  function subline(){
+    var c = D.clients || {}, off = (D.offline || []).length;
+    var tail = D.stale ? ' · данные устарели' : '';
+    if (filter === 'switch')  { var sw = (D.devices && D.devices.switch) || {};
+      return num(sw.online||0) + ' из ' + num(sw.total||0) + ' на связи' + (site ? ' · ' + site : '') + tail; }
+    if (filter === 'ap')      { var ap = (D.devices && D.devices.ap) || {};
+      return num(ap.online||0) + ' из ' + num(ap.total||0) + ' на связи' + (site ? ' · ' + site : '') + tail; }
+    if (filter === 'offline') return (off ? num(off) + ' из ' + num(D.devices_total||0) + ' устройств' : 'потерь нет')
+           + (site ? ' · ' + site : '') + tail;
+    if (filter === 'clients') return num(c.total) + ' сейчас на сети'
+           + (site ? (c.persite ? ' · ' + site + (c.split ? '' : ' (разбивка по сетям и SSID — на «Все сайты»)')
+                                : ' (по всем сайтам — клиенты по сайтам не разбиваются)') : '') + tail;
+    if (site) return 'Сайт ' + site + ' · устройств ' + num(D.devices_total||0)
+           + ' · не в сети ' + num(off) + tail;
+    return 'Контроллер OC400 · устройств ' + num(D.devices_total||0)
+           + ' · клиентов ' + num(c.total) + tail;
+  }
+
+  function setView(v){
+    filter = v;
+    var isCl  = (v === 'clients');
+    var isAll = (v === 'all');
+    var isOff = (v === 'offline');
+    var isAb  = (v === 'about');
+    document.getElementById('kpis').hidden       = isAb;
+    document.getElementById('okbar').hidden      = true;
+    document.getElementById('aboutwrap').hidden  = !isAb;
+    document.getElementById('gridrow').hidden    = !isAll;
+    document.getElementById('agecard').hidden    = !isOff;
+    document.getElementById('clientcard').hidden = !isCl;
+    document.getElementById('devcard').hidden    = isCl || isAb;
+    document.getElementById('devcard').className = 'card' + ((isAll || isCl) ? '' : ' full');
+    document.getElementById('q').value = '';
+    stFilter = 'all'; tagFilter = ''; page = 1; sortKey = 's'; sortDir = 1;
+    document.getElementById('tagf').value = '';
+    document.querySelectorAll('.filters .pill').forEach(function(x){
+      x.classList.toggle('active', x.getAttribute('data-st') === 'all');
+      x.hidden = isOff;
+    });
+    document.getElementById('h1').textContent = HEADS[v][0];
+    if (D && D.ok) render(); else document.getElementById('subline').textContent = HEADS[v][1];
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function render(){
+    if (!D || !D.ok) {
+      document.getElementById('subline').textContent = 'Данные недоступны';
+      return;
+    }
+    document.getElementById('subline').textContent =
+      (filter === 'about') ? HEADS[filter][1]
+      : (filter === 'all' && !site) ? HEADS[filter][1] : subline();
+    document.getElementById('sitebar').hidden = (filter === 'about') || !multiSite();
+    var t = new Date().toLocaleTimeString('ru-RU').slice(0,5);
+    document.getElementById('upd').textContent =
+      (D.stale ? 'данные устарели · ' : '') + 'обновлено ' + t;
+    if (filter === 'about') { renderAbout(); return; }
+    renderKpis();
+    renderOverview();
+    if (filter === 'offline') renderAges();
+    if (filter === 'clients') { renderClients(); } else { fillTags(); renderTable(); }
+  }
+
+  // ---------- загрузка ----------
+  function load(){
+    fetch('api.php?path=network', {credentials:'same-origin'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        DALL = d;
+        // полный список приходит под ключом inventory: devices занят разбивкой по типам
+        DALL.devices_list = Array.isArray(d.inventory) ? d.inventory : [];
+        D = scope();
+        if (DALL.ok) renderSites();
+        render();
+      })
+      .catch(function(){ document.getElementById('subline').textContent = 'Не удалось получить данные'; });
+  }
+
+  function loadHistory(){
+    fetch('api.php?path=network/history', {credentials:'same-origin'})
+      .then(function(r){ return r.json(); })
+      .then(function(h){ H = h; if (D && D.ok) renderKpis(); })
+      .catch(function(){ H = null; });
+  }
+
+  // ---------- экспорт ----------
+  function exportCsv(){
+    var list = sortList(listFor());
+    var head = ['Наименование','Сайт','IP-адрес','MAC-адрес','Модель','Прошивка','Теги','Тип','Статус','Не в сети'];
+    var rows = list.map(function(d){
+      return [d.n || '', siteOf(d), d.ip || '', d.mac || '', d.m || '', d.fw || '', d.g || '',
+              d.t === 'switch' ? 'Коммутатор' : (d.t === 'gateway' ? 'Маршрутизатор' : 'Точка доступа'),
+              d.s === 1 ? 'в сети' : 'не в сети',
+              d.s === 1 ? '' : agoText(d.h)];
+    });
+    var csv = [head].concat(rows).map(function(r){
+      return r.map(function(x){ return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';');
+    }).join('\r\n');
+    // BOM — иначе Excel откроет кириллицу кракозябрами
+    var blob = new Blob(['﻿' + csv], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'omada_' + (site ? site + '_' : '') + (TITLES[filter] || 'devices') + '_'
+      + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  // ---------- обработчики ----------
+  document.querySelectorAll('.nav-item[data-filter]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      document.querySelectorAll('.nav-item[data-filter]').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+      setView(a.getAttribute('data-filter'));
+    });
+  });
+
+  function goOffline(ev){
+    if (ev) ev.preventDefault();
+    var nav = document.querySelector('.nav-item[data-filter="offline"]');
+    if (nav) nav.click();
+  }
+  document.getElementById('attn').addEventListener('click', function(ev){
+    if (ev.target.closest('#attnmore')) goOffline(ev);
+  });
+  document.getElementById('meters').addEventListener('click', function(ev){
+    var r = ev.target.closest('.srow[data-site]'); if (!r) return;
+    setSite(r.getAttribute('data-site'));
+  });
+  document.getElementById('sitebar').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-site]'); if (!b) return;
+    setSite(b.getAttribute('data-site'));
+  });
+  document.getElementById('csvbtn').addEventListener('click', function(ev){
+    ev.preventDefault(); exportCsv();
+  });
+  function forceReload(ev){
+    if (ev) ev.preventDefault();
+    var b = document.getElementById('reloadbtn');
+    b.classList.add('spin');
+    setTimeout(function(){ b.classList.remove('spin'); }, 900);
+    load(); loadHistory();
+  }
+  document.getElementById('reloadbtn').addEventListener('click', forceReload);
+
+  document.getElementById('q').addEventListener('input', function(){
+    page = 1; if (D) renderTable();
+  });
+  document.querySelectorAll('.filters .pill').forEach(function(x){
+    x.addEventListener('click', function(){
+      document.querySelectorAll('.filters .pill').forEach(function(y){ y.classList.remove('active'); });
+      x.classList.add('active');
+      stFilter = x.getAttribute('data-st'); page = 1;
+      if (D) renderTable();
+    });
+  });
+  document.getElementById('tagf').addEventListener('change', function(){
+    tagFilter = this.value; page = 1;
+    if (D) renderTable();
+  });
+  document.querySelectorAll('#tbl thead th[data-sort]').forEach(function(th){
+    th.addEventListener('click', function(){
+      var k = th.getAttribute('data-sort');
+      if (sortKey === k) { sortDir = -sortDir; } else { sortKey = k; sortDir = 1; }
+      page = 1; if (D) renderTable();
+    });
+  });
+  document.getElementById('perpage').addEventListener('change', function(){
+    var v = this.value; perPage = (v === 'all') ? 'all' : parseInt(v, 10);
+    page = 1; if (D) renderTable();
+    try { localStorage.setItem('net-perpage', v); } catch(e){}
+  });
+  (function(){
+    var sel = document.getElementById('perpage'), v = null;
+    try { v = localStorage.getItem('net-perpage'); } catch(e){}
+    if (!v) return;
+    var ok = Array.prototype.some.call(sel.options, function(o){ return o.value === v; });
+    if (!ok) return;
+    sel.value = v; perPage = (v === 'all') ? 'all' : parseInt(v, 10);
+  })();
+  document.getElementById('prevpg').addEventListener('click', function(){
+    if (page > 1) { page--; if (D) renderTable(); }
+  });
+  document.getElementById('nextpg').addEventListener('click', function(){
+    page++; if (D) renderTable();
+  });
+  document.getElementById('pagenums').addEventListener('click', function(ev){
+    var b = ev.target.closest('.page-num'); if (!b) return;
+    page = parseInt(b.getAttribute('data-pg'), 10); if (D) renderTable();
+  });
+
+  function applyTheme(mode){
+    document.documentElement.setAttribute('data-theme', mode);
+    document.querySelectorAll('.theme-toggle span').forEach(function(x){
+      x.classList.toggle('active', x.getAttribute('data-theme-btn') === mode);
+    });
+    try { localStorage.setItem('monitor-theme', mode); } catch(e){}
+    if (D && D.ok) render();
+  }
+  try {
+    var saved = localStorage.getItem('monitor-theme');
+    if (saved === 'light' || saved === 'dark') applyTheme(saved);
+  } catch(e){}
+  document.querySelectorAll('.theme-toggle span').forEach(function(x){
+    x.addEventListener('click', function(){ applyTheme(x.getAttribute('data-theme-btn')); });
+  });
+
+  // меню пользователя: открывается по клику, закрывается кликом мимо
+  var chip = document.getElementById('userchip');
+  chip.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    chip.classList.toggle('open');
+  });
+  document.addEventListener('click', function(){ chip.classList.remove('open'); });
+
+  load();
+  loadHistory();
+  setInterval(function(){ if (!document.hidden) load(); }, 60000);
+  setInterval(function(){ if (!document.hidden) loadHistory(); }, 300000);
+})();
+</script>
+<script>/* SB-PIN v2 - переключатель «закрепить / свернуть меню», общий на весь портал */
+(function () {
+  var root = document.documentElement;
+  function apply(v) {
+    root.setAttribute('data-sb', v);
+    try { localStorage.setItem('portal-sidebar', v); } catch (e) {}
+  }
+  function toggle() {
+    apply(root.getAttribute('data-sb') === 'pin' ? 'off' : 'pin');
+  }
+  function bind() {
+    var ids = ['sbPin', 'collapse'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = document.getElementById(ids[i]);
+      if (b) b.addEventListener('click', toggle);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();</script>
+<script>/* THEME-SYNC v1: тема из другой вкладки портала применяется сразу */(function(){window.addEventListener('storage',function(e){if(e.key!=='monitor-theme')return;var t=e.newValue;if(t!=='light'&&t!=='dark')return;document.documentElement.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}});})();</script>
+</body>
+</html>

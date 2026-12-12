@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="demo-fetch.js"></script>
+<script id='thm-init'>(function(){try{var m=localStorage.getItem('portal-theme-mode');var mt=localStorage.getItem('monitor-theme');if(!m){m=mt||'dark';}else if(m!=='auto'&&mt&&mt!==m){m=mt;}var d=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)').matches:false;var t=(m==='auto')?(d?'dark':'light'):m;document.documentElement.setAttribute('data-theme',t);localStorage.setItem('portal-theme-mode',m);localStorage.setItem('monitor-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уведомления</title>
+<meta name="theme-color" content="#0a1830">
+<link rel="icon" href="assets/demo-favicon.png">
+<link rel="apple-touch-icon" href="assets/hub-app-icon.png">
+<meta name="apple-mobile-web-app-title" content="IT HUB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="assets/css/hub.css">
+<script>/* SB-PIN v2 - состояние меню до отрисовки, чтобы не мигало */
+(function () {
+  try {
+    var v = localStorage.getItem('portal-sidebar');
+    if (v !== 'pin' && v !== 'off') v = (window.innerWidth >= 1200) ? 'pin' : 'off';
+    document.documentElement.setAttribute('data-sb', v);
+  } catch (e) {
+    document.documentElement.setAttribute('data-sb', 'pin');
+  }
+})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M3 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M4 6.5l7 -1.1v6.1h-7z"/><path d="M11 5.2l9 -1.4v7.7h-9z"/><path d="M4 13.5h7v6.1l-7 -1.1z"/><path d="M11 13.5h9v7.7l-9 -1.4z"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v12a8 3 0 0 0 16 0v-12"/><path d="M12 15l.01 0"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 16a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l.01 0"/><path d="M7 17l.01 0"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 1.71"/><path d="M15 19l2 2l4 -4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M20 3h-2a2 2 0 0 0 -2 2v14a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-14a2 2 0 0 0 -2 -2z"/><path d="M16 4h-11a3 3 0 0 0 -3 3v10a3 3 0 0 0 3 3h11"/><path d="M12 8h-6v3h6z"/><path d="M12 14v.01M9 14v.01M6 14v.01M12 17v.01M9 17v.01M6 17v.01"/></symbol>
+</defs></svg>
+<style id="menu-prefs">
+.side2 .nav-hide{display:none}
+.side2.mshow .nav-hide{display:flex;opacity:.5}
+.side2.mnohead .navgrp .navg{display:none}
+.side2.mnobadge .edocnt{display:none!important}
+.side2 .nav-more{display:block;padding:6px 12px;font-size:11.5px;color:var(--dim2);text-decoration:none;cursor:pointer}
+.side2 .nav-more:hover{color:var(--txt)}
+.side2 .nav-cust{color:var(--dim)}
+.medit-h,.medit-b,.me-grip,.me-eye{display:none}
+.side2.medit .medit-h{display:block;margin:2px 0 4px;padding:8px 12px;border-radius:10px;background:rgba(91,108,240,.16);color:var(--txt);font-size:12.5px;font-weight:600}
+.side2.medit .medit-h span{display:block;font-weight:400;color:var(--dim2);font-size:11px;margin-top:1px}
+.side2.medit .medit-b{display:flex;gap:8px;padding:8px 2px 4px}
+.medit-b button,.set-btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer;background:transparent;color:var(--txt)}
+.medit-b button{flex:1}
+.medit-b #meDone{background:#5b6cf0;border-color:#5b6cf0;color:#fff}
+.side2.medit .navgrp .navg{display:flex!important;align-items:center;gap:6px}
+.side2.medit .nav-hide{display:flex;opacity:.45}
+.side2.medit .nav-hide .me-eye{opacity:1}
+.side2.medit .nav-more,.side2.medit .nav-cust{display:none}
+.side2.medit .nav,.side2.medit .nav.noacc{pointer-events:auto;cursor:default}
+.side2.medit .nav{white-space:normal;line-height:1.25;gap:8px;padding-right:6px}
+.side2.medit .nav .me-eye{flex:0 0 auto}
+.side2.medit .nav.noacc{opacity:.6}
+.side2.medit .nav .lk,.side2.medit .nav:after,.side2.medit .nav .navtag,.side2.medit .nav .edocnt{display:none!important}
+.side2.medit .me-grip{display:inline-flex;align-items:center;justify-content:center;width:14px;flex:0 0 14px;margin-left:-4px;cursor:grab;color:var(--dim2);touch-action:none}
+.side2.medit .me-eye{display:inline-flex;margin-left:auto;background:none;border:0;padding:2px;color:var(--dim);cursor:pointer}
+.side2.medit .nav-hide .me-eye{color:var(--dim2)}
+.me-grip svg,.me-eye svg{width:14px;height:14px}
+.side2 .me-drag{background:rgba(91,108,240,.22)!important;outline:1px dashed #5b6cf0;border-radius:10px}
+@media(min-width:901px){
+  html[data-sb="pin"] .app.mcompact{grid-template-columns:66px 1fr}
+  html[data-sb="pin"] .app.mcompact .side2{padding-left:8px;padding-right:8px}
+  html[data-sb="pin"] .app.mcompact .side2 .lgt,
+  html[data-sb="pin"] .app.mcompact .side2 .navg,
+  html[data-sb="pin"] .app.mcompact .side2 .nav-more{display:none}
+  html[data-sb="pin"] .app.mcompact .side2 .lgrow{flex-direction:column;gap:6px;align-items:center}
+  html[data-sb="pin"] .app.mcompact .side2 .lg2{padding:4px 0 8px}
+  html[data-sb="pin"] .app.mcompact .side2 .nav{font-size:0;justify-content:center;padding:10px 0;gap:0;position:relative}
+  html[data-sb="pin"] .app.mcompact .side2 .nav .navtag,
+  html[data-sb="pin"] .app.mcompact .side2 .nav .lk,
+  html[data-sb="pin"] .app.mcompact .side2 .nav:after{display:none}
+  html[data-sb="pin"] .app.mcompact .side2 .edocnt{position:absolute;top:3px;right:6px;min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px}
+}
+</style>
+<style id="edo-nav">.nav-edo[hidden]{display:none!important}.nav .edocnt{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}.nav .edocnt[hidden]{display:none}</style>
+<div class="app">
+  <aside class="side2" id="side">
+    <!-- LOGO v2: верблюд с эмблемы приложения без круга, название в две строки. -->
+    <!-- BROW v1: в приложении у окна своя полоса с вкладками, вторая строка под ней лишняя.
+         Там шапки на ПК нет, а кнопка «свернуть меню» стоит здесь, у логотипа. -->
+    <div class="lgrow">
+      <a class="lg lg2" href="./" title="На главную">
+      <svg class="camel" viewBox="0 0 460 249" aria-hidden="true"><defs><linearGradient id="camelg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="c1"/><stop offset="1" class="c2"/></linearGradient></defs><g transform="translate(-28,-133)"><path fill="url(#camelg)" fill-rule="evenodd" d="M270,372C269,372 269,368 269,364C269,358 269,356 266,353C261,346 251,338 242,336C241,335 238,337 232,341C221,350 214,354 205,358C202,360 198,362 197,362C194,364 175,366 168,366L160,366L161,362C161,361 161,358 161,356C162,355 162,352 163,351C163,349 163,349 175,349C192,349 203,346 215,337C223,330 223,330 211,327C203,325 200,323 189,309C184,302 177,294 175,292C173,291 169,287 166,284C163,281 160,279 160,279C159,279 155,283 149,287C133,301 130,302 104,310C101,311 95,312 92,313C87,313 86,314 84,316C82,320 76,337 76,340C76,340 75,343 73,344C64,352 57,359 52,363L48,366L44,359C40,350 40,350 45,349C56,346 64,333 68,309C69,306 70,302 71,301C72,299 84,293 87,293C90,293 101,286 106,282C112,276 115,270 116,263C117,260 118,255 118,252C120,244 117,242 105,242C97,242 78,244 74,246C71,247 53,249 44,250C36,250 33,249 36,246C41,241 51,239 81,236C95,234 106,232 118,228C125,225 134,217 141,206C151,192 156,185 170,168C186,148 191,143 198,142C209,141 211,142 222,158C231,171 236,172 246,163C253,156 260,152 265,152C277,152 282,157 304,188C312,199 326,208 344,213C348,214 353,216 354,216C355,217 360,217 365,217C373,217 377,216 384,214C385,213 386,213 388,213C392,211 399,204 402,197C405,191 406,185 408,173C409,162 416,159 438,162C442,163 451,164 456,164C472,165 475,167 479,178C483,188 483,189 478,191C475,193 473,193 463,194C448,194 442,195 438,201C437,204 434,208 432,210C429,213 427,217 425,218C421,225 409,244 407,246C405,251 395,264 391,268C384,275 381,276 365,277C343,278 342,279 349,290C353,296 358,300 386,321C418,346 422,349 431,362C438,373 439,373 421,373L406,373L405,370C404,369 403,366 403,365C402,363 400,359 400,357C397,349 395,346 392,345C390,345 382,338 373,330C355,313 333,298 321,294C319,293 316,292 315,292C312,291 286,291 278,292C271,294 270,295 262,311C260,315 257,320 256,322C254,323 253,325 253,325C253,326 270,334 272,334C278,334 296,358 296,366C296,367 297,368 297,369C298,369 298,371 298,371C297,373 271,374 270,372ZM239,314C244,308 246,304 247,296C248,286 247,286 231,279C225,276 213,272 212,273C211,273 212,290 213,293C213,295 214,298 215,302C217,309 218,310 223,313C226,314 229,315 231,316C236,318 235,319 239,314Z"/></g></svg>
+      <span class="lgt"><span class="lg-k">demo</span><span class="lg-n">IT HUB</span></span>
+    </a>
+      <button class="sb-pin sb-pin2" id="sbPin2" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+    </div>
+    <a class="nav" href="./"><svg class="i"><use href="#i-home"/></svg>Главная</a>
+    <div class="medit-h">Настройка меню<span>⋮⋮ — перетащить, глаз — скрыть или показать</span></div>
+    <div class="navgs" id="navGroups"><div class="navgrp" data-g="it"><div class="navg">ИТ-разделы</div><a class="nav" data-id="video" title="Видеонаблюдение" href="video/"><svg class="i"><use href="#i-video"/></svg>Видеонаблюдение<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav" data-id="backups" title="Резервное копирование" href="backups/"><svg class="i"><use href="#i-db"/></svg>Резервное копирование<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav" data-id="keyward" title="Менеджер паролей" href="keyward/"><svg class="i"><use href="#i-key"/></svg>Менеджер паролей<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav" data-id="net" title="Сеть" href="net/"><svg class="i"><use href="#i-net"/></svg>Сеть<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav" data-id="access" title="Матрица доступов" href="access/"><svg class="i"><use href="#i-shield"/></svg>Матрица доступов<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav" data-id="phone" title="IP-телефония" href="phone/"><svg class="i"><use href="#i-tel"/></svg>IP-телефония<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav on" data-id="notify" title="Уведомления" href="notify.html"><svg class="i"><use href="#i-bell"/></svg>Уведомления<svg class="i lk"><use href="#i-lock"/></svg></a></div><div class="navgrp" data-g="staff"><div class="navg">Сотруднику</div><a class="nav" data-id="files" title="Мои файлы" href="files/"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/><path d="M12 6v7M9 10l3 3 3-3"/></svg>Мои файлы<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav nav-edo" id="navEdo" data-id="edo" href="https://edo.demo.local/" target="_blank" rel="noopener" title="Документооборот — edo.demo.local"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Документооборот<b class="edocnt" id="edoCnt" hidden>0</b></a><a class="nav" data-id="contacts" title="Адресная книга" href="contacts/"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.6"/><path d="M8.5 16.5c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4M3 7h2M3 12h2M3 17h2"/></svg>Адресная книга<svg class="i lk"><use href="#i-lock"/></svg></a></div><div class="navgrp" data-g="ref"><div class="navg">Справочники</div><a class="nav" data-id="reestr" title="Реестр" href="reestr/"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Реестр<svg class="i lk"><use href="#i-lock"/></svg></a><a class="nav" data-id="guides" href="guides.php" title="Инструкции"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/></svg>Инструкции<em class="navtag">скоро</em></a></div></div>
+        <div class="medit-b"><button type="button" id="meReset" title="Порядок и видимость пунктов — как по умолчанию">Сбросить</button><button type="button" id="meDone">Готово</button></div>
+    <div class="navsp"></div>
+    <a class="nav nav-cust" id="navCust" href="#" title="Настроить меню: порядок и скрытые пункты"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Настроить меню</a>
+    <a class="nav" href="settings.php" title="Настройки"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Настройки</a>
+    <a class="nav nav-out" href="./" title="Выйти и вернуться на страницу входа" target="_top"><svg class="i"><use href="#i-logout"/></svg>Выйти</a>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <div class="top">
+      <div class="zone-l">
+        <button class="burger sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+        <button class="burger" id="burger" type="button" aria-label="Меню"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+      </div>
+      <div></div>
+      <!-- HDR-B v1: справа только колокольчик и значок пользователя. Выбор темы — в «Настройках». -->
+      <div class="zone-r hdr2">
+                <a class="hbtn bell" id="bell" title="Требует внимания" hidden>
+          <svg class="i"><use href="#i-bell"/></svg><b id="bellcnt"></b></a>
+        <div class="attnp" id="attnp" hidden>
+          <div class="ah">Требует внимания <span id="attnhead"></span></div>
+          <div class="al" id="attnlist"></div>
+          <div class="af">Список обновляется вместе со сводкой, раз в минуту</div>
+        </div>
+                <div class="usr2" id="usr">
+          <button class="hbtn" type="button" title="Вы вошли как Demo" aria-label="Меню пользователя"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.8a6.5 6.5 0 0 1 11.6 0"/></svg></button>
+          <div class="umenu" id="umenu">
+            <div class="uhead">
+              <div class="un">Demo</div>
+              <div class="ul">bzaycev3@demo.local</div>
+            </div>
+            <a href="./" target="_top"><svg class="i s"><use href="#i-logout"/></svg> Выйти из портала</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+<style>
+/* Страница сама несёт свои стили (общий hub.css не трогаем); всё — внутри .ntf. */
+.ntf{--n-card:#f5f7f9;--n-soft:#e8edf1;--n-text:#252a31;--n-mut:#5f738c;--n-line:#e3e8ec;--n-acc:#e0b400;--n-accs:#fdf6d8;
+  --n-on:#252a31;--n-field:#e8edf1;--n-pop:#ffffff;--n-popl:#dfe5ea;--n-flap:#b8860b;--n-flaps:#fdf3d6;--n-green:#12a868;--n-greens:#e3f5ec;--n-open:#d2575c;--n-idle:#9aa7b4;--n-red:#e5484d;--n-reds:#fdeaea;
+  color:var(--n-text);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:14px}
+html[data-theme="dark"] .ntf{--n-card:#27272e;--n-soft:#3c3c42;--n-text:#e8e8ea;--n-mut:#97979b;--n-line:#33333a;--n-acc:#ffd400;--n-accs:#34321f;
+  --n-on:#17171e;--n-field:#36363d;--n-pop:#303038;--n-popl:#44444c;--n-flap:#e0a84a;--n-flaps:#35301f;--n-green:#36c98a;--n-greens:#1f3329;--n-open:#e0787b;--n-idle:#6b6b73;--n-red:#ff5a5f;--n-reds:#3a2326}
+.ntf [hidden]{display:none!important}
+.ntf .nh{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ntf .nh h1{margin:0;font-size:22px;font-weight:500}
+.ntf .nsub{color:var(--n-mut);font-size:13px;margin-top:2px}
+.ntf .tabs{display:flex;gap:4px;background:var(--n-card);border-radius:20px;padding:4px;margin-left:auto}
+.ntf .tabs a,.ntf .seg button{font:inherit;padding:6px 16px;border-radius:16px;color:var(--n-mut);font-size:13px;text-decoration:none;white-space:nowrap;border:0;background:transparent;cursor:pointer}
+.ntf .tabs a.on,.ntf .seg button.on{background:var(--n-soft);color:var(--n-text)}
+.ntf .seg{display:flex;gap:4px;background:var(--n-field);border-radius:20px;padding:4px;flex-shrink:0}
+.ntf .cap{color:var(--n-mut);font-size:12.5px;margin:4px 4px 8px}
+.ntf .card{background:var(--n-card);border-radius:16px;padding:4px 18px}
+.ntf .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.ntf .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ntf .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--n-line);min-width:0}
+.ntf .row:last-child{border-bottom:0}
+.ntf label.row{cursor:pointer}
+.ntf .tx{flex:1;min-width:0}
+.ntf .tx b{display:block;font-weight:400}
+.ntf .tx span{display:block;color:var(--n-mut);font-size:12.5px}
+.ntf .i{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--n-mut)}
+.ntf .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--n-mut)}
+.ntf .dot.s2{background:#5aa7ff}.ntf .dot.s3{background:var(--n-acc)}.ntf .dot.s4{background:#ff8a4c}.ntf .dot.s5{background:var(--n-red)}
+.ntf .sw{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:11px;background:var(--n-soft);position:relative;cursor:pointer;flex-shrink:0;margin:0;border:0;transition:background .15s}
+.ntf .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.ntf .sw:checked{background:var(--n-acc)}
+.ntf .sw:checked::after{left:19px}
+.ntf .cb{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:5px;border:1.5px solid var(--n-mut);margin:0;cursor:pointer;position:relative;vertical-align:middle}
+.ntf .cb:checked{background:var(--n-acc);border-color:var(--n-acc)}
+.ntf .cb:checked::after{content:"";position:absolute;left:5.5px;top:1.5px;width:4px;height:9px;border:solid var(--n-on);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ntf select,.ntf input[type=time]{font:inherit;font-size:13.5px;color:var(--n-text);background:var(--n-field);border:0;border-radius:9px;padding:5px 8px;color-scheme:light;max-width:100%}
+html[data-theme="dark"] .ntf select,html[data-theme="dark"] .ntf input[type=time]{color-scheme:dark}
+.ntf table{width:100%;border-collapse:collapse}
+.ntf th{color:var(--n-mut);font-weight:400;font-size:12.5px;text-align:left;padding:11px 0 9px}
+.ntf td{padding:9px 0;border-top:1px solid var(--n-line)}
+.ntf th.c,.ntf td.c{text-align:center;width:92px}
+.ntf td.nm{white-space:nowrap;padding-right:10px}
+.ntf td.nm .i{vertical-align:-3px;margin-right:9px}
+.ntf tr.off td.nm{color:var(--n-mut)}
+.ntf .lv{display:flex;flex-direction:column}
+.ntf .lv button{font:inherit;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;cursor:pointer;border:0;border-bottom:1px solid var(--n-line);background:transparent;color:var(--n-text)}
+.ntf .lv button:last-child{border-bottom:0}
+.ntf .lv .rd{width:17px;height:17px;border-radius:50%;border:2px solid var(--n-mut);flex-shrink:0;position:relative}
+.ntf .lv button.on .rd{border-color:var(--n-acc)}
+.ntf .lv button.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--n-acc)}
+.ntf .lv .dots{display:flex;gap:4px;flex-shrink:0}
+.ntf .lv .dots i{width:8px;height:8px;border-radius:50%;background:var(--n-soft)}
+.ntf .lv .dots i.s2{background:#5aa7ff}.ntf .lv .dots i.s3{background:var(--n-acc)}.ntf .lv .dots i.s4{background:#ff8a4c}.ntf .lv .dots i.s5{background:var(--n-red)}
+.ntf .two{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.ntf .two .row:nth-last-child(-n+2){border-bottom:0}
+.ntf .tm{display:flex;align-items:center;gap:6px;color:var(--n-mut);font-size:12.5px;flex-shrink:0}
+.ntf .row.off .tm,.ntf .row.off .tx{opacity:.55}
+/* строка «ночью»: заголовок и выключатель сверху, время — строкой ниже (на любой ширине) */
+.ntf .row.qn{flex-wrap:wrap}
+.ntf .row.qn .tx{flex:1 1 60%}
+.ntf .row.qn .sw{order:2}
+.ntf .row.qn .tm{order:3;flex-basis:100%}
+.ntf th .sm{display:none}
+.ntf td .dd{max-width:230px}
+.ntf .tag{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--n-greens);color:var(--n-green);margin-left:6px;white-space:nowrap}
+.ntf .btn{font:inherit;font-size:13px;border-radius:10px;padding:7px 14px;cursor:pointer;border:0;background:var(--n-soft);color:var(--n-text);white-space:nowrap}
+.ntf .btn.pri{background:var(--n-acc);color:var(--n-on)}
+.ntf .note{padding:14px 0;color:var(--n-mut);font-size:13px}
+.ntf .note b{display:block;color:var(--n-text);font-weight:400;font-size:14px;margin-bottom:2px}
+.ntf .err,.ntf .okmsg{padding:9px 14px;border-radius:10px;font-size:13px}
+.ntf .err{background:var(--n-reds);color:var(--n-red)}
+.ntf .okmsg{background:var(--n-greens);color:var(--n-green)}
+.ntf .foot2{font-size:12.5px;color:var(--n-mut);margin:2px 4px}
+.ntf .foot2 a{color:var(--n-text)}
+.ntf .nsr + .nlink{margin-left:0}
+.ntf .nlink{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--n-mut);font-size:13px;text-decoration:none;align-self:center}
+.ntf .nlink:hover{color:var(--n-text)}
+.ntf .nlink .i{width:15px;height:15px;color:inherit}
+.ntf .ut{display:flex;align-items:flex-end;gap:22px;border-bottom:1px solid var(--n-line);flex-wrap:wrap}
+.ntf .ut > button{font:inherit;border:0;background:transparent;color:var(--n-mut);padding:9px 0;cursor:pointer;position:relative;white-space:nowrap}
+.ntf .ut > button i{font-style:normal;margin-left:6px;opacity:.7}
+.ntf .ut > button.on{color:var(--n-text)}
+.ntf .ut > button.on i{opacity:1}
+.ntf .ut > button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--n-acc)}
+/* свой выпадающий список */
+.ntf .dd{position:relative;display:inline-block;max-width:100%}
+.ntf .ddb{font:inherit;font-size:13px;display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--n-mut);cursor:pointer;padding:9px 0;white-space:nowrap;max-width:100%}
+.ntf .ddb:hover,.ntf .dd.open .ddb{color:var(--n-text)}
+.ntf .ddb span{overflow:hidden;text-overflow:ellipsis}
+.ntf .ddb svg{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.ntf .dd.open .ddb svg{transform:rotate(180deg)}
+.ntf .dd.fill{display:block}
+.ntf .dd.fill .ddb{width:100%;justify-content:space-between;background:var(--n-field);color:var(--n-text);border-radius:9px;padding:6px 10px;font-size:13.5px}
+.ntf .ddm{position:absolute;top:calc(100% + 4px);left:0;z-index:40;min-width:100%;background:var(--n-pop);border:1px solid var(--n-popl);border-radius:12px;padding:5px;
+  box-shadow:0 12px 32px rgba(0,0,0,.32);display:flex;flex-direction:column;gap:1px}
+.ntf .dd.up .ddm{top:auto;bottom:calc(100% + 4px)}
+.ntf .dd.right .ddm{left:auto;right:0}
+.ntf .ddm button{font:inherit;font-size:13.5px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--n-text);padding:7px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.ntf .ddm button:hover{background:var(--n-soft)}
+.ntf .ddm button.on{color:var(--n-acc)}
+.ntf .ddm button.on::after{content:"";margin-left:auto;width:5px;height:9px;border:solid var(--n-acc);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-1px)}
+.ntf .ut .gap{flex:1}
+.ntf .nsr{font:inherit;font-size:13px;width:260px;max-width:100%;margin-left:auto;background:var(--n-card);color:var(--n-text);border:0;border-radius:10px;padding:7px 12px;outline:0}
+.ntf .nsr::placeholder{color:var(--n-mut)}
+.ntf .day{color:var(--n-mut);font-size:12.5px;padding:14px 4px 5px;opacity:.8}
+.ntf .it{display:grid;grid-template-columns:20px minmax(0,1.1fr) minmax(0,1.7fr) 132px 150px 46px;align-items:center;gap:0 14px;padding:0 4px;min-height:44px;border-bottom:1px solid var(--n-line)}
+.ntf .it .d{display:flex;align-items:center;justify-content:center;color:var(--n-idle)}
+.ntf .it .d .i{width:18px;height:18px;color:inherit}
+.ntf .it .d.o{color:var(--n-open)}
+.ntf .it .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf .it .w{color:var(--n-mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf .it .s{font-size:13px;white-space:nowrap;color:var(--n-mut)}
+.ntf .it .s.o{color:var(--n-open)}
+.ntf .it .x{color:var(--n-mut);font-size:13px;white-space:nowrap}
+.ntf .it .x .fp{display:inline-block;font-size:12px;color:var(--n-flap);background:var(--n-flaps);border-radius:8px;padding:1px 8px}
+.ntf .day .fpn{color:var(--n-flap)}
+.ntf .ut > button.tg{font-size:13px;display:flex;align-items:center;gap:7px}
+.ntf .ut > button.tg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--n-flap)}
+.ntf .ut > button.tg.on{color:var(--n-flap)}
+.ntf .ut > button.tg.on::after{display:none}
+.ntf .it .t{color:var(--n-mut);font-size:13px;text-align:right;white-space:nowrap;opacity:.8}
+.ntf .it.new .n{font-weight:500}
+.ntf .it.old .n{opacity:.8}
+.ntf .feedw{display:flex;flex-direction:column}
+/* карточка видеокамеры */
+.ntf .it button.d{font:inherit;border:0;background:transparent;padding:0;height:30px;cursor:pointer;border-radius:8px}
+.ntf .it button.d:hover,.ntf .it.sel .d{color:var(--n-acc)}
+.ntf .it.sel{background:var(--n-card)}
+.ntf .cmp{position:fixed;top:14px;right:14px;bottom:14px;width:350px;z-index:60;background:var(--n-card);border:1px solid var(--n-soft);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.4);overflow:auto;display:flex;flex-direction:column}
+.ntf .cmp[hidden]{display:none}
+.ntf .cmph{position:relative;background:var(--n-field);min-height:150px;display:flex;align-items:center;justify-content:center;color:var(--n-mut);font-size:13px;text-align:center;padding:0;flex-shrink:0}
+.ntf .cmph img{display:block;width:100%;cursor:zoom-in}
+.ntf .cmph .ph{padding:22px 54px}
+.ntf .cmpx{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:9px;background:rgba(23,23,30,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ntf .cmpx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ntf .cmpb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px}
+.ntf .cmpb h3{font-size:15.5px;font-weight:500;margin:0;color:var(--n-text)}
+.ntf .cmpb .ip{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--n-mut)}
+.ntf .cmpb .st{font-size:13px;margin-top:7px;color:var(--n-mut)}
+.ntf .cmpb .st.o{color:var(--n-open)}
+.ntf .cmpb .mt{font-size:13px;color:var(--n-mut)}
+.ntf .cmpb .mt b{font-weight:500;color:var(--n-text)}
+.ntf .cmpb .hs{border-top:1px solid var(--n-line);margin-top:11px;padding-top:9px;font-size:13px;color:var(--n-mut)}
+.ntf .cmpb .hs div{display:flex;justify-content:space-between;padding:2px 0}
+.ntf .cmpb .hs b{font-weight:400;color:var(--n-text)}
+.ntf .cmpb .go{align-self:flex-start;margin-top:12px;font-size:13px;color:var(--n-acc);text-decoration:none;border:1px solid var(--n-soft);border-radius:9px;padding:5px 12px}
+.ntf .cml{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.ntf .cml img{max-width:96vw;max-height:94vh;border-radius:8px}
+@media(min-width:1100px){
+  .ntf.side{padding-right:368px}
+}
+@media(min-width:1100px) and (max-width:1699px){   /* рядом с карточкой тесно: «что случилось» — в подсказке строки */
+  .ntf.side .it{grid-template-columns:20px minmax(0,1fr) 132px 150px 46px}
+  .ntf.side .it .w{display:none}
+}
+@media(max-width:700px){ .ntf .cmp{top:0;right:0;bottom:0;left:0;width:auto;border-radius:0;border:0} }
+@media(max-width:1100px){ .ntf .cols{grid-template-columns:1fr} }
+@media(max-width:560px){
+  .ntf .nh h1{font-size:19px}
+  .ntf .tabs{margin-left:0}
+  .ntf .card{padding:2px 14px}
+  .ntf .two{grid-template-columns:1fr}
+  .ntf .two .row:nth-last-child(2){border-bottom:1px solid var(--n-line)}
+  .ntf .row.wrap{flex-wrap:wrap}
+  .ntf .row.wrap .sw,.ntf .row.wrap .seg{order:2}
+  .ntf .row.wrap .tm{order:3;flex-basis:100%}
+  .ntf .row.wrap .tx{flex:1 1 55%}
+  .ntf table{table-layout:fixed}
+  .ntf th.c,.ntf td.c{width:42px}
+  .ntf th:first-child{width:33%}
+  .ntf th .lg{display:none}
+  .ntf th .sm{display:inline}
+  .ntf td.nm{white-space:normal;overflow-wrap:anywhere;padding-right:6px}
+  .ntf td.nm .i{display:none}
+  .ntf select{font-size:12.5px;padding:5px 4px}
+  .ntf .nlink{margin-left:0}
+  .ntf .ut{gap:4px 18px}
+  .ntf .ut .gap{display:none}
+  .ntf .nsr{width:100%;margin:0;order:3}
+  .ntf .it{grid-template-columns:20px minmax(0,1fr) auto;gap:0 10px;padding:8px 2px;min-height:0}
+  .ntf .it .d{grid-row:1;align-self:start;margin-top:1px}
+  .ntf .it .n{grid-column:2;white-space:normal;overflow-wrap:anywhere}
+  .ntf .it .t{grid-column:3;grid-row:1;align-self:start}
+  .ntf .it .w{grid-column:2 / 4;grid-row:2;white-space:normal;overflow-wrap:anywhere}
+  .ntf .it .s{grid-column:2;grid-row:3}
+  .ntf .it .x{grid-column:2 / 4;grid-row:4;padding-top:3px}
+  .ntf .it .x:empty{display:none}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="n-phone" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14"/><path d="M11 4h2"/><path d="M12 17v.01"/></symbol>
+</defs></svg>
+
+<div class="ntf" data-tab="feed" data-device-session="0">
+  <div class="nh">
+    <div>
+      <h1>Уведомления</h1>
+          </div>
+    <input class="nsr" id="nSrch" type="search" placeholder="Поиск по узлу или названию" autocomplete="off">    <a class="nlink" href="notify.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1.1z"/></svg>Настройки уведомлений</a>
+  </div>
+  <div class="okmsg" id="nOk" hidden></div>
+  <div class="err" id="nErr" hidden></div>
+  <div id="nBody"><div class="card"><div class="note">Загрузка…</div></div></div>
+</div>
+    </div>
+
+    <div class="foot">
+      <span>Демо-предприятие · Отдел ИТ · monitoring.demo.local</span>
+      <span class="r">вход выполнен как BZaycev3 (доменный вход)</span>
+    </div>
+  </div>
+</div>
+
+<script id="notify-ctl">
+(function(){
+  var API = 'app/api.php', root = document.querySelector('.ntf'), body = document.getElementById('nBody'),
+      err = document.getElementById('nErr'), okmsg = document.getElementById('nOk'), S = null;
+  var FEED = root.getAttribute('data-tab') === 'feed';
+  var SEV = [[2, 'Обо всех', 'Предупреждения, средние, высокие и чрезвычайные'],
+             [3, 'О важных', 'Средние, высокие и чрезвычайные'],
+             [4, 'Только о серьёзных', 'Высокие и чрезвычайные']];
+  var SEVN = ['Не классифицировано', 'Инфо', 'Предупреждение', 'Средняя', 'Высокая', 'Чрезвычайная'];
+  var ua = navigator.userAgent || '', m = /demoHubApp\/(\d+)\.(\d+)\.(\d+) \((\w+)\)/.exec(ua);
+  var app = m ? { v: (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]), os: m[4] } : null;
+  var canBind = !!(app && app.os === 'windows' && app.v >= 400);
+
+  var CATN = { cameras: 'Видеокамеры' };
+  /* Значок по виду узла (его сообщает сервер по группам PC0306); вида нет — по категории. */
+  var KIND = { storage: 'i-db', server: 'i-server', camera: 'i-video', video: 'i-desktop', net: 'i-net', power: 'i-bolt' };
+  function catName(c){ return CATN[c.id] || c.title; }
+  function esc(s){ return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function icon(id){ return '<svg class="i"><use href="#' + esc(id) + '"/></svg>'; }
+  var CHEV = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+  /* Выпадающий список в цветах страницы. attrs — что это за список (data-dd и т. п.),
+     opts — [[значение, подпись в списке, подпись на кнопке (если другая)]]. */
+  function dd(attrs, opts, cur, cls){
+    var label = '';
+    opts.forEach(function(o){ if (String(o[0]) === String(cur)) label = o[2] || o[1]; });
+    return '<span class="dd' + (cls ? ' ' + cls : '') + '" ' + attrs + '><button type="button" class="ddb" aria-haspopup="listbox"><span>' + esc(label) + '</span>' + CHEV + '</button>'
+      + '<span class="ddm" role="listbox" hidden>' + opts.map(function(o){
+          return '<button type="button" role="option" data-v="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? ' class="on"' : '') + '>' + esc(o[1]) + '</button>';
+        }).join('') + '</span></span>';
+  }
+  function ddClose(){
+    var open = root.querySelectorAll('.dd.open');
+    for (var k = 0; k < open.length; k++) { open[k].classList.remove('open', 'up', 'right'); open[k].querySelector('.ddm').hidden = true; }
+  }
+  function ddToggle(box){
+    var was = box.classList.contains('open'), keepRight = box.getAttribute('data-right') === '1';
+    ddClose();
+    if (was) return;
+    var m = box.querySelector('.ddm');
+    m.hidden = false; box.classList.add('open');
+    if (keepRight) box.classList.add('right');
+    /* не помещается вниз или вправо — открываем вверх или прижимаем к правому краю */
+    var r = m.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 8 && box.getBoundingClientRect().top > r.height + 12) box.classList.add('up');
+    if (r.right > window.innerWidth - 8) box.classList.add('right');
+  }
+  function ddPick(box, v){
+    var kind = box.getAttribute('data-dd');
+    ddClose();
+    if (kind === 'cat') { flt.cat = v; flt.shown = 80; drawFeed(false); }
+    else if (kind === 'per') { flt.per = v; flt.shown = 80; drawFeed(false); }
+    else if (kind === 'scope') save({ quiet: { scope: v } });
+    else if (kind === 'sev') { var r = {}; r[box.getAttribute('data-cat')] = { sev: +v }; save({ rules: r }); }
+  }
+  document.addEventListener('click', function(e){ if (!(e.target.closest && e.target.closest('.dd'))) ddClose(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') ddClose(); });
+  function fail(msg){ err.textContent = msg; err.hidden = false; }
+  function call(path, data){
+    var opt = { credentials: 'same-origin', cache: 'no-store' };
+    if (data) {
+      opt.method = 'POST';
+      opt.headers = { 'Content-Type': 'application/json', 'X-Hub-App': '1' };
+      opt.body = JSON.stringify(data);
+    }
+    return fetch(API + '?path=' + path, opt).then(function(r){
+      if (r.status === 401) { location.href = 'index.php'; throw new Error('session'); }
+      return r.json().catch(function(){ return { ok: false, error: 'Сервер ответил не так, как ожидалось (HTTP ' + r.status + ')' }; });
+    });
+  }
+
+  /* ---------- настройки ---------- */
+  function sw(attr, on){ return '<input class="sw" type="checkbox" ' + attr + (on ? ' checked' : '') + '>'; }
+  function drawSet(){
+    if (!S.present || !S.access) {
+      body.innerHTML = '<div class="card"><div class="note"><b>' + (S.present ? 'Нет доступа' : 'Уведомлений пока нет') + '</b>'
+        + (S.present ? 'Уведомления об инцидентах получают те, кому открыт раздел «Инциденты». Обратитесь в отдел ИТ.'
+                     : 'На портале не установлен раздел «Инциденты», из которого они берутся.') + '</div></div>';
+      return;
+    }
+    var adv = S.mode === 'adv', Q = S.quiet || {}, L = '', R = '';
+    L += '<div class="card"><div class="row wrap"><span class="tx"><b>Режим настройки</b><span>'
+      + (adv ? 'Для каждой категории — своя важность и свои устройства' : 'Одна важность на все категории и все устройства')
+      + '</span></span><span class="seg"><button type="button" data-mode="simple"' + (adv ? '' : ' class="on"') + '>Простой</button>'
+      + '<button type="button" data-mode="adv"' + (adv ? ' class="on"' : '') + '>Расширенный</button></span></div></div>';
+    if (adv) {
+      L += '<div><div class="cap">Категории и устройства</div><div class="card"><table><tr><th>Категория</th><th>Сообщать</th>'
+        + '<th class="c"><span class="lg">Компьютер</span><span class="sm">ПК</span></th><th class="c"><span class="lg">Телефон</span><span class="sm">Тел.</span></th></tr>'
+        + S.cats.map(function(c){
+            var opts = [[2, 'от «Предупреждение»'], [3, 'от «Средняя»'], [4, 'от «Высокая»'], [5, 'только «Чрезвычайная»']];
+            return '<tr' + (c.pc || c.phone ? '' : ' class="off"') + '><td class="nm">' + icon(c.icon) + esc(catName(c)) + '</td>'
+              + '<td>' + dd('data-dd="sev" data-cat="' + esc(c.id) + '"', opts, c.sev, 'fill') + '</td>'
+              + '<td class="c"><input class="cb" type="checkbox" data-rule="pc" data-cat="' + esc(c.id) + '"' + (c.pc ? ' checked' : '') + ' aria-label="Компьютер"></td>'
+              + '<td class="c"><input class="cb" type="checkbox" data-rule="phone" data-cat="' + esc(c.id) + '"' + (c.phone ? ' checked' : '') + ' aria-label="Телефон"></td></tr>';
+          }).join('') + '</table></div></div>';
+    } else {
+      L += '<div><div class="cap">О каких инцидентах сообщать</div><div class="card lv" role="radiogroup">'
+        + SEV.map(function(s){
+            var on = S.min_sev === s[0], dots = '';
+            for (var k = 2; k <= 5; k++) dots += '<i' + (k >= s[0] ? ' class="s' + k + '"' : '') + '></i>';
+            return '<button type="button" role="radio" data-sev="' + s[0] + '" aria-checked="' + (on ? 'true' : 'false') + '"'
+              + (on ? ' class="on"' : '') + '><span class="rd"></span><span class="tx"><b>' + s[1] + '</b><span>' + s[2]
+              + '</span></span><span class="dots">' + dots + '</span></button>';
+          }).join('') + '</div></div>';
+      L += '<div><div class="cap">Категории инцидентов</div><div class="card two">'
+        + S.cats.map(function(c){
+            return '<label class="row">' + icon(c.icon) + '<span class="tx"><b>' + esc(catName(c)) + '</b></span>'
+              + sw('data-cat="' + esc(c.id) + '"', c.on) + '</label>';
+          }).join('') + '</div></div>';
+    }
+
+    R += '<div><div class="cap">Тихие часы</div><div class="card">'
+      + '<div class="row qn' + (Q.night ? '' : ' off') + '"><span class="tx"><b>Не беспокоить ночью</b><span>Уведомления не звенят; инциденты видны в ленте</span></span>'
+      + '<span class="tm">с <input type="time" data-q="from" value="' + esc(Q.from || '22:00') + '"> до <input type="time" data-q="to" value="' + esc(Q.to || '07:00') + '"></span>'
+      + sw('data-q="night"', Q.night) + '</div>'
+      + '<label class="row"><span class="tx"><b>Не беспокоить в выходные</b><span>Суббота и воскресенье целиком</span></span>' + sw('data-q="weekend"', Q.weekend) + '</label>'
+      + '<label class="row"><span class="tx"><b>Чрезвычайные — всегда</b><span>Важность «Чрезвычайная» приходит даже в тихие часы</span></span>' + sw('data-q="crit"', Q.crit !== false) + '</label>'
+      + '<div class="row"><span class="tx"><b>Где действуют</b>' + (S.time ? '<span>Сейчас ' + esc(S.time) + ' по местному времени</span>' : '') + '</span>' + dd('data-dd="scope" data-right="1"', [['phone', 'Только телефон'], ['all', 'Телефон и компьютер']], Q.scope === 'all' ? 'all' : 'phone', 'fill')
+      + '</div></div></div>';
+
+    R += '<div><div class="cap">Мои устройства</div><div class="card">';
+    if (!S.devices.length) {
+      R += '<div class="note"><b>Устройств нет</b>' + (canBind ? 'Подключите этот компьютер кнопкой ниже.'
+        : 'На телефоне включите в приложении IT HUB вход по пин-коду — телефон появится здесь. Компьютер подключается сам при первом запуске приложения.') + '</div>';
+    } else {
+      R += S.devices.map(function(d){
+        var win = d.platform === 'windows';
+        /* DEV-SEEN v1: молчит больше 2 суток — серым, когда был на связи и когда исчезнет сам. */
+        var age = d.seen ? Math.floor((Date.now() / 1000 - d.seen) / 86400) : 0;
+        var stale = d.seen > 0 && age >= 2;
+        var gone = '';
+        if (stale && d.expires) { var e = new Date(d.expires * 1000); gone = ('0' + e.getDate()).slice(-2) + '.' + ('0' + (e.getMonth() + 1)).slice(-2); }
+        var sub = stale ? (win ? 'Компьютер' : 'Телефон') + ' · на связи ' + age + ' дн. назад' + (gone ? ' · исчезнет ' + gone : '')
+                        : (win ? 'Компьютер · проверка раз в минуту' : 'Телефон · проверка раз в 15 минут');
+        return '<label class="row"' + (stale ? ' style="opacity:.55" title="Устройство не выходило на связь ' + age + ' дн. Удалится само через 30 дней молчания."' : '') + '>'
+          + icon(win ? 'i-desktop' : 'n-phone') + '<span class="tx"><b>' + esc(d.name)
+          + (d.current ? '<span class="tag" style="display:inline">это устройство</span>' : '') + '</b><span>'
+          + esc(sub) + '</span></span>'
+          + sw('data-dev="' + esc(d.id) + '"', d.notify) + '</label>';
+      }).join('');
+    }
+    if (canBind) {
+      var hasPc = S.devices.some(function(d){ return d.platform === 'windows'; });
+      R += '<div class="row"><span class="tx"><span>' + (hasPc ? 'Если уведомления на этом компьютере перестали приходить — подключите его заново.'
+        : 'Этому окну IT HUB нужен свой ключ — только для уведомлений, войти по нему в портал нельзя.') + '</span></span>'
+        + '<a class="btn' + (hasPc ? '' : ' pri') + '" href="app/notify.php?bind=1" style="text-decoration:none">' + (hasPc ? 'Подключить заново' : 'Подключить этот компьютер') + '</a></div>';
+    }
+    R += '</div></div>';
+    body.innerHTML = '<div class="cols"><div class="col">' + L + '</div><div class="col">' + R + '</div></div>'
+      + '<div class="foot2" style="margin-top:14px">Приходят только новые инциденты. Отозвать устройство совсем — в <a href="devices.php">«Моих устройствах»</a>.</div>';
+  }
+  function load(){
+    return call('prefs').then(function(j){
+      if (!j.ok) { fail(j.error || 'Не удалось получить настройки'); body.innerHTML = ''; return; }
+      S = j; drawSet();
+    }).catch(function(e){
+      if (e && e.message === 'session') return;
+      fail('Нет связи с порталом. Обновите страницу.'); body.innerHTML = '';
+    });
+  }
+  function save(data){
+    err.hidden = true;
+    call('prefs', data).then(function(j){
+      if (!j.ok) { fail(j.error || 'Не удалось сохранить'); return load(); }
+      S = j; drawSet();
+    }).catch(function(e){
+      if (e && e.message === 'session') return;
+      fail('Нет связи с порталом. Настройка не сохранена.'); load();
+    });
+  }
+
+  /* ---------- лента ---------- */
+  var F = null, flt = { state: 'open', cat: '', sev: 0, per: 'week', q: '', shown: 80, noflap: false };
+  function dayTitle(d){
+    if (d === F.today) return 'Сегодня';
+    if (d === F.yesterday) return 'Вчера';
+    var p = d.split('-'); return p[2] + '.' + p[1];
+  }
+  function plural(n, a, b, c){ var x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : (x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c); }
+  function span(sec){
+    if (sec < 60) return Math.max(1, Math.round(sec)) + ' с';
+    if (sec < 5400) return Math.round(sec / 60) + ' мин';
+    if (sec < 172800) return Math.round(sec / 3600) + ' ч';
+    return Math.round(sec / 86400) + ' д';
+  }
+  /* Что показать крупно, а что строкой ниже: узел — заголовком (без адреса в скобках), название
+     инцидента без имени узла — под ним. Узла в названии нет — название идёт как есть. */
+  function parts(g){
+    var host = g.host || '', m = /^(.*?)\s*\[([0-9.]+)\]\s*$/.exec(host), hn = m ? m[1] : host, ip = m ? m[2] : '', what = g.name || '';
+    if (!hn) return { t: what.replace(/^Камера(?=[\s:]|$)/, 'Видеокамера'), s: '', ip: '' };
+    if (host && what.indexOf(host) >= 0) what = what.replace(host, ' ');
+    else if (hn && what.indexOf(hn) >= 0) what = what.replace(hn, ' ');
+    what = what.replace(/\s+([:,.;])/g, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s:·,-]+|[\s:·,-]+$/g, '');
+    if (what) what = what.charAt(0).toUpperCase() + what.slice(1);
+    /* В PC0306 триггеры названы «Камера …»; на портале принято «Видеокамера» — меняем только показ. */
+    what = what.replace(/^Камера(?=[\s:]|$)/, 'Видеокамера');
+    return { t: hn, s: what, ip: ip };
+  }
+  /* Карточка видеокамеры. Фото отдаёт раздел «Видеонаблюдение» (video/camera.php) — тем, у кого есть
+     к нему доступ; остальным карточка показывает всё, кроме фото. */
+  var cam = '', camPhoto = {}, pane = document.createElement('div');
+  pane.className = 'cmp'; pane.hidden = true; root.appendChild(pane);
+  var XSVG = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function camLoad(ip){
+    if (camPhoto[ip]) return;
+    camPhoto[ip] = { st: 'load' };
+    fetch('video/camera.php?path=camera/' + encodeURIComponent(ip), { cache: 'no-store', credentials: 'same-origin' })
+      .then(function(r){
+        if (r.status === 401 || r.status === 403) { camPhoto[ip] = { st: 'deny' }; return null; }
+        if (!r.ok) throw new Error('http');
+        return r.json();
+      })
+      .then(function(d){
+        if (!d) return;
+        var ph = d.photos, fn = ph && ph.length ? String(ph[0].filename || '') : '';
+        camPhoto[ip] = fn ? { st: 'ok', src: 'video/camera.php?path=photo/' + encodeURIComponent(fn) } : { st: 'none' };
+      })
+      .catch(function(){ delete camPhoto[ip]; if (cam === ip) drawCam('err'); })
+      .then(function(){ if (cam === ip && camPhoto[ip]) drawCam(); });
+  }
+  function drawCam(err){
+    if (!cam) { pane.hidden = true; return; }
+    var mine = F.items.filter(function(g){ return g.ip === cam; });
+    if (!mine.length) { camClose(); return; }
+    var g = mine[0], op = mine.filter(function(x){ return x.open; })[0], today = 0, week = 0, ph = camPhoto[cam] || {}, pic;
+    mine.forEach(function(x){ if (x.aged) return; week += x.n; if (x.day === F.today) today += x.n; });
+    if (ph.st === 'ok') pic = '<img src="' + esc(ph.src) + '" alt="Фото видеокамеры" title="Открыть крупно">';
+    else pic = '<div class="ph">' + (err ? 'Фото не получено — раздел «Видеонаблюдение» не ответил'
+      : ph.st === 'none' ? 'Фото не загружено'
+      : ph.st === 'deny' ? 'Фото видят те, у кого есть доступ к разделу «Видеонаблюдение»' : 'Загрузка фото…') + '</div>';
+    pane.innerHTML = '<div class="cmph">' + pic + '<button type="button" class="cmpx" title="Закрыть">' + XSVG + '</button></div>'
+      + '<div class="cmpb"><h3>' + esc(parts(g).t) + '</h3><div class="ip">' + esc(cam) + '</div>'
+      + (op ? '<div class="st o">Недоступна · ' + span(op.dur) + '</div>' : '<div class="st">Открытых инцидентов нет</div>')
+      + (g.reg ? '<div class="mt">Регистратор <b>' + esc(g.reg) + '</b>' + (g.num ? ' · камера <b>' + esc(g.num) + '</b>' : '') + '</div>' : '')
+      + '<div class="hs"><div><span>Сегодня</span><b>' + today + ' ' + plural(today, 'инцидент', 'инцидента', 'инцидентов') + '</b></div>'
+      + '<div><span>За ' + F.days + ' дней</span><b>' + week + ' ' + plural(week, 'инцидент', 'инцидента', 'инцидентов') + '</b></div></div>'
+      + '<a class="go" href="video/">В раздел видео</a></div>';
+    pane.hidden = false;
+  }
+  function camMark(){
+    root.classList.toggle('side', !!cam);
+    [].forEach.call(body.querySelectorAll('.it[data-ip]'), function(r){ r.classList.toggle('sel', r.getAttribute('data-ip') === cam); });
+  }
+  function camOpen(ip){ cam = (cam === ip) ? '' : ip; if (cam) camLoad(cam); drawCam(); camMark(); }
+  function camClose(){ cam = ''; pane.hidden = true; camMark(); }
+  function zoomClose(){ var z = root.querySelector('.cml'); if (z) { z.parentNode.removeChild(z); return true; } return false; }
+  pane.addEventListener('click', function(e){
+    if (e.target.closest('.cmpx')) { camClose(); return; }
+    if (e.target.tagName === 'IMG') {
+      var z = document.createElement('div'); z.className = 'cml';
+      z.innerHTML = '<img src="' + esc(e.target.getAttribute('src')) + '" alt="">';
+      z.addEventListener('click', zoomClose); root.appendChild(z);
+    }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !zoomClose() && cam) camClose(); });
+  function pass(g, state){
+    if (state === 'open' && !g.open) return false;
+    if (state === 'flap' && !(g.flap && g.day === F.today && !g.aged)) return false;
+    if (state !== 'flap' && flt.noflap && g.flap) return false;
+    if (flt.cat && g.cat !== flt.cat) return false;
+    if (state !== 'flap' && !g.open) {   /* период — для закрытых; открытые видны всегда */
+      if (flt.per === 'today' && g.day !== F.today) return false;
+      if (flt.per === 'two' && g.day !== F.today && g.day !== F.yesterday) return false;
+    }
+    if (flt.q && (g.name + ' ' + g.host + ' ' + g.cat_title).toLowerCase().indexOf(flt.q.toLowerCase()) < 0) return false;
+    return true;
+  }
+  function drawFeed(keepFocus){
+    if (!F.present || !F.access) {
+      body.innerHTML = '<div class="card"><div class="note"><b>' + (F.present ? 'Нет доступа' : 'Ленты пока нет') + '</b>'
+        + (F.present ? 'Уведомления видят те, у кого есть доменная группа ZabbixProblems. Обратитесь в отдел ИТ.' : 'На портале не установлен сбор инцидентов.') + '</div></div>';
+      return;
+    }
+    var icons = {}; F.cats.forEach(function(c){ icons[c.id] = c.icon; });
+    var cnt = { all: 0, open: 0, flap: 0 };
+    F.items.forEach(function(g){ ['all', 'open', 'flap'].forEach(function(k){ if (pass(g, k)) cnt[k]++; }); });
+    function tab(id, title){ return '<button type="button" data-st="' + id + '"' + (flt.state === id ? ' class="on"' : '') + '>' + title + '<i>' + cnt[id] + '</i></button>'; }
+    function opt(v, t, cur){ return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>'; }
+    var h = '<div class="feedw"><div class="ut">' + tab('open', 'Открытые') + tab('all', 'Все') + tab('flap', 'Link flapping сегодня')
+      + dd('data-dd="cat"', [['', 'Все категории', 'Категория: все']].concat(F.cats.map(function(c){ return [c.id, catName(c), 'Категория: ' + catName(c)]; })), flt.cat)
+      + dd('data-dd="per"', [['today', 'Сегодня', 'Период: сегодня'], ['two', 'Сегодня и вчера', 'Период: сегодня и вчера'], ['week', F.days + ' дней', 'Период: ' + F.days + ' дней']], flt.per)
+      + (flt.state === 'flap' ? '' : '<button type="button" class="tg' + (flt.noflap ? ' on' : '') + '" data-noflap="1">' + (flt.noflap ? 'Link flapping скрыт' : 'Скрыть link flapping') + '</button>')
+      + '</div>';
+    var list = F.items.filter(function(g){ return pass(g, flt.state); });
+    /* Давно открытые — отдельным блоком в конце: к дням ленты они не относятся. */
+    var recent = list.filter(function(g){ return !g.aged; }), aged = list.filter(function(g){ return g.aged; });
+    var cut = recent.slice(0, flt.shown), day = null, dayN = {}, dayF = {};
+    recent.forEach(function(g){ dayN[g.day] = (dayN[g.day] || 0) + 1; if (g.flap) dayF[g.day] = (dayF[g.day] || 0) + 1; });
+    function row(g){
+      var p = parts(g), st;
+      st = g.open ? '<span class="s o">Открыт · ' + span(g.dur) + '</span>'
+                  : '<span class="s">Закрыт' + (g.dur ? ' · ' + span(g.dur) : '') + '</span>';
+      var isCam = g.kind === 'camera' && /^[0-9.]+$/.test(g.ip || ''), dt = isCam ? 'button' : 'span';
+      return '<div class="it ' + (g['new'] ? 'new' : (g.open ? '' : 'old')) + (isCam && g.ip === cam ? ' sel' : '') + '"' + (isCam ? ' data-ip="' + g.ip + '"' : '')
+        + ' title="' + esc(g.name + (g.closed_time ? ' — закрыт ' + g.closed_time : '')) + '">'
+        + '<' + dt + (isCam ? ' type="button" data-cam="' + g.ip + '" title="Карточка видеокамеры"' : '') + ' class="d' + (g.open ? ' o' : '') + '">' + icon(KIND[g.kind] || icons[g.cat] || 'i-alert') + '</' + dt + '>'
+        + '<span class="n">' + esc(p.t) + '</span><span class="w">' + esc(p.s) + '</span>' + st
+        + '<span class="x">' + (g.flap ? '<span class="fp">link flapping · ' + g.n + '</span>' : (g.n > 1 ? g.n + ' ' + plural(g.n, 'раз', 'раза', 'раз') : '')) + '</span><span class="t">' + esc(g.time) + '</span></div>';
+    }
+    if (!list.length) h += '<div class="note" style="padding:22px 4px"><b>Ничего нет</b>'
+      + (F.items.length ? 'Под этот отбор ничего не подходит.' : 'За ' + F.days + ' дней инцидентов по вашим настройкам не было.') + '</div>';
+    cut.forEach(function(g){
+      if (g.day !== day) {
+        h += '<div class="day">' + dayTitle(g.day) + ' · ' + dayN[g.day] + ' ' + plural(dayN[g.day], 'запись', 'записи', 'записей')
+          + (dayF[g.day] ? ' · <span class="fpn">' + dayF[g.day] + ' link flapping</span>' : '') + '</div>';
+        day = g.day;
+      }
+      h += row(g);
+    });
+    if (recent.length > cut.length) h += '<button type="button" class="btn" id="nMore" style="margin-top:12px;align-self:flex-start">Показать ещё (' + (recent.length - cut.length) + ')</button>';
+    if (aged.length) h += '<div class="day">Открыты больше ' + F.days + ' дней</div>' + aged.map(row).join('');
+    h += '<div class="foot2" style="margin-top:14px">Повторы одного узла за день собраны в одну строку; три и больше — link flapping. Полное название — в подсказке при наведении.'
+      + (F.stale ? ' PC0306 сейчас не отвечает — показан прошлый ответ.' : '') + '</div></div>';
+    body.innerHTML = h;
+  }
+  function loadFeed(){
+    return call('feed').then(function(j){
+      if (!j.ok) { fail(j.error || 'Не удалось получить ленту'); body.innerHTML = ''; return; }
+      F = j; drawFeed(false); if (cam) drawCam();
+      /* Открыли ленту — она просмотрена: в следующий раз «новым» будет только то, что случится позже. */
+      if (j.present && j.access) call('feed', { read: true }).catch(function(){});
+    }).catch(function(e){
+      if (e && e.message === 'session') return;
+      fail('Нет связи с порталом. Обновите страницу.'); body.innerHTML = '';
+    });
+  }
+
+  root.addEventListener('input', function(e){
+    if (FEED && e.target && e.target.id === 'nSrch') { flt.q = e.target.value; flt.shown = 80; drawFeed(true); }
+  });
+  body.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-cam')) { camOpen(b.getAttribute('data-cam')); return; }
+    if (b.classList.contains('ddb')) { ddToggle(b.parentNode); return; }
+    if (b.parentNode && b.parentNode.classList.contains('ddm')) { ddPick(b.parentNode.parentNode, b.getAttribute('data-v')); return; }
+    if (b.hasAttribute('data-noflap')) { flt.noflap = !flt.noflap; flt.shown = 80; drawFeed(false); return; }
+    if (b.hasAttribute('data-st')) { flt.state = b.getAttribute('data-st'); flt.shown = 80; drawFeed(false); return; }
+    if (b.id === 'nMore') { flt.shown += 100; drawFeed(false); return; }
+    if (b.hasAttribute('data-mode')) { save({ mode: b.getAttribute('data-mode') }); return; }
+    if (b.hasAttribute('data-sev')) { save({ min_sev: +b.getAttribute('data-sev') }); return; }
+  });
+  body.addEventListener('change', function(e){
+    var t = e.target;
+    if (!t || !t.hasAttribute) return;
+    if (t.hasAttribute('data-rule')) {
+      var r = {}, one = {}, k = t.getAttribute('data-rule');
+      one[k] = t.checked; r[t.getAttribute('data-cat')] = one;
+      save({ rules: r }); return;
+    }
+    if (t.hasAttribute('data-q')) {
+      var q = {}, key = t.getAttribute('data-q');
+      if ((key === 'from' || key === 'to') && !/^\d\d:\d\d$/.test(t.value)) return;
+      q[key] = t.type === 'checkbox' ? t.checked : t.value;
+      save({ quiet: q }); return;
+    }
+    if (t.hasAttribute('data-cat')) { var c = {}; c[t.getAttribute('data-cat')] = t.checked; save({ cats: c }); return; }
+    if (t.hasAttribute('data-dev')) save({ device: { id: t.getAttribute('data-dev'), notify: t.checked } });
+  });
+
+  if (/[?&]bound=/.test(location.search)) {
+    try { history.replaceState(null, '', 'notify.php'); } catch (e) {}
+    okmsg.textContent = 'Компьютер подключён. Имя появится в списке после первой проверки, в течение минуты.';
+    okmsg.hidden = false;
+  }
+  if (FEED) loadFeed(); else load();
+})();
+</script>
+<script id='shell-ctl'>
+(function(){
+  // боковое меню на телефоне
+  var side = document.getElementById('side'), scrim = document.getElementById('scrim'),
+      burger = document.getElementById('burger');
+  function closeSide(){ side.classList.remove('open'); scrim.classList.remove('on'); }
+  burger.addEventListener('click', function(){
+    side.classList.toggle('open'); scrim.classList.toggle('on', side.classList.contains('open'));
+  });
+  scrim.addEventListener('click', closeSide);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSide(); });
+
+  // меню пользователя
+  var usr = document.getElementById('usr'), umenu = document.getElementById('umenu');
+  usr.addEventListener('click', function(e){ e.stopPropagation(); umenu.classList.toggle('open'); });
+  document.addEventListener('click', function(){ umenu.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') umenu.classList.remove('open'); });
+
+  /* SB-PIN v2 — «закрепить / свернуть меню». Событие нужно странице «Настройки»:
+     её выключатель показывает то же состояние. */
+  var root = document.documentElement;
+  window.hubSidebar = function (v) {
+    if (v !== 'pin' && v !== 'off') { v = root.getAttribute('data-sb') === 'pin' ? 'off' : 'pin'; }
+    root.setAttribute('data-sb', v);
+    try { localStorage.setItem('portal-sidebar', v); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('hub-sidebar', { detail: v }));
+  };
+  document.getElementById('sbPin').addEventListener('click', function(){ window.hubSidebar(); });
+  document.getElementById('sbPin2').addEventListener('click', function(){ window.hubSidebar(); });
+
+  /* THEME v3. Кнопки темы в шапке больше нет — выбор живёт в «Настройках».
+     Ключи прежние: portal-theme-mode — выбор человека (light/dark/auto),
+     monitor-theme — вычисленная тема, её читают Видеонаблюдение, Keyward и Backup Center. */
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)')
+                             : { matches: false, addEventListener: null };
+  window.hubTheme = {
+    get: function () {
+      var m = null, mt = null;
+      try { m = localStorage.getItem('portal-theme-mode'); mt = localStorage.getItem('monitor-theme'); } catch (e) {}
+      if (!m) { m = mt || 'dark'; }
+      else if (m !== 'auto' && mt && mt !== m) { m = mt; }
+      return m;
+    },
+    set: function (mode) {
+      var t = mode === 'auto' ? (mq.matches ? 'dark' : 'light') : mode;
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('portal-theme-mode', mode); localStorage.setItem('monitor-theme', t); } catch (e) {}
+    }
+  };
+  if (mq.addEventListener) {
+    mq.addEventListener('change', function () { if (window.hubTheme.get() === 'auto') { window.hubTheme.set('auto'); } });
+  }
+
+  /* BELL v1. Колокольчик: панель с текущими проблемами (поле attn сводки). Пока состав
+     не изменился, цифра приглушена — «уже смотрел»; появилась новая — снова яркая. */
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function renderAttn(attn) {
+    var bell = document.getElementById('bell'), cnt = document.getElementById('bellcnt'),
+        pan = document.getElementById('attnp'), list = document.getElementById('attnlist'),
+        hcnt = document.getElementById('attnhead');
+    if (!bell || !pan) { return; }   // в окне приложения колокольчика портала нет
+    attn = Array.isArray(attn) ? attn : [];
+    var key = attn.map(function (a) { return (a.lvl || '') + '|' + (a.t || ''); }).join('~');
+    var seen = null;
+    try { seen = localStorage.getItem('portal-attn-seen'); } catch (e) {}
+    if (!attn.length) { bell.hidden = true; pan.hidden = true; return; }
+    bell.hidden = false;
+    cnt.textContent = attn.length;
+    cnt.classList.toggle('seen', seen === key);
+    bell.classList.toggle('warn', !attn.some(function (a) { return a.lvl === 'bad'; }));
+    hcnt.textContent = attn.length + ' шт.';
+    list.innerHTML = attn.map(function (a) {
+      var body = '<span class="dot ' + esc(a.lvl || '') + '"></span>'
+        + '<span><span class="at">' + esc(a.t) + '</span>'
+        + (a.s ? '<span class="as">' + esc(a.s) + '</span>' : '') + '</span>';
+      return a.href ? '<a class="ai" href="' + esc(a.href) + '">' + body + '</a>'
+                    : '<div class="ai">' + body + '</div>';
+    }).join('');
+    function open(yes) {
+      pan.hidden = !yes;
+      if (yes) {
+        try { localStorage.setItem('portal-attn-seen', key); } catch (e) {}
+        cnt.classList.add('seen');
+      }
+    }
+    bell.onclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); open(pan.hidden); };
+    if (!bell.dataset.bound) {
+      bell.dataset.bound = '1';
+      document.addEventListener('click', function (ev) {
+        if (!pan.hidden && !pan.contains(ev.target) && !bell.contains(ev.target)) { pan.hidden = true; }
+      });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { pan.hidden = true; } });
+    }
+  }
+
+  // сводка: раз в минуту, чаще сервер её всё равно не пересобирает
+  function load(){
+    fetch('hub_api.php?path=summary', {credentials:'same-origin'})
+      .then(function(r){ if (r.status === 401) { relogin(); return null; } return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.ok) return;
+        renderAttn(d.attn);
+        if (window.hubRender) { window.hubRender(d); }
+      })
+      .catch(function(){});
+  }
+  // SESSION-SLIDE v1: сессия кончилась — перезагрузить страницу: она сама войдёт заново
+  // (доменный билет), без формы. Не чаще раза в минуту — на случай, если вход не проходит.
+  function relogin(){
+    try {
+      var t = +sessionStorage.getItem('hub-relogin') || 0;
+      if (Date.now() - t < 60000) return;
+      sessionStorage.setItem('hub-relogin', String(Date.now()));
+    } catch (e) {}
+    location.reload();
+  }
+  /* EDO-HUB v1: кружок у «Документооборота». Ответ — только числа; known:false — пункта нет.
+     Сайт не ответил (ok:false) — оставляем как было, не прячем. */
+  /* EDO-HUB v1.1: в окне IT HUB — вкладкой «Документы» через window.open (см. v14 в шапке файла). */
+  (function(){
+    var a = document.getElementById('navEdo');
+    if (!a || navigator.userAgent.indexOf('demoHubApp') < 0) return;
+    a.addEventListener('click', function(e){
+      if (e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      window.open(a.href, '_blank');
+    });
+  })();
+  function loadEdo(){
+    var a = document.getElementById('navEdo'), b = document.getElementById('edoCnt');
+    if (!a || !b) return;
+    fetch('edo_count.php', {credentials:'same-origin', cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (!d || !d.ok) return;
+        a.hidden = !d.known;
+        if (d.url && d.url.indexOf('https://edo.demo.local/') === 0) a.href = d.url;
+        var n = +d.count || 0;
+        b.hidden = n <= 0;
+        b.textContent = n > 99 ? '99+' : String(n);
+        a.title = n > 0 ? 'Документооборот: ждут вашего решения — ' + n + ((+d.overdue) ? ', просрочено — ' + d.overdue : '')
+                        : 'Документооборот — edo.demo.local';
+      })
+      .catch(function(){});
+  }
+  /* MENU-PREFS v1: «Скрыто N · показать», режим «Настроить меню» (перетаскивание пальцем и мышью, глаз), сохранение. */
+  (function(){
+    var side = document.getElementById('side'), box = document.getElementById('navGroups');
+    if (!side || !box) return;
+    var app = side.parentNode;
+    var GRIP = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>';
+    var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var EYEOFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/></svg>';
+    var more = document.getElementById('navMore'), editing = false, drag = null;
+    if (more) more.addEventListener('click', function(e){
+      e.preventDefault();
+      var on = side.classList.toggle('mshow');
+      more.textContent = on ? 'Спрятать скрытые' : more.getAttribute('data-t');
+    });
+    function post(body){
+      return fetch('menu_prefs.php', {method: 'POST', credentials: 'same-origin', cache: 'no-store',
+        headers: {'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest'}, body: JSON.stringify(body)});
+    }
+    function eye(a){ var b = a.querySelector('.me-eye'); if (b) b.innerHTML = a.classList.contains('nav-hide') ? EYEOFF : EYE; }
+    function decorate(){
+      Array.prototype.forEach.call(box.querySelectorAll('.navgrp > .navg'), function(h){
+        if (!h.querySelector('.me-grip')) h.insertAdjacentHTML('afterbegin', '<span class="me-grip" title="Перетащить группу">' + GRIP + '</span>');
+      });
+      Array.prototype.forEach.call(box.querySelectorAll('.nav[data-id]'), function(a){
+        if (a.querySelector('.me-grip')) return;
+        a.insertAdjacentHTML('afterbegin', '<span class="me-grip" title="Перетащить">' + GRIP + '</span>');
+        a.insertAdjacentHTML('beforeend', '<button type="button" class="me-eye" title="Скрыть или показать"></button>');
+        eye(a);
+      });
+    }
+    window.hubMenuEdit = function(){
+      if (editing) return;
+      editing = true;
+      app.classList.remove('mcompact');
+      side.classList.add('medit');
+      decorate();
+      if (window.innerWidth < 901) { side.classList.add('open'); var sc = document.getElementById('scrim'); if (sc) sc.classList.add('on'); }
+      else if (window.hubSidebar && document.documentElement.getAttribute('data-sb') === 'off') { window.hubSidebar('pin'); }
+    };
+    var cust = document.getElementById('navCust');
+    if (cust) cust.addEventListener('click', function(e){ e.preventDefault(); window.hubMenuEdit(); });
+    /* пока меню настраивают, пункты не открываются: щелчок — только по глазу */
+    side.addEventListener('click', function(e){
+      if (!editing || !e.target.closest || !e.target.closest('.navgrp')) return;
+      e.preventDefault(); e.stopPropagation();
+      var b = e.target.closest('.me-eye');
+      if (b) { var a = b.closest('.nav'); a.classList.toggle('nav-hide'); eye(a); }
+    }, true);
+    side.addEventListener('pointerdown', function(e){
+      if (!editing || !e.target.closest) return;
+      var g = e.target.closest('.me-grip');
+      if (!g) return;
+      var el = g.closest('.nav[data-id]') || g.closest('.navgrp');
+      if (!el) return;
+      e.preventDefault();
+      drag = {el: el, sel: el.classList.contains('navgrp') ? '.navgrp' : '.nav[data-id]'};
+      el.classList.add('me-drag');
+      try { g.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    document.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      e.preventDefault();
+      var par = drag.el.parentNode;
+      var list = Array.prototype.filter.call(par.children, function(c){ return c !== drag.el && c.matches(drag.sel) && c.offsetParent !== null; });
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (e.clientY < r.top + r.height / 2) { if (list[i].previousElementSibling !== drag.el) par.insertBefore(drag.el, list[i]); return; }
+      }
+      var last = list[list.length - 1];
+      if (last && last.nextElementSibling !== drag.el) par.insertBefore(drag.el, last.nextSibling);
+    });
+    function dragEnd(){ if (drag) { drag.el.classList.remove('me-drag'); drag = null; } }
+    document.addEventListener('pointerup', dragEnd);
+    document.addEventListener('pointercancel', dragEnd);
+    var done = document.getElementById('meDone'), reset = document.getElementById('meReset');
+    if (done) done.addEventListener('click', function(){
+      var order = {}, gorder = [], hidden = [];
+      Array.prototype.forEach.call(box.querySelectorAll('.navgrp'), function(g){
+        var k = g.getAttribute('data-g');
+        gorder.push(k); order[k] = [];
+        Array.prototype.forEach.call(g.querySelectorAll('.nav[data-id]'), function(a){
+          order[k].push(a.getAttribute('data-id'));
+          if (a.classList.contains('nav-hide')) hidden.push(a.getAttribute('data-id'));
+        });
+      });
+      done.disabled = true;
+      post({menu: {gorder: gorder, order: order, hidden: hidden}}).then(function(){ location.reload(); }, function(){ location.reload(); });
+    });
+    if (reset) reset.addEventListener('click', function(){
+      reset.disabled = true;
+      post({reset: 'order'}).then(function(){ location.reload(); }, function(){ location.reload(); });
+    });
+    document.addEventListener('keydown', function(e){ if (editing && e.key === 'Escape') location.reload(); });
+  })();
+  load(); loadEdo();
+  setInterval(function(){ if (!document.hidden) { load(); loadEdo(); } }, 60000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { load(); loadEdo(); } });
+})();
+</script>
+<script>/* THEME-SYNC v1: тема из другой вкладки портала применяется сразу */(function(){window.addEventListener('storage',function(e){if(e.key!=='monitor-theme')return;var t=e.newValue;if(t!=='light'&&t!=='dark')return;document.documentElement.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}});})();</script>
+</body>
+</html>

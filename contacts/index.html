@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="../demo-fetch.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адресная книга — Демо-предприятие</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../assets/demo-favicon.png">
+<link rel="stylesheet" href="assets/css/contacts.css">
+<script>(function(){try{var t=localStorage.getItem('monitor-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="2.6"/><path d="M8.5 16.5c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4M3 7h2M3 12h2M3 17h2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-3-5.2"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3M15 13h3M6 16c.5-1.2 1.6-2 3-2s2.5.8 3 2"/></symbol>
+<symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7a12 12 0 0 1-3.2 4.2M6.6 6.6A12 12 0 0 0 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.2-1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0-15.5-2m-.5-4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+<symbol id="i-arch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-xls" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13l4 5M13 13l-4 5"/></symbol>
+</defs></svg>
+<div class="layout">
+  <aside class="side" id="side">
+    <div class="brand"><div class="bi"><svg><use href="#i-book"/></svg></div><div><div class="bt">Адресная книга</div><div class="bs">Демо-предприятие</div></div></div>
+    <nav id="nav"></nav>
+    <div class="sfoot"><a class="m" href="../"><svg><use href="#i-home"/></svg>demo IT HUB</a></div>
+  </aside>
+  <main class="main">
+    <header class="head">
+      <button class="hb" id="sbtn" title="Меню"><svg><use href="#i-menu"/></svg></button>
+      <div class="ht"><div class="title" id="title">Все контакты</div><div class="subt" id="subt">Загрузка…</div></div>
+      <span class="sp"></span>
+      <button class="btn" id="xlsbtn" title="Выгрузить то, что на экране"><svg><use href="#i-xls"/></svg>Excel</button>
+      <button class="btn" id="olbtn" hidden title="Параметры почты Hoster.kz и адресной книги для Outlook"><svg><use href="#i-gear"/></svg>Настройка Outlook</button>
+      <button class="btn" id="addbtn" hidden><svg><use href="#i-plus"/></svg>Добавить контакт</button>
+      <button class="btn" id="syncbtn" hidden><svg><use href="#i-refresh"/></svg>Обновить из AD</button>
+    </header>
+    <div class="bar">
+      <div class="chips" id="chips"></div>
+      <select class="sel" id="dept"><option value="">Подразделение: все</option></select>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="ФИО, номер, должность, почта" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <div class="seg" id="view"><button data-v="list" class="on">Список</button><button data-v="dep">По отделам</button></div>
+    </div>
+    <div class="content">
+      <div class="tablewrap"><div class="tbl" id="tbl"></div><div class="alpha" id="alpha" hidden></div></div>
+      <aside class="drawer" id="drawer" hidden></aside>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden><div class="mbox"><div class="mhead"><b id="mtitle"></b><button class="hb" id="mclose"><svg><use href="#i-x"/></svg></button></div><div class="mbody" id="mbody"></div></div></div>
+<script src="assets/contacts.js"></script>
+</body>
+</html>

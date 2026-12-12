@@ -1,0 +1,1 @@
+{"jobs": [{"id": 17, "name": "MAP", "source_path": "\\\\10.40.191.21\\Maps", "dest_path": "\\\\10.40.190.30\\Backup\\Day 1\\SRV270\\Map", "op_type": "FILE", "enabled": true, "file_mask": "demo.map", "exclude_dirs": "", "exclude_files": "", "min_age": 0, "max_age": 0}]}

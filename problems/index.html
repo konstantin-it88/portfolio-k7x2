@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="../demo-fetch.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Инциденты — мониторинг PC0306</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="assets/css/problems.css">
+<script>/* SB-PIN v2 - состояние меню до отрисовки, чтобы не мигало */
+(function () {
+  try {
+    var v = localStorage.getItem('portal-sidebar');
+    if (v !== 'pin' && v !== 'off') v = (window.innerWidth >= 1200) ? 'pin' : 'off';
+    document.documentElement.setAttribute('data-sb', v);
+  } catch (e) {
+    document.documentElement.setAttribute('data-sb', 'pin');
+  }
+  try {
+    var t = localStorage.getItem('monitor-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M3 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M4 6.5l7 -1.1v6.1h-7z"/><path d="M11 5.2l9 -1.4v7.7h-9z"/><path d="M4 13.5h7v6.1l-7 -1.1z"/><path d="M11 13.5h9v7.7l-9 -1.4z"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v12a8 3 0 0 0 16 0v-12"/><path d="M12 15l.01 0"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 16a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l.01 0"/><path d="M7 17l.01 0"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 1.71"/><path d="M15 19l2 2l4 -4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol>
+<symbol id="i-usercircle" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"/></symbol>
+</defs></svg>
+
+<div class="layout">
+  <aside class="sidebar" id="side">
+    <a class="brand" href="../" title="На главную портала">
+      <div class="logo"><svg class="i b"><use href="#i-alert"/></svg></div>
+      <div>Инциденты<div class="bsub">Мониторинг PC0306</div></div>
+    </a>
+    <div id="nav"><a class="nav-item active" href="#" data-cat="all"><svg class="i"><use href="#i-alert"/></svg><span>Все инциденты</span></a></div>
+    <div class="navsep"></div>
+    <a class="nav-item" href="../" target="_top"><svg class="i"><use href="#i-logout"/></svg><span>Выйти</span></a>
+  </aside>
+
+  <div class="content">
+    <div class="hero">
+        <button class="icon-btn sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+      <div>
+        <h1 id="h1">Инциденты</h1>
+        <div class="sub" id="subline">Загрузка данных…</div>
+      </div>
+      <div class="headright">
+        <button class="icon-btn" id="reloadbtn" type="button" title="Обновить сейчас" aria-label="Обновить сейчас">
+          <svg class="i"><use href="#i-refresh"/></svg></button>
+        <div class="theme-toggle">
+          <span data-theme-btn="light" title="Светлая тема"><svg class="i"><use href="#i-sun"/></svg></span>
+          <span data-theme-btn="dark" class="active" title="Тёмная тема"><svg class="i"><use href="#i-moon"/></svg></span>
+        </div>
+        <div class="user-chip" id="userchip" title="Demo">
+          <svg class="i"><use href="#i-usercircle"/></svg>
+          <div class="user-menu">
+            <div class="user-menu-name">Demo</div>
+            <a href="../" target="_top"><svg class="i s"><use href="#i-logout"/></svg>Выйти</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pb-bar">
+      <div class="search-box"><svg class="i s"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Поиск по инциденту или узлу" aria-label="Поиск по инциденту или узлу"></div>
+      <div class="pb-sev" id="sevline"></div>
+      <button class="pill" id="infobtn" type="button" aria-pressed="false">Показать «инфо»</button>
+    </div>
+
+    <div class="pb-warn" id="stale" hidden>PC0306 сейчас не отвечает — показаны данные прошлого запроса.</div>
+    <div id="groups"></div>
+    <div class="pb-clean" id="clean" hidden></div>
+    <div class="empty" id="none" hidden></div>
+
+    <div class="foot">
+      <span>Демо-предприятие · Отдел ИТ · данные из PC0306</span>
+      <span id="upd"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var D = null, cat = 'all', showInfo = false, query = '', open = {};
+  var FIRST = 5, MIN_SEV = 2;
+  var SEV = ['не классифицировано', 'инфо', 'предупреждение', 'средняя', 'высокая', 'чрезвычайная'];
+  var SEVC = ['s0', 's1', 's2', 's3', 's4', 's5'];
+  try { showInfo = localStorage.getItem('problems-show-info') === '1'; } catch (e) {}
+
+  function esc(s){ return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function icon(id, cls){ return '<svg class="i ' + (cls||'') + '"><use href="#' + id + '"/></svg>'; }
+  function plural(n, a, b, c){
+    var m = n % 100, k = n % 10;
+    if (m > 10 && m < 20) return c;
+    return k === 1 ? a : (k > 1 && k < 5 ? b : c);
+  }
+  function ago(ts){
+    var s = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + ' мин';
+    if (s < 86400) return Math.floor(s / 3600) + ' ч';
+    return Math.floor(s / 86400) + ' д';
+  }
+  function when(ts){
+    var d = new Date(ts * 1000), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function visible(it){
+    if (!showInfo && it.sev < MIN_SEV) return false;
+    if (query) {
+      var t = (it.name + ' ' + it.host).toLowerCase();
+      if (t.indexOf(query) < 0) return false;
+    }
+    return true;
+  }
+  function row(it){
+    return '<div class="pb-row">'
+      + '<span class="pb-dot ' + SEVC[it.sev] + '" title="Важность: ' + SEV[it.sev] + '"></span>'
+      + '<span class="pb-name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>'
+      + '<span class="pb-meta"><span class="pb-host" title="' + esc(it.host) + '">'
+      + (it.host && it.name.indexOf(it.host) >= 0 ? '' : esc(it.host)) + '</span>'
+      + '<span class="pb-age" title="с ' + when(it.since) + '">' + ago(it.since) + '</span></span>'
+      + '</div>';
+  }
+
+  function render(){
+    if (!D || !D.ok) return;
+    var total = 0, hiddenInfo = 0, bySev = [0,0,0,0,0,0], clean = [], html = '', nav = '';
+    var all = 0;
+    D.cats.forEach(function(c){
+      var list = c.items.filter(visible);
+      c.items.forEach(function(it){ if (it.sev < MIN_SEV) hiddenInfo++; });
+      list.forEach(function(it){ bySev[it.sev]++; });
+      all += list.length;
+      if (c.id !== 'other' || c.items.length) {
+        nav += '<a class="nav-item' + (cat === c.id ? ' active' : '') + '" href="#" data-cat="' + c.id + '">'
+          + icon(c.icon) + '<span>' + esc(c.title) + '</span>'
+          + (list.length ? '<b class="pb-cnt">' + list.length + '</b>' : '') + '</a>';
+      }
+      if (cat !== 'all' && cat !== c.id) return;
+      if (!list.length) { if (c.id !== 'other') clean.push(c.title.toLowerCase()); return; }
+      total += list.length;
+      var worst = list[0].sev, isOpen = !!open[c.id] || cat === c.id || !!query;
+      var shown = isOpen ? list : list.slice(0, FIRST);
+      html += '<div class="card pb-group">'
+        + '<div class="pb-head">' + icon(c.icon) + '<span>' + esc(c.title) + '</span>'
+        + '<b class="pb-badge ' + SEVC[worst] + '">' + list.length + '</b></div>'
+        + shown.map(row).join('')
+        + (list.length > shown.length
+            ? '<button class="pb-more" type="button" data-more="' + c.id + '">ещё ' + (list.length - shown.length) + ' — показать все</button>'
+            : (open[c.id] && cat === 'all' && !query && list.length > FIRST
+                ? '<button class="pb-more" type="button" data-less="' + c.id + '">свернуть</button>' : ''))
+        + '</div>';
+    });
+    document.getElementById('nav').innerHTML =
+      '<a class="nav-item' + (cat === 'all' ? ' active' : '') + '" href="#" data-cat="all">' + icon('i-alert')
+      + '<span>Все инциденты</span>' + (all ? '<b class="pb-cnt">' + all + '</b>' : '') + '</a>' + nav;
+    document.getElementById('groups').innerHTML = html;
+
+    var cl = document.getElementById('clean');
+    cl.hidden = !clean.length || !!query;
+    cl.innerHTML = icon('i-check') + '<span>Без инцидентов: ' + esc(clean.join(', ')) + '</span>';
+
+    var none = document.getElementById('none');
+    none.hidden = total > 0;
+    none.textContent = query ? 'ничего не найдено' : '';
+    if (!total && !query) none.hidden = true;
+
+    var sl = '';
+    for (var s = 5; s >= 1; s--) {
+      if (bySev[s]) sl += '<span class="pb-sevi"><span class="pb-dot ' + SEVC[s] + '"></span>' + SEV[s] + ' ' + bySev[s] + '</span>';
+    }
+    document.getElementById('sevline').innerHTML = sl;
+
+    var ib = document.getElementById('infobtn');
+    ib.textContent = showInfo ? 'Скрыть «инфо»' : 'Показать «инфо»' + (hiddenInfo ? ' (' + hiddenInfo + ')' : '');
+    ib.classList.toggle('active', showInfo);
+    ib.setAttribute('aria-pressed', showInfo ? 'true' : 'false');
+
+    var title = 'Инциденты';
+    if (cat !== 'all') D.cats.forEach(function(c){ if (c.id === cat) title = c.title; });
+    document.getElementById('h1').textContent = title;
+    document.getElementById('subline').textContent = total
+      ? total + ' ' + plural(total, 'инцидент', 'инцидента', 'инцидентов') + (showInfo ? '' : ' от «предупреждения» и выше')
+      : (query ? 'Ничего не найдено' : 'Инцидентов нет');
+    document.getElementById('upd').textContent = 'обновлено ' + when(D.ts).slice(11);
+    document.getElementById('stale').hidden = !D.stale;
+  }
+
+  function load(manual){
+    var btn = document.getElementById('reloadbtn');
+    if (manual) { btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin'); }
+    fetch('api.php', {credentials:'same-origin'})
+      .then(function(r){
+        if (r.status === 401) { location.href = '/login.php?next=' + encodeURIComponent('/problems/'); throw 0; }
+        return r.json();
+      })
+      .then(function(d){
+        if (d && d.ok) { D = d; render(); }
+        else document.getElementById('subline').textContent = (d && d.error) || 'Не удалось получить данные';
+      })
+      .catch(function(e){ if (e !== 0) document.getElementById('subline').textContent = 'Не удалось получить данные'; });
+  }
+
+  document.getElementById('side').addEventListener('click', function(ev){
+    var a = ev.target.closest('[data-cat]'); if (!a) return;
+    ev.preventDefault(); cat = a.getAttribute('data-cat'); render(); window.scrollTo(0, 0);
+  });
+  document.getElementById('groups').addEventListener('click', function(ev){
+    var m = ev.target.closest('[data-more]'), l = ev.target.closest('[data-less]');
+    if (m) { open[m.getAttribute('data-more')] = true; render(); }
+    if (l) { open[l.getAttribute('data-less')] = false; render(); }
+  });
+  document.getElementById('infobtn').addEventListener('click', function(){
+    showInfo = !showInfo;
+    try { localStorage.setItem('problems-show-info', showInfo ? '1' : '0'); } catch (e) {}
+    render();
+  });
+  document.getElementById('q').addEventListener('input', function(){
+    query = this.value.trim().toLowerCase(); render();
+  });
+  document.getElementById('reloadbtn').addEventListener('click', function(){ load(true); });
+
+  function applyTheme(mode){
+    document.documentElement.setAttribute('data-theme', mode);
+    document.querySelectorAll('.theme-toggle span').forEach(function(x){
+      x.classList.toggle('active', x.getAttribute('data-theme-btn') === mode);
+    });
+    try { localStorage.setItem('monitor-theme', mode); } catch(e){}
+  }
+  try {
+    var saved = localStorage.getItem('monitor-theme');
+    if (saved === 'light' || saved === 'dark') applyTheme(saved);
+  } catch(e){}
+  document.querySelectorAll('.theme-toggle span').forEach(function(x){
+    x.addEventListener('click', function(){ applyTheme(x.getAttribute('data-theme-btn')); });
+  });
+
+  var chip = document.getElementById('userchip');
+  chip.addEventListener('click', function(ev){ ev.stopPropagation(); chip.classList.toggle('open'); });
+  document.addEventListener('click', function(){ chip.classList.remove('open'); });
+
+  load();
+  setInterval(function(){ if (!document.hidden) load(); }, 60000);
+  setInterval(function(){ if (D && !document.hidden) render(); }, 30000);
+})();
+</script>
+<script>/* SB-PIN v2 - переключатель «закрепить / свернуть меню», общий на весь портал */
+(function () {
+  var root = document.documentElement;
+  function apply(v) {
+    root.setAttribute('data-sb', v);
+    try { localStorage.setItem('portal-sidebar', v); } catch (e) {}
+  }
+  function toggle() {
+    apply(root.getAttribute('data-sb') === 'pin' ? 'off' : 'pin');
+  }
+  function bind() {
+    var ids = ['sbPin', 'collapse'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = document.getElementById(ids[i]);
+      if (b) b.addEventListener('click', toggle);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();</script>
+<script>/* THEME-SYNC v1: тема из другой вкладки портала применяется сразу */(function(){window.addEventListener('storage',function(e){if(e.key!=='monitor-theme')return;var t=e.newValue;if(t!=='light'&&t!=='dark')return;document.documentElement.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}});})();</script>
+</body>
+</html>

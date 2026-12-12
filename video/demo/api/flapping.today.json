@@ -1,1 +1,1 @@
-{"period": "today", "threshold_min": 3, "cameras": [{"name": "Периметр 34", "ip": "10.40.20.40", "flaps": 2, "total_flap": "1 мин", "last_flap": "2026-12-12 11:59:12"}, {"name": "ЦС 9", "ip": "10.40.21.170", "flaps": 2, "total_flap": "2 мин", "last_flap": "2026-12-12 11:59:18"}]}
+{"period": "today", "threshold_min": 3, "cameras": [{"name": "Периметр-34", "ip": "10.40.20.40", "flaps": 2, "total_flap": "1 мин", "last_flap": "2026-12-12 11:59:12"}, {"name": "УЦ-09", "ip": "10.40.21.170", "flaps": 2, "total_flap": "2 мин", "last_flap": "2026-12-12 11:59:18"}]}

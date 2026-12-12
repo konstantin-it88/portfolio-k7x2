@@ -1,0 +1,1042 @@
+/* reestr.css — раздел «Реестр ИТ» (/reestr/). Метка: REESTR-CSS v7 (30.11.2026), v17–v17.8 (02.12.2026). Своё — в конце файла. */
+
+/* Сеть — стили раздела. Токены те же, что у видеопортала: раздел должен
+   выглядеть частью системы. Иконки — инлайн-спрайт (грабля 128). */
+:root{
+  --bg:#f3f6fb; --panel:#ffffff; --panel-soft:#f5f7fb;
+  --text:#111827; --muted:#6b7280; --border:#e5e7eb; --text-soft:#5b6472;
+  --blue:#5b6cf0; --blue-soft:#eef0fd;
+  --green:#16a34a; --green-soft:#e8f7ee;
+  --red:#dc2626; --red-soft:#fdeaea; --orange:#f59e0b; --orange-soft:#fdf2e3;
+  --radius:16px; --shadow:0 6px 20px rgba(15,23,42,.05);
+}
+html[data-theme="dark"]{
+  --bg:#0b1220; --panel:#111c30; --panel-soft:#0c1626;
+  --text:#e5e7eb; --muted:#8b95a7; --border:#1f2b40; --text-soft:#c3ccda;
+  --blue-soft:#1a2044; --green:#22c55e; --green-soft:#123321;
+  --red:#ef4444; --red-soft:#3a1518; --orange-soft:#3a2a12;
+  --shadow:0 6px 20px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.5 -apple-system, Segoe UI, Roboto, sans-serif;-webkit-font-smoothing:antialiased}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.i.s{width:14px;height:14px}.i.b{width:20px;height:20px}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);padding:20px 14px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 22px;font-weight:700;font-size:13px}
+a.brand{color:inherit;text-decoration:none}
+a.brand:hover .logo{filter:brightness(1.12)}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#5b6cf0,#22d3ee);
+  display:flex;align-items:center;justify-content:center;color:#fff}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:var(--muted);
+  font-size:13px;font-weight:600;margin-bottom:3px;text-decoration:none}
+.nav-item.active{background:var(--blue-soft);color:var(--blue)}
+.content{flex:1;padding:22px 26px;min-width:0}
+.pagehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.pagehead h1{font-size:20px;margin:0 0 3px}
+.pagehead .sub{font-size:12.5px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;margin-bottom:14px}
+.panel-head .r{font-size:11.5px;color:var(--muted);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;flex-shrink:0}
+.dot.red{background:var(--red)}.dot.orange{background:var(--orange)}.dot.mute{background:var(--muted)}
+
+/* верхняя полоса показателей */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+/* плитка: иконка слева, метка и значение в один блок — без пустого поля сверху */
+.card.kpi{padding:13px 15px}
+.k-top{display:flex;align-items:center;gap:12px}
+.k-main{min-width:0;flex:1}
+.kpi-icon{width:34px;height:34px;border-radius:10px;background:var(--panel-soft);display:flex;
+  align-items:center;justify-content:center;color:var(--blue);flex-shrink:0}
+.kpi-icon .i{width:18px;height:18px}
+.kpi-icon.red{color:var(--red);background:var(--red-soft)}
+.kpi-icon.green{color:var(--green);background:var(--green-soft)}
+.kpi-icon.orange{color:var(--orange);background:var(--orange-soft)}
+.k-label{font-size:11.5px;color:var(--muted);line-height:1.2;margin-bottom:4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-row{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap;row-gap:2px}
+.k-value{font-size:23px;font-weight:800;line-height:1.05;letter-spacing:-.3px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.k-sub{font-size:11px;color:var(--muted);line-height:1.3}
+.kpi-bar{margin-top:9px;height:4px;background:var(--panel-soft);border-radius:999px;overflow:hidden}
+.kpi-bar i{display:block;height:100%;border-radius:999px;background:var(--blue);transition:width .4s ease}
+
+/* площадки */
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.zone{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.zone:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}
+.zone.warn:before{background:var(--orange)} .zone.bad:before{background:var(--red)}
+.zone .zt{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.zone .zn{font-weight:700;font-size:13.5px}
+.zone .zc{font-size:11.5px;color:var(--muted)}
+.ring{display:flex;align-items:center;gap:12px}
+.ring .rv{font-size:22px;font-weight:700}
+.ring .rs{font-size:11.5px;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:var(--panel-soft);overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar i.warn{background:var(--orange)} .bar i.bad{background:var(--red)}
+.zlist{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.zrow{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-soft)}
+.zrow b{margin-left:auto;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* лента давности */
+.agewrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.agecol .ah{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;margin-bottom:9px}
+.agecol .ah span{color:var(--muted);font-weight:500}
+.dev{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--border);
+  border-radius:10px;background:var(--panel-soft);margin-bottom:7px}
+.dev .nm{font-size:12.5px;font-weight:600}
+.dev .ip{font-size:11px;color:var(--muted);margin-top:2px}
+.dev .rt{margin-left:auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+.tico{width:26px;height:26px;flex-shrink:0;border-radius:8px;display:inline-flex;align-items:center;
+  justify-content:center;background:var(--panel-soft);border:1px solid var(--border);color:var(--blue)}
+.tico .i{width:15px;height:15px}
+.tbl td.c1{padding-top:5px;padding-bottom:5px;line-height:0}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:16px}
+.grid2.one{grid-template-columns:1fr}
+.meter{margin-bottom:14px}
+.meter .ml{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.meter .ml b{font-variant-numeric:tabular-nums}
+.meter .ms{font-size:11px;color:var(--muted);margin-top:5px}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+
+/* --- добавлено для страницы раздела --- */
+.bsub{color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}
+.navsep{height:1px;background:var(--border);margin:12px 6px}
+.headright{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.pill{border:1px solid var(--border);background:var(--panel-soft);padding:7px 11px;border-radius:9px;
+  font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text)}
+.pill:hover{border-color:var(--blue)}
+.banner{border-radius:12px;padding:11px 14px;margin-bottom:16px;border:1px solid var(--border);
+  background:var(--orange-soft);color:var(--text);font-size:12.5px}
+.banner.bad{background:var(--red-soft);border-color:var(--red)}
+.bline{display:flex;align-items:center;gap:8px;padding:2px 0}
+.zrow.more{color:var(--muted);padding-left:14px}
+.dev.none{justify-content:center;color:var(--muted);font-size:12px}
+
+.search{border:1px solid var(--border);background:var(--panel-soft);color:var(--text);
+  border-radius:9px;padding:7px 11px;font-size:12px;width:260px;outline:none;font-family:inherit}
+.search:focus{border-color:var(--blue)}
+/* список устройств: без внутренней прокрутки — страницы, как в видеопортале */
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;min-width:760px}
+.tbl th{padding:10px 12px;border-bottom:1px solid var(--border);font-size:11px;color:var(--muted);
+  font-weight:600;text-align:left;white-space:nowrap;background:var(--panel-soft);user-select:none}
+.tbl th[data-sort]{cursor:pointer}
+.tbl th[data-sort]:hover{color:var(--text)}
+.tbl th.asc::after{content:' \2191';color:var(--blue)}
+.tbl th.desc::after{content:' \2193';color:var(--blue)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--panel-soft)}
+.tbl .c1{width:56px;overflow:visible;padding-right:0}
+.tbl .c2{width:25%;font-weight:600}
+.tbl .c3{width:15%;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbl .c4{width:21%;color:var(--muted)}
+.tbl .c5{width:18%;color:var(--muted)}
+.tbl .c6{width:16%;text-align:center}
+.tbl th.c6{text-align:center}
+/* MAC — моноширинным: глаз ловит пару октетов, а не читает строку целиком */
+.tbl td.mac{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;letter-spacing:-.2px}
+/* прошивка — серой подписью под моделью, как давность под статусом */
+.tbl .c4 i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);
+  margin-top:2px;opacity:.85}
+
+/* панель над списком: поиск, состояние, счётчик */
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.search-box{display:flex;align-items:center;gap:7px;height:32px;padding:0 10px;flex:1 1 220px;
+  max-width:420px;border:1px solid var(--border);background:var(--panel-soft);
+  border-radius:9px;color:var(--muted)}
+.search-box input{flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;
+  color:var(--text);font:inherit;font-size:12.5px}
+.pill{border:1px solid var(--border);background:var(--panel-soft);padding:6px 11px;border-radius:8px;
+  font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
+.pill:hover{border-color:var(--blue)}
+.pill.active{border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.pill.active[data-st="up"]{border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.pill.active[data-st="down"]{border-color:var(--red);color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.tagsel{appearance:none;-webkit-appearance:none;-moz-appearance:none;outline:none;height:32px;
+  box-sizing:border-box;background:var(--panel-soft);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);padding:0 10px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.tagsel:hover{border-color:var(--blue)}
+.cnt{margin-left:auto;border:1px solid var(--border);background:var(--panel-soft);border-radius:8px;
+  padding:6px 11px;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* пагинация — один в один с видеопорталом */
+.cam-pagination{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0 0;
+  border-top:1px solid var(--border);margin-top:12px;font-size:12px;color:var(--muted);gap:10px}
+.per-page{display:flex;align-items:center;gap:8px;justify-self:start}
+.per-page select{appearance:none;-webkit-appearance:none;-moz-appearance:none;outline:none;height:28px;
+  box-sizing:border-box;background:var(--panel-soft);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);padding:0 8px;font-size:13px;font-family:inherit;cursor:pointer}
+.page-center{grid-column:2;display:flex;flex-direction:column;align-items:center;gap:8px;justify-self:center}
+.page-info{font-size:12px;color:var(--muted)}
+.page-row{display:flex;align-items:center;gap:6px}
+.page-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--panel-soft);
+  color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.page-btn:hover:not(:disabled){background:var(--border)}
+.page-btn:disabled{opacity:.35;cursor:not-allowed}
+.page-nums{display:inline-flex;align-items:center;gap:4px;margin:0 4px;flex-wrap:wrap}
+.page-num{min-width:28px;height:28px;padding:0 6px;border-radius:8px;border:1px solid var(--border);
+  background:var(--panel-soft);color:var(--text);display:inline-flex;align-items:center;
+  justify-content:center;cursor:pointer;font-size:13px;font-weight:600;line-height:1;font-family:inherit}
+.page-num:hover{background:var(--border)}
+.page-num.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.page-dots{color:var(--muted);padding:0 2px;user-select:none}
+.i.fx{transform:rotate(180deg)}
+@media(max-width:700px){
+  .cam-pagination{grid-template-columns:1fr;justify-items:center}
+  .per-page{justify-self:center}
+  .cnt{margin-left:0}
+}
+.st{display:block;font-size:11.5px;font-weight:600;line-height:1.2}
+.st.ok{color:var(--green)} .st.off{color:var(--red)}
+.st i{display:block;font-style:normal;font-weight:500;font-size:10.5px;
+  color:var(--muted);margin-top:2px}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap}
+@media(max-width:900px){
+  .sidebar{width:64px;padding:16px 8px}
+  .sidebar .brand div:last-child,.nav-item span,.bsub{display:none}
+  .nav-item{justify-content:center}
+  .content{padding:16px}
+  .search{width:150px}
+  .agewrap{grid-template-columns:1fr}
+}
+/* колонки давности разной длины: «больше недели» может быть на полэкрана,
+   а «сегодня» пустой — ограничиваем высоту, чтобы карточка не растягивалась */
+.agecol{padding-right:4px}
+.agecol::-webkit-scrollbar{width:7px}
+.agecol::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.agecol .ah{position:sticky;top:0;background:var(--panel);padding-bottom:6px;z-index:1}
+
+/* --- клиенты: две колонки, полосы по числу --- */
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.subh{font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600}
+.crow{margin-bottom:11px}
+.crow .cl{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;font-size:12.5px}
+.crow .cn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.crow .cs{color:var(--muted);font-size:11px}
+.crow b{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.two2{grid-template-columns:1fr;gap:16px}}
+
+/* ==========================================================
+   Главная раздела (v9): шапка, плитки со спарклайнами, сводка с кольцом,
+   ресурсы и быстрые действия. Раскладка — как на согласованном макете A.
+   ========================================================== */
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.hero h1{margin:0;font-size:17px;font-weight:600;letter-spacing:0;line-height:1.3}
+.hero .sub{font-size:12.5px;color:var(--muted);margin-top:1px}
+.hero .headright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.fresh{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--panel);
+  border-radius:11px;padding:6px 8px 6px 12px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.fresh b{color:var(--text);font-weight:600}
+.iconbtn{width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--panel-soft);
+  color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.iconbtn:hover{background:var(--border)}
+.iconbtn.spin .i{animation:netspin .9s linear}
+@keyframes netspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.panel-head .ph{display:flex;align-items:center;gap:9px}
+.kpi-icon.sm{width:26px;height:26px;border-radius:8px}
+
+/* плитка главной */
+.card.kpi2{display:flex;flex-direction:column;gap:10px;padding:14px 15px}
+.kpi2 .top{display:flex;align-items:center;gap:12px}
+.kpi2 .tmain{flex:1;min-width:0}
+.kpi2 .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;background:var(--blue-soft);color:var(--blue)}
+.kpi2 .ic.green{background:var(--green-soft);color:var(--green)}
+.kpi2 .ic.orange{background:var(--orange-soft);color:var(--orange)}
+.kpi2 .ic.red{background:var(--red-soft);color:var(--red)}
+.kpi2 .ic .i{width:21px;height:21px}
+.kpi2 .lbl{font-size:11.5px;color:var(--muted);line-height:1.2;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi2 .val{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.5px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi2 .val small{font-size:15px;font-weight:600;color:var(--muted);margin-left:2px}
+.kpi2 .share{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+.sparkwrap{height:34px}
+.spark{width:100%;height:34px;display:block}
+.foot2{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;
+  border-top:1px solid var(--border);padding-top:9px;margin-top:auto;color:var(--muted)}
+.foot2.bad{color:var(--red)} .foot2.good{color:var(--green)}
+.foot2 .dot{background:var(--green)} .foot2.bad .dot{background:var(--red)}
+
+/* три карточки главной */
+.grid3{display:grid;grid-template-columns:1.45fr 1fr .8fr;gap:14px;margin-top:16px}
+@media(max-width:1350px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+
+.offwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.offleft{flex:1;min-width:210px}
+.bignum{font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.bignum span{color:var(--muted);font-size:21px;font-weight:600}
+.bigsub{font-size:11.5px;color:var(--muted);margin-top:6px}
+.mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.mini{border:1px solid var(--border);border-radius:11px;padding:9px 10px;background:var(--panel-soft);min-width:0}
+.mini .mh{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-bottom:6px;
+  line-height:1.15}
+.mini .mh .i{width:13px;height:13px;flex-shrink:0}
+.mini .mv{font-size:19px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.mini .mp{font-size:10.5px;color:var(--muted);margin-top:3px}
+.mini.red .mh{color:var(--red)} .mini.orange .mh{color:var(--orange)} .mini.blue .mh{color:var(--blue)}
+
+.donutbox{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.donutwrap{position:relative;width:150px;height:150px;flex-shrink:0}
+.donut{width:150px;height:150px;display:block}
+.dcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dcenter b{font-size:25px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dcenter span{font-size:10.5px;color:var(--muted);margin-top:2px}
+.leg{display:flex;flex-direction:column;gap:9px;font-size:12px}
+.leg div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.linkbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:1px solid var(--border);
+  background:var(--panel-soft);border-radius:10px;padding:8px 13px;font-size:12px;font-weight:600;
+  color:var(--text);cursor:pointer;text-decoration:none}
+.linkbtn:hover{border-color:var(--blue);color:var(--blue)}
+
+.res{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+.res:last-child{border-bottom:0}
+.res .ic{width:32px;height:32px;border-radius:9px;background:var(--panel-soft);display:flex;
+  align-items:center;justify-content:center;color:var(--blue);flex-shrink:0}
+.res .ic .i{width:16px;height:16px}
+.res .body{flex:1;min-width:0}
+.res .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px}
+.res .r1 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res .r1 b{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .bar{height:5px;background:var(--panel-soft);border-radius:999px;overflow:hidden;margin-top:7px}
+.res .bar i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+.res .bar i.warn{background:var(--orange)} .res .bar i.bad{background:var(--red)}
+.res .pc{font-size:10.5px;color:var(--muted);margin-top:4px}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{border:1px solid var(--border);background:var(--panel-soft);border-radius:12px;padding:14px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11.5px;font-weight:600;
+  text-align:center;cursor:pointer;color:var(--text);text-decoration:none;line-height:1.25}
+.act:hover{border-color:var(--blue);color:var(--blue)}
+.act .i{width:20px;height:20px}
+@media(max-width:700px){
+  .hero{flex-direction:column}
+  .hero .headright{justify-content:flex-start}
+  .offwrap{flex-direction:column;align-items:stretch}
+  .donutbox{justify-content:center}
+}
+/* карточки главной тянутся на высоту ряда — иначе под кнопками пустое поле */
+.grid3 > .card{display:flex;flex-direction:column}
+.grid3 .acts{flex:1;grid-auto-rows:1fr}
+.grid3 .offwrap{flex:1}
+
+/* Кнопки шапки — размеры и радиусы один в один с бэкап-порталом
+   (assets/style.css: .icon-btn, .theme-toggle, .user-chip, .user-menu). */
+.icon-btn{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;
+  width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.icon-btn:hover{border-color:var(--blue);color:var(--text)}
+.icon-btn .i{width:17px;height:17px}
+.icon-btn.spin .i{animation:netspin .9s linear}
+
+.theme-toggle{display:inline-flex;border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.theme-toggle span{display:flex;align-items:center;justify-content:center;width:34px;height:32px;
+  cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+.theme-toggle span .i{width:16px;height:16px}
+.theme-toggle span.active{color:var(--blue)}
+.theme-toggle span:not(.active):hover{color:var(--text)}
+
+.user-chip{position:relative;cursor:pointer;width:34px;height:34px;display:flex;align-items:center;
+  justify-content:center;border:1px solid var(--border);border-radius:8px;color:var(--blue)}
+.user-chip:hover{border-color:var(--blue)}
+.user-chip .i{width:19px;height:19px}
+.user-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:230px;
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);z-index:60;overflow:hidden;cursor:default}
+.user-chip.open .user-menu{display:block}
+.user-menu-name{padding:12px 14px;font-size:13px;color:var(--text);border-bottom:1px solid var(--border);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-menu a{display:flex;align-items:center;gap:8px;padding:11px 14px;color:var(--text);
+  text-decoration:none;font-size:13px;font-weight:600}
+.user-menu a:hover{background:var(--panel-soft);color:var(--red)}
+
+/* ==========================================================
+   Планшет и телефон. Раскладка auto-fit давала «сироту»: три плитки в ряд
+   и одна на второй строке; таблица уезжала в горизонтальную прокрутку, и
+   колонка «Статус» оказывалась за краем экрана.
+   ========================================================== */
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1400px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .kpis{grid-template-columns:1fr}
+}
+/* «Быстрые действия» в два столбца смотрелись как обрубок — растягиваем на ряд */
+@media(max-width:1350px){
+  .grid3 > .card:nth-child(3){grid-column:1 / -1}
+  .grid3 .acts{grid-template-columns:repeat(4,1fr);grid-auto-rows:auto}
+}
+@media(max-width:700px){
+  .grid3 .acts{grid-template-columns:repeat(2,1fr)}
+}
+/* список: вместо горизонтальной прокрутки убираем менее важные колонки */
+@media(max-width:1300px){
+  .tbl{min-width:0}
+  .tbl .c4,.tbl th.c4{display:none}
+  .tbl .c2{width:32%} .tbl .c3{width:20%} .tbl .c5{width:26%} .tbl .c6{width:20%}
+}
+@media(max-width:1000px){
+  .tbl .c5,.tbl th.c5{display:none}
+  .tbl .c2{width:44%} .tbl .c3{width:28%} .tbl .c6{width:24%}
+}
+@media(max-width:620px){
+  .tbl .c3,.tbl th.c3{display:none}
+  .tbl .c2{width:58%} .tbl .c6{width:34%}
+  .tbl td,.tbl th{padding-left:9px;padding-right:9px}
+  .filters{gap:7px}
+  .search-box{flex:1 1 100%;max-width:none;order:1}
+  .filters .pill{order:2}
+  .tagsel{order:2}
+  .cnt{margin-left:0;order:3}
+}
+@media(max-width:860px){
+  .hero h1{font-size:16px}
+  .donutbox{justify-content:flex-start}
+  .mini3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* «Не в сети — по давности»: на планшете в карточку влезали две колонки,
+   третья падала вниз и оставляла справа пустое поле. Ниже 1250 — в столбик. */
+@media(max-width:1250px){
+  .agewrap{grid-template-columns:1fr;gap:14px}
+  .agecol .ah{margin-bottom:7px}
+}
+
+/* «О системе» — по образцу одноимённой страницы бэкап-портала */
+.about-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.about-row:last-child{border-bottom:0}
+.about-row b{color:var(--text);font-weight:600;text-align:right}
+.about-text{font-size:13px;line-height:1.65;color:var(--text-soft)}
+.about-text b{color:var(--text);font-weight:600}
+@media(max-width:620px){
+  .about-row{flex-direction:column;gap:3px}
+  .about-row b{text-align:left}
+}
+
+.sb-pin { cursor: pointer; }
+.sb-pin .sb-i { display: none; }
+html[data-sb="pin"] .sb-pin .sb-i-on  { display: inline-flex; }
+html[data-sb="off"] .sb-pin .sb-i-off { display: inline-flex; }
+/* ===== SB-PIN v2 - сайдбар это flex-колонка .layout =====
+   Ниже 900px сайдбар и так сжимается до 64px (режим иконок),
+   поэтому свёрнутое состояние действует только от 901px. */
+@media (min-width: 901px) {
+  html[data-sb="off"] .sidebar { width: 0; padding-left: 0; padding-right: 0; border-right: 0; overflow: hidden; }
+  html[data-sb="off"] .sidebar > * { display: none; }
+}
+
+/* FOOT-ALIGN v1. Последний разделитель забирает свободное место, и «Выйти» уходит вниз. */
+.sidebar .navsep:last-of-type{margin-top:auto}
+
+/* SCROLL v1. Системная полоса прокрутки выбивалась из тёмной темы белым жёлобом,
+   а в панелях перекрывала содержимое. Делаем тонкую, в цвет рамок, с подсветкой
+   под курсором. Firefox понимает scrollbar-*, остальные — ::-webkit-scrollbar. */
+*{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border:3px solid transparent;
+  background-clip:content-box;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);border:2px solid transparent;
+  background-clip:content-box}
+
+/* LOGOUT-FLAT v2. В «Сети» выход — обычный пункт меню; подсвечиваем его так же,
+   как в остальных разделах. */
+.sidebar a.nav-item[href$="logout.php"]:hover{background:transparent;color:var(--red)}
+.sidebar a.nav-item[href$="logout.php"]:hover svg{color:var(--red)}
+
+/* LIGHT-W11 — светлая тема в стиле Windows 11 (11.10.2026), как в Backup Center. Только html[data-theme="light"],
+   тёмная не меняется. Палитра — переменные :root этого файла; меню — серая подложка и синяя полоска у выбранного пункта;
+   зашитый индиго-акцент (#5b6cf0 и родственные) — на синий Windows #005fb8. Откат — бэкап файла. */
+html[data-theme="light"] {
+  --bg: #f3f3f3; --panel: #ffffff; --panel-soft: #f9f9f9;
+  --text: #1b1b1b; --muted: #5d5d5d; --border: #e5e5e5; --text-soft: #5d5d5d;
+  --blue: #005fb8; --blue-soft: #e5f1fb;
+  --green: #0f7b0f; --green-soft: #dff6dd;
+  --red: #c42b1c; --red-soft: #fde7e9; --orange: #c87f0a; --orange-soft: #fff4ce;
+  --radius: 8px; --shadow: none;
+}
+/* LIGHT-W11: зашитый индиго-акцент */
+html[data-theme="light"] .logo { background: linear-gradient(135deg,#005fb8,#22d3ee); }
+html[data-theme="light"] body { font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, Roboto, Arial, sans-serif; }
+html[data-theme="light"] .sidebar { background: var(--bg); border-right-color: transparent; }
+html[data-theme="light"] .nav-item { position: relative; border-radius: 4px; color: var(--text); font-weight: 400; }
+html[data-theme="light"] .nav-item i, html[data-theme="light"] .nav-item .i { color: var(--muted); }
+html[data-theme="light"] .nav-item:hover { background: rgba(0,0,0,.035); color: var(--text); }
+html[data-theme="light"] .nav-item.active { background: rgba(0,0,0,.055); color: var(--text); font-weight: 400; }
+html[data-theme="light"] .nav-item.active i, html[data-theme="light"] .nav-item.active .i { color: var(--blue); }
+html[data-theme="light"] .nav-item.active::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--blue); }
+/* LIGHT-W11 end */
+
+/* ---- из net/index.php (NET-BKSTYLE, NET-CALM, NET-SEG, NET-LIGHT …) ---- */
+.sitebar{display:flex;gap:2px;margin:0 0 16px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:thin}
+.sitebar[hidden]{display:none}
+.stab{display:flex;flex-direction:column;gap:2px;padding:9px 16px 10px;cursor:pointer;user-select:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;color:var(--text-soft)}
+.stab:hover{color:var(--text);background:var(--panel-soft);border-radius:10px 10px 0 0}
+.stab.active{border-bottom-color:var(--blue);color:var(--text)}
+.stab .sn{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px}
+.stab .ss{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stab .sb{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--red-soft);color:var(--red)}
+.ov2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:16px}
+@media(max-width:1100px){.ov2{grid-template-columns:1fr}}
+.attn{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--border)}
+.attn:first-child{border-top:0;padding-top:2px}
+.attn .nm{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attn .mt{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attn .bd{flex:1;min-width:0}
+.attn .ag{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.attn .ag.old{color:var(--red)} .attn .ag.new{color:var(--orange)}
+.card.attncard{display:flex;flex-direction:column}
+#attn{flex:1;display:flex;flex-direction:column}
+.attn-ok{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 8px;
+  color:var(--green);font-weight:600;text-align:center}
+.attn-ok small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.attn-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;
+  color:var(--blue);text-decoration:none}
+.srow{display:grid;grid-template-columns:minmax(0,1.2fr) 74px minmax(0,1fr) 66px;align-items:center;gap:12px;
+  padding:9px 6px;border-top:1px solid var(--border);cursor:pointer;border-radius:8px}
+.srow:hover{background:var(--panel-soft)}
+.srow.hd{cursor:default;border-top:0;font-size:11px;color:var(--muted);padding-top:0}
+.srow.hd:hover{background:none}
+.srow .n{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;overflow:hidden;white-space:nowrap}
+.srow .c{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text-soft)}
+.srow .c.bad{color:var(--red);font-weight:600}
+.srow .bar{margin:0;height:6px}
+.srow .w{font-size:12px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.srow .w b{color:var(--text);font-weight:600}
+.tbl.withsite .c2{width:22%} .tbl.withsite .c4{width:17%} .tbl.withsite .c5{width:15%}
+.tbl .c7{width:12%;color:var(--text-soft)}
+.tbl:not(.withsite) .c7{display:none}
+/* NET-BKSTYLE v1 (v19): тёмная тема — токены Backup Center (backups/assets/style.css :root), светлая уже LIGHT-W11 */
+html[data-theme="dark"]{
+  --bg:#0a1120; --panel:#131b2e; --panel-soft:#182238;
+  --text:#c9d1d9; --muted:#9aa0ab; --border:#232d42; --text-soft:#9aa0ab;
+  --blue:#3b82f6; --blue-soft:rgba(59,130,246,.14);
+  --green:#22c55e; --green-soft:rgba(34,197,94,.12);
+  --red:#ef4444; --red-soft:rgba(239,68,68,.13);
+  --orange:#f59e0b; --orange-soft:rgba(245,158,11,.13);
+  --radius:12px; --shadow:none;
+}
+html[data-theme="dark"] body{-webkit-font-smoothing:auto}
+html[data-theme="dark"] .sidebar{background:#0d1526;border-right-color:var(--border)}
+html[data-theme="dark"] .nav-item{padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:400;color:var(--muted)}
+html[data-theme="dark"] .nav-item:hover{background:rgba(255,255,255,.04);color:var(--text)}
+html[data-theme="dark"] .nav-item.active{background:rgba(59,130,246,.14);color:var(--blue)}
+/* шапка меню — как .brand в Backup Center */
+.brand.bk{display:flex;align-items:center;gap:10px;padding:0 6px 18px;text-decoration:none;color:inherit}
+.brand.bk .brand-icon{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:8px;color:var(--muted);background:transparent}
+.brand.bk .brand-icon .i{width:16px;height:16px}
+.brand.bk:hover .brand-icon{border-color:var(--blue);color:var(--text)}
+.brand.bk .brand-title{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text);line-height:1.3}
+.brand.bk .brand-sub{font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+/* вес шрифта как в Backup Center: без 700–800 */
+#kpis .kpi2 .val,.st2 .val{font-weight:600}
+.hero h1{font-weight:600}
+.stab{font-weight:500}.stab.active{font-weight:600}
+/* NET-CALM v1 (v20): меньше жирного и рамок — глаз цепляется только за то, что упало */
+.hero{align-items:center}
+.hero > div:not(.headright){flex:1;min-width:0}
+.tblwrap{border:0;border-radius:0}
+.tbl th{background:none;font-weight:500}
+.tbl td{border-bottom-color:rgba(127,140,160,.10)}
+.tbl .c2{font-weight:500}
+.tbl .c4,.tbl .c5,.tbl .c3{color:var(--muted)}
+.tico{background:none;border:0;width:22px;color:var(--muted)}
+.st{font-weight:500;font-size:12px}
+.st.ok{color:var(--muted)} .st.ok .dot{background:var(--green)}
+.st.off{color:var(--red)}
+.pill{font-weight:500}
+.filters .pill,.cnt{background:transparent}
+.cnt{font-weight:500;color:var(--muted)}
+#kpis .kpi2 .val,.st2 .val{font-size:20px}
+.attn .nm{font-weight:500}
+.attn .ag{font-weight:500}
+.attn .tico{color:var(--red)}
+.ov2.one #attn{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));column-gap:36px}
+.ov2.one .attn:nth-child(2){border-top:0;padding-top:2px}
+.ov2.one .attn-more{grid-column:1/-1}
+.okbar{font-weight:500}
+.panel-head{font-weight:600}
+.srow .n{font-weight:500}
+.foot{color:var(--muted)}
+/* NET-SEG v1 (v21): фильтры одним сегментом, выбранное — мягкой заливкой, без двойной рамки */
+.seg{display:inline-flex;align-items:center;gap:2px;height:32px;padding:3px;box-sizing:border-box;
+  border:1px solid var(--border);border-radius:9px;background:transparent}
+.seg:not(:has(.pill:not([hidden]))){display:none}
+.filters .seg .pill{border:0;background:transparent;box-shadow:none;height:24px;padding:0 11px;border-radius:6px;
+  font-size:12px;font-weight:500;color:var(--muted)}
+.filters .seg .pill:hover{color:var(--text);background:var(--panel-soft)}
+.filters .seg .pill.active{background:var(--blue-soft);color:var(--blue);box-shadow:none}
+.filters .seg .pill.active[data-st="up"]{background:var(--green-soft);color:var(--green)}
+.filters .seg .pill.active[data-st="down"]{background:var(--red-soft);color:var(--red)}
+.tagsel{background-color:transparent;font-weight:500;font-size:12px;color:var(--muted);padding:0 28px 0 11px;border-radius:9px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+.tagsel:hover{border-color:var(--border);color:var(--text)}
+.search-box{background:transparent;border-radius:9px}
+.search-box:focus-within{border-color:var(--blue)}
+.cnt{border:0;padding:0 4px;font-size:12px}
+/* NET-EMPTY v1 (v22): пустое — тихо, без рамок */
+.agecol .ah{font-weight:600}
+.agecol .dev{background:none;border:0;border-top:1px solid var(--border);border-radius:0;padding:9px 2px}
+.agecol .ah + .dev{border-top:0}
+.agecol .dev .nm{font-weight:500}
+.agecol .dev.none{justify-content:flex-start;padding:4px 2px;font-size:12px;color:var(--muted)}
+.agecol .dev.none.ok{color:var(--green)}
+/* NET-POLISH v1 (v23): клиенты — тонкие спокойные полосы, имя обычным начертанием */
+.crow{margin-bottom:12px}
+.crow .cn{font-weight:500}
+.crow .bar{height:4px;margin:6px 0 0}
+.crow .bar i{background:var(--blue)} .crow .bar i.warn{background:var(--orange)}
+.about-row b{font-weight:500}
+/* NET-LIGHT v1 (v18): легче — без теней и толстых плиток */
+.content .card{box-shadow:none}
+.sitebar{overflow-y:hidden;gap:22px;margin-bottom:14px}
+.stab{flex-direction:row;align-items:center;gap:7px;padding:7px 0 9px;border-radius:0!important;font-weight:600;font-size:13px}
+.stab:hover{background:none}
+.stab .sb{background:none;padding:0;font-size:12px}
+.okbar{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:12px;margin:0 0 14px;
+  background:var(--green-soft);color:var(--green);font-size:13px;font-weight:600}
+.okbar .i{width:17px;height:17px}.okbar span{color:var(--text-soft);font-weight:500}
+.okbar.bad{background:var(--red-soft);color:var(--red)}
+#kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--panel);
+  border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden}
+@media(max-width:900px){#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#kpis .card{border:0;border-left:1px solid var(--border);border-radius:0;background:none;padding:12px 18px;gap:4px}
+#kpis .card:first-child{border-left:0}
+#kpis .kpi2 .ic,#kpis .foot2{display:none}
+#kpis .kpi2 .val{font-size:22px;font-weight:700}
+#kpis .kpi2 .val small{font-size:13px}
+#kpis .sparkwrap,#kpis .spark{height:22px}
+.st2 .lbl{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.st2 .val{font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.st2 .val small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.st2 .val.bad{color:var(--red)}
+.st2 .ln{height:3px;border-radius:2px;background:var(--panel-soft);margin-top:8px;overflow:hidden}
+.st2 .ln i{display:block;height:3px;background:var(--blue)} .st2 .ln i.warn{background:var(--orange)} .st2 .ln i.bad{background:var(--red)}
+.ov2.one{grid-template-columns:1fr}
+.ov2{margin-top:0;margin-bottom:14px}
+.ov2 .card{padding:14px 16px}
+.attn{padding:7px 0}
+.tbl td{padding:7px 12px}
+.tbl .c4 i{display:inline;margin-left:6px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.st .dot{background:currentColor}
+.st.off i{font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}
+
+/* ===== REESTR-CSS v3 (30.11.2026): раздел «Реестр ИТ» /reestr/ =====
+   База выше — копия оформления NETWORK CENTER (net.css + блоки NET-* из net/index.php на 30.11.2026),
+   чтобы раздел выглядел как «Сеть»/Backup Center и не зависел от чужих файлов. Ниже — своё. */
+/* меню сворачивается кнопкой (у «Сети» эти правила приходят из общего кода портала) */
+.sb-pin .sb-i{display:none}
+html[data-sb="pin"] .sb-pin .sb-i-on{display:inline-flex}
+html[data-sb="off"] .sb-pin .sb-i-off{display:inline-flex}
+html[data-sb="off"] .sidebar{display:none}
+.nav-item{position:relative}
+.nav-item .nc{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav-item .nc.w{color:var(--orange);font-weight:600}
+.content .card.tcard{padding:0;overflow:hidden}
+.filters .tagsel{height:32px;border:1px solid var(--border);border-radius:9px;appearance:none;-webkit-appearance:none;max-width:280px}
+.filters .tagsel option{background:var(--panel);color:var(--text)}
+.rbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--border);
+  background:transparent;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer}
+.rbtn:hover{border-color:var(--blue)}
+.rbtn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.rbtn[disabled]{opacity:.6;cursor:default}
+.tbl.rs{min-width:720px}
+.tbl.rs td{font-size:12.5px}
+.tbl.rs tr.r{cursor:pointer}
+.tbl.rs tr.r.sel td{background:var(--blue-soft)}
+.tbl.rs tr.r.free td{color:var(--muted)}
+.tbl.rs tr.r.free td.nm{font-style:italic}
+.tbl.rs td.ip{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--text-soft)}
+.tbl.rs td.ip .vp{font-family:inherit;font-size:10.5px;color:var(--muted);margin-left:4px}
+.tbl.rs td.nm{font-weight:500;color:var(--text)}
+.tbl.rs td .mu{color:var(--muted)}
+.tbl.rs td.ad{text-align:center}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--border);vertical-align:1px}
+.dot.on{background:var(--green)}
+.adok{color:var(--green)}
+.adw{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--orange-soft);color:var(--orange)}
+.adw.d{background:var(--red-soft);color:var(--red)}
+.rs-empty{text-align:center;color:var(--muted);padding:26px!important}
+.rs-more td{text-align:center;color:var(--blue);cursor:pointer}
+/* «Проверка» */
+.ck{border-top:1px solid var(--border)}
+.ck:first-child{border-top:0}
+.ck-h{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
+.ck-h:hover{background:var(--panel-soft)}
+.ck-h .t{flex:1;font-size:13px}
+.ck-h .n{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.ck-h .n.z{color:var(--muted);font-weight:400}
+.ck-h .n.w{color:var(--orange)} .ck-h .n.d{color:var(--red)}
+.ck-h .ar{color:var(--muted);width:14px;text-align:center}
+.ck.zero .ck-h{cursor:default}.ck.zero .t{color:var(--muted)}
+.ck-b{padding:0 0 6px}
+.ck-b .tbl{min-width:640px}
+/* карточка под строкой */
+.tbl.rs tr.card>td{white-space:normal;padding:0;background:var(--panel-soft);cursor:default}
+.rc{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.rc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rc-h b{font-size:15px;font-weight:600}
+.rc-h span{color:var(--muted);font-size:12.5px}
+.rc-why{display:flex;flex-wrap:wrap;gap:6px}
+.rc-why span{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--orange-soft);color:var(--orange)}
+.rc-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px}
+.rc-cap{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.rc-kv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 10px;font-size:12.5px}
+.rc-kv span:nth-child(odd){color:var(--muted)}
+.rc-kv span{overflow-wrap:anywhere}
+.rc-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.rc-f label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.rc-f label.w2{grid-column:1/-1}
+.rc-f input,.rc-f select,.rc-f textarea{font:inherit;font-size:12.5px;padding:6px 8px;border-radius:7px;border:1px solid var(--border);
+  background:var(--panel);color:var(--text)}
+.rc-f textarea{min-height:52px;resize:vertical}
+.rc-f input:focus,.rc-f select:focus,.rc-f textarea:focus{outline:none;border-color:var(--blue)}
+.rc-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rc-msg{font-size:12px}.rc-msg.err{color:var(--red)}.rc-msg.ok{color:var(--green)}
+.rc-hist{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px}
+.rc-hist summary{cursor:pointer}
+.rc-hist div{padding:2px 0}
+.deny{max-width:520px;margin:60px auto;text-align:center}
+.deny b{display:block;font-size:16px;margin-bottom:8px}
+.deny span{color:var(--muted)}
+@media(max-width:1100px){.rc-cols{grid-template-columns:1fr}}
+@media(max-width:700px){.rc-f{grid-template-columns:1fr}}
+
+/* ===== REESTR-CSS v4: «Проверка» по уровням, карта подсети, инвентаризация ===== */
+.adi{display:inline-block;font-size:11px;padding:0 6px;border-radius:99px;border:1px solid var(--border);color:var(--muted)}
+.rbtn.sm{height:26px;padding:0 9px;font-size:12px;border-radius:7px}
+.rbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.ckbar{padding:12px 16px;border-bottom:1px solid var(--border)}
+.ck-ok{padding:26px 16px;text-align:center;color:var(--green);font-weight:500}
+.accf{display:flex;gap:8px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.accf input{flex:1 1 320px;font:inherit;font-size:12.5px;padding:6px 9px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+.accf input:focus{outline:none;border-color:var(--blue)}
+.invbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:0 0 12px;font-size:12.5px}
+.invbar b{font-weight:600}
+.mapwrap{padding:14px 16px}
+.maphead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+.maphead > span:first-child{font-weight:600;font-family:ui-monospace,Consolas,monospace}
+.maphead .rbtn{margin-left:auto}
+.mapgrid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;max-width:880px}
+.mc{aspect-ratio:1.35;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-variant-numeric:tabular-nums;cursor:pointer;
+  border:1px solid transparent;user-select:none}
+.mc.u{background:var(--green-soft);color:var(--green)}
+.mc.o{background:var(--panel-soft);color:var(--muted);border-color:var(--border)}
+.mc.p{background:var(--red-soft);color:var(--red)}
+.mc.f{border:1px dashed var(--border);color:var(--muted);opacity:.75}
+.mc.x{background:transparent;cursor:default}
+.mc.dim{opacity:.25}
+.mc:hover{outline:2px solid var(--blue);outline-offset:-1px}
+.mc.x:hover{outline:0}
+.maplg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--text-soft)}
+.maplg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.maplg i.u{background:var(--green-soft);border:1px solid var(--green)}.maplg i.o{background:var(--panel-soft);border:1px solid var(--border)}
+.maplg i.p{background:var(--red-soft);border:1px solid var(--red)}.maplg i.f{border:1px dashed var(--muted)}
+.mapcard{margin-top:14px;border:1px solid var(--border);border-radius:10px;background:var(--panel-soft)}
+.mu{color:var(--muted)}
+@media(max-width:700px){.mapgrid{gap:2px}.mc{font-size:9px}}
+
+/* ===== REESTR-CSS v5: карта v2 ===== */
+.mapwrap{padding:14px 16px}
+.mh1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mh1 .rbtn{margin-left:auto}
+.mnet{font-family:ui-monospace,Consolas,monospace;font-weight:600;font-size:13.5px}
+.mh2{font-size:12px;color:var(--muted);margin:12px 0 5px}
+.mbar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--panel-soft);border:1px solid var(--border)}
+.mbar i{display:block;height:100%}
+.mleg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 14px;font-size:12px}
+.mchip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--text-soft);font:inherit;font-size:12px;cursor:pointer}
+span.mchip{cursor:default}
+.mchip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mchip.off{opacity:.45;text-decoration:line-through}
+.s-u{background:#1D9E75}.s-o{background:#5F6B80}.s-p{background:#E24B4A}.s-f{border:1px dashed var(--muted)}
+.mbar .s-o{opacity:.6}
+.mapbody{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.mapgrid{display:grid;grid-template-columns:38px repeat(16,minmax(0,1fr));gap:3px;max-width:1100px}
+.mapbody{grid-template-columns:minmax(0,1100px) 280px}
+@media(max-width:1400px){.mc{height:26px}}
+.mhd{font-size:10px;color:var(--muted);text-align:center;font-family:ui-monospace,Consolas,monospace;padding-bottom:2px}
+.mrl{font-size:10px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;display:flex;align-items:center}
+.mc{height:30px;aspect-ratio:auto;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;border:1px solid transparent;
+  font-variant-numeric:tabular-nums;color:rgba(255,255,255,.72);user-select:none}
+.mc.s-u{background:#1D9E75}
+.mc.s-o{background:transparent;border-color:#5F6B80;color:var(--muted)}
+.mc.s-p{background:#E24B4A}
+.mc.s-f{background:transparent;border:1px dashed var(--border);color:var(--muted);opacity:.7}
+.mc.s-cat{color:rgba(255,255,255,.8)}
+.mc.s-cat.warn{box-shadow:inset 0 0 0 2px #E24B4A}
+.mc.x{background:transparent;cursor:default;border:0}
+.mc.dim{opacity:.14}
+.mc.sel{outline:2px solid var(--blue);outline-offset:1px}
+.mc:hover{outline:2px solid var(--blue);outline-offset:1px}
+.mc.x:hover{outline:0}
+html[data-theme="light"] .mc.s-u,html[data-theme="light"] .mc.s-p,html[data-theme="light"] .mc.s-cat{color:#fff}
+.mapside{border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;position:sticky;top:10px}
+.ms-empty{color:var(--muted);line-height:1.5}
+.ms-ip{display:block;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.ms-sub{color:var(--muted);margin:2px 0 10px}
+.ms-r{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--border)}
+.ms-r span:first-child{color:var(--muted)}
+.ms-r span:last-child{text-align:right;overflow-wrap:anywhere}
+.ms-w{margin-top:6px;font-size:12px;color:var(--orange)}.ms-w.d{color:var(--red)}
+.mapside .rbtn{margin-top:10px}
+.ms-hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+@media(max-width:1100px){.mapbody{grid-template-columns:1fr}.mapside{position:static}}
+
+/* ===== REESTR-CSS v6: карта v3 — активность, точка «в сети», сводка ===== */
+.s-a{background:#1D9E75}.s-s{background:#BA7517}.s-n{background:transparent;border:1px solid #5F6B80}.s-r{background:transparent;border:1px dashed #378ADD}
+.mbar .s-n{background:#5F6B80;opacity:.5;border:0}.mbar .s-r{background:#378ADD;border:0}
+.mc.s-a{background:#1D9E75;border-color:transparent;color:rgba(255,255,255,.8)}
+.mc.s-s{background:#BA7517;border-color:transparent;color:rgba(255,255,255,.85)}
+.mc.s-n{background:transparent;border:1px solid #5F6B80;color:var(--muted)}
+.mc.s-r{background:transparent;border:1px dashed #378ADD;color:#378ADD}
+.mc{position:relative}
+.mc.on::after{content:'';position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.9}
+.mc.s-n.on::after,.mc.s-r.on::after{background:var(--green)}
+html[data-theme="light"] .mc.s-a,html[data-theme="light"] .mc.s-s{color:#fff}
+.mchip.nb{cursor:default;border-style:dashed}
+.dotw{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text);opacity:.8}
+.mh1 .mu{font-size:12px}
+.mbar{margin-top:10px}
+.mnote{font-size:11.5px;color:var(--muted);margin:-6px 0 12px;line-height:1.45}
+.ms-back{background:none;border:0;color:var(--blue);font:inherit;font-size:12px;cursor:pointer;padding:0;margin-bottom:8px}
+.ms-h{font-size:12px;font-weight:600;margin:14px 0 6px;color:var(--text)}
+.ms-runs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ms-run{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;padding:2px 7px;border-radius:6px;border:1px dashed var(--border);cursor:pointer;color:var(--text-soft)}
+.ms-run:hover{border-color:var(--blue);color:var(--blue)}
+.mapside .mu{font-size:12px;line-height:1.45}
+
+/* ===== REESTR-CSS v7: «Настройки», диапазоны на карте ===== */
+.cfg{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.cfnav{display:flex;flex-direction:column;gap:2px;position:sticky;top:10px}
+.cfn{text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.cfn:hover{background:var(--panel-soft);color:var(--text)}
+.cfn.on{background:var(--blue-soft);color:var(--blue)}
+.cfn em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:0 6px}
+.cfn.soon{opacity:.75}
+.cfbody{padding:16px 18px}
+.cfh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.cfh b{font-size:15px;font-weight:600}
+.cfbody p{font-size:12.5px;margin:4px 0 12px;line-height:1.5}
+.cft{min-width:0}
+.cft td{white-space:normal}
+.ci{width:100%;font:inherit;font-size:12.5px;padding:5px 8px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+.ci.n{font-family:ui-monospace,Consolas,monospace;width:58px}
+.ci.n2{font-family:ui-monospace,Consolas,monospace}
+.ci:focus{outline:none;border-color:var(--blue)}
+.swc{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
+.sws{display:flex;gap:3px;flex-wrap:nowrap}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;cursor:pointer;opacity:.55}
+.sw:hover{opacity:1}.sw.on{opacity:1;outline:2px solid var(--text);outline-offset:1px}
+.rd{color:var(--red);font-weight:600}
+.rstrip{display:grid;grid-template-columns:repeat(128,1fr);gap:1px;margin:14px 0 4px}
+.rstrip span{height:12px;border-radius:1px}
+.rstrip span:nth-child(n+129){margin-top:1px}
+.cfact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cfpre{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--panel-soft);border:1px solid var(--border);border-radius:8px;padding:10px;white-space:pre-wrap;max-height:260px;overflow:auto}
+.lw{overflow-wrap:anywhere}
+.ms-rg{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px}
+.ms-rg i{width:10px;height:10px;border-radius:3px;flex:none}
+.ms-rg span{flex:1;min-width:0}
+.ms-rg em{font-style:normal;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.ms-rg .ms-run{white-space:nowrap}
+.ms-full{color:var(--red);font-weight:600}
+@media(max-width:1000px){.cfg{grid-template-columns:1fr}.cfnav{position:static;flex-direction:row;flex-wrap:wrap}}
+
+/* REESTR-CSS v8 (01.12.2026): «Настройки» спокойными строками — группы .sl, строки .sr, правка .sed по клику, переключатель .tgl.
+   Один цвет: точка диапазона — единственное цветное пятно в строке; красного и меток уровня нет. */
+.cfbody{padding:2px 0 0;max-width:860px}
+.cfbody .cfh b{font-weight:500}
+.sg{font-size:12px;color:var(--muted);margin:18px 2px 6px}
+.cfbody .cfh+p+.sg{margin-top:10px}
+.sl{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.sr{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--border);font-size:13px;min-height:42px}
+.sl>.sr:first-child,.sl>.sr.rr:first-child{border-top:0}
+.sr[data-xopen]:not([data-xopen=""]),.sr[data-ropen],.sr[data-xadd],.sr[data-gock]{cursor:pointer}
+.sr[data-xopen]:not([data-xopen=""]):hover,.sr[data-ropen]:hover,.sr[data-xadd]:hover,.sr[data-gock]:hover{background:var(--panel-soft)}
+.sr.open{background:var(--panel-soft)}
+.sr .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr .v{color:var(--text-soft);white-space:nowrap}
+.sr .s,.sed .s{color:var(--muted);font-size:12px;white-space:nowrap}
+.sr .chev{color:var(--muted);width:14px;text-align:center;flex:none;font-size:11px}
+.sr .lk{width:13px;height:13px;color:var(--muted);vertical-align:-2px}
+.sr.off .t{color:var(--muted)}
+.sr .ac{color:var(--blue)}
+.sr .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.sr .occ{display:flex;align-items:center;gap:8px;width:170px;flex:none}
+.sr .ob{flex:1;height:4px;border-radius:2px;background:var(--panel-soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--border)}
+.sr .ob i{display:block;height:100%;background:var(--muted)}
+.sr .occ .s{min-width:78px;text-align:right}
+.sr.ed{gap:10px}.sr.ed .ci.n2{width:150px;flex:none}.sr .ci.t{flex:1}
+.sr.add .ci.t{max-width:320px}
+.sed{padding:4px 14px 14px 35px;background:var(--panel-soft);border-top:0}
+.sed-g{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:10px}
+.sed-g.one{grid-template-columns:minmax(0,360px)}
+.sed label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+.sed .ci.n{width:100%}
+.sed-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.sed .sws{gap:8px}
+.sed .sw{width:16px;height:16px;border-radius:50%;opacity:1}
+.sed .sw.on{outline:2px solid var(--text);outline-offset:2px}
+.tgl{display:inline-flex !important;flex-direction:row !important;align-items:center;gap:8px;cursor:pointer;font-size:12.5px !important;color:var(--text) !important}
+.tgl input{position:absolute;opacity:0;width:0;height:0}
+.tgl i{position:relative;width:30px;height:18px;border-radius:9px;background:var(--border);flex:none;transition:background .15s}
+.tgl i:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--panel);transition:left .15s}
+.tgl input:checked+i{background:var(--blue)}
+.tgl input:checked+i:after{left:14px}
+.tgl input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+.lnk{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:2px 4px;cursor:pointer;white-space:nowrap;opacity:0}
+.sr:hover .lnk,.lnk:focus-visible{opacity:1}.lnk:hover{color:var(--blue)}
+.sr .v .ci.n{width:64px;text-align:right;display:inline-block}
+.rbtn.ghost{border-color:transparent;background:transparent;color:var(--muted)}.rbtn.ghost:hover{color:var(--text)}
+.rbar{display:flex;gap:1px;height:6px;border-radius:3px;overflow:hidden;margin:14px 0 4px;background:var(--panel)}
+.rbar span{background:var(--border)}
+.rbar-l{display:flex;justify-content:space-between;font-size:11px}
+.cfbody .hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
+.cfact{padding-top:12px;border-top:1px solid transparent}
+.cfact:not(.dirty) .rbtn{opacity:.55}
+.cfbody .cft{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.cfbody .seg .pill{font-size:12px}
+
+/* REESTR-CSS v9 (01.12.2026): галочки, полоса массовых действий, выбор колонок, списанные строки, «Стереть» */
+.tbl.rs td.cb,.tbl.rs th.cb{width:34px;text-align:center;padding-left:10px;padding-right:0}
+.tbl.rs td.cb input,.tbl.rs th.cb input{width:15px;height:15px;cursor:pointer;accent-color:var(--blue);vertical-align:middle}
+.tbl.rs tr.chk td{background:var(--blue-soft)}
+.tbl.rs tr.wo td{color:var(--muted)}
+.tbl.rs tr.wo td.nm{text-decoration:line-through;text-decoration-color:var(--border)}
+.bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--border);background:var(--panel-soft);font-size:13px;position:sticky;top:0;z-index:3}
+.bulkbar b{font-weight:600}
+.bulkbar select,.bulkbar input{font:inherit;font-size:12.5px;padding:5px 8px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+.bulkbar input{width:190px}
+.colwrap{position:relative;display:inline-flex}
+.colpop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;width:210px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.colpop .mu{font-size:11.5px;margin-bottom:4px}
+.colpop label{display:flex;align-items:center;gap:8px;padding:4px 2px;cursor:pointer;color:var(--text)}
+.colpop label input{accent-color:var(--blue)}
+.colpop .rbtn{margin-top:6px;align-self:flex-start}
+.rc-rt{margin-left:auto;display:inline-flex;gap:8px}
+.rbtn.dng{color:var(--red)}.rbtn.dng:hover{border-color:var(--red)}
+.okm{color:var(--green)}
+
+/* REESTR-CSS v9.1 (01.12.2026): свои галочки вместо белых системных — в тон таблице. Пока ничего не выбрано, галочка видна
+   только при наведении на строку; выбранная — синяя; в шапке «часть выбрана» — синий минус. */
+.tbl.rs td.cb input,.tbl.rs th.cb input{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0;border-radius:4px;
+  border:1.5px solid var(--muted);background:transparent;cursor:pointer;display:inline-block;vertical-align:middle;position:relative;
+  opacity:.35;transition:opacity .12s,background-color .12s,border-color .12s}
+.tbl.rs tr.r:hover td.cb input,.tbl.rs th.cb:hover input,.tbl.rs.has-chk td.cb input,.tbl.rs.has-chk th.cb input,.tbl.rs td.cb input:focus-visible{opacity:1}
+.tbl.rs td.cb input:hover,.tbl.rs th.cb input:hover{border-color:var(--blue)}
+.tbl.rs td.cb input:checked,.tbl.rs th.cb input:checked,.tbl.rs th.cb input:indeterminate{opacity:1;background-color:var(--blue);border-color:var(--blue)}
+.tbl.rs td.cb input:checked::after,.tbl.rs th.cb input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tbl.rs th.cb input:indeterminate::after{content:"";position:absolute;left:3px;top:6px;width:7px;height:2px;background:#fff;border-radius:1px}
+.tbl.rs td.cb input:focus-visible,.tbl.rs th.cb input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tbl.rs tr.chk td{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+
+/* REESTR-CSS v10.2 (01.12.2026): кнопка «Обновить из AD» в шапке */
+.headright{display:flex;align-items:center;gap:8px}
+.rbtn.hsync{display:inline-flex;align-items:center;gap:6px;height:36px}
+.rbtn.hsync .i{width:15px;height:15px}
+.rbtn.hsync.busy .i{animation:rs-spin 1s linear infinite}
+@keyframes rs-spin{to{transform:rotate(360deg)}}
+
+/* REESTR-CSS v11 (01.12.2026): «История адреса» в карточке */
+.rc-ahc{margin-top:18px}
+.rc-ah{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 14px;font-size:12.5px;align-items:baseline}
+.rc-ah span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* REESTR-CSS v14 (01.12.2026): блок «Похоже, ПК переименованы» в «Проверке» */
+.fixpc{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin:0 0 14px;overflow:hidden}
+.fixpc .fx-h{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.fixpc .fx-h b{font-weight:600;font-size:13.5px}.fixpc .fx-h .mu{font-size:12px}
+.fixpc .tbl{margin:0}
+.fixpc .fx-f{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--border)}
+
+/* REESTR-CSS v15 (01.12.2026): «+1» у логина, «Ещё у сотрудника», свёрнутые «Ещё поля» в карточке */
+.lg2{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;font-size:11px;line-height:16px;color:var(--orange);border:1px solid color-mix(in srgb,var(--orange) 45%,transparent);cursor:default}
+.rc-oth{display:flex;flex-direction:column;gap:4px}
+.lnk2{display:flex;align-items:baseline;gap:10px;text-align:left;font:inherit;font-size:12.5px;color:var(--text);background:none;border:0;padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:pointer}
+.lnk2:hover{background:var(--panel-soft);color:var(--blue)}
+.lnk2 .ipm{font-family:var(--mono,ui-monospace,monospace);font-size:12px;color:var(--muted);min-width:118px}
+.rc-more{grid-column:1/-1;margin-top:2px}
+.rc-more summary{cursor:pointer;font-size:12px;color:var(--muted);padding:4px 0;list-style:none}
+.rc-more summary::-webkit-details-marker{display:none}
+.rc-more summary::before{content:"+ ";}
+.rc-more[open] summary::before{content:"− ";}
+.rc-more summary:hover{color:var(--blue)}
+.rc-more>.rc-f{margin-top:8px}
+
+/* REESTR-CSS v15.1 (01.12.2026): «Ещё у сотрудника» и «Ещё на этом адресе» — оранжевой рамкой, в тон метке «+1» */
+.rc-ob{margin-top:16px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--orange) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--orange) 8%,transparent)}
+.rc-ob .rc-cap{color:var(--orange);font-weight:600;margin-bottom:6px}
+.rc-ob .lnk2:hover{background:color-mix(in srgb,var(--orange) 14%,transparent)}
+
+/* REESTR-CSS v16 (01.12.2026): выбор вида подсети в «Настройки → Подсети» */
+.sr.ed select.ci.vw{width:140px;flex:none;font:inherit;font-size:12.5px;padding:6px 8px;border-radius:7px;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+
+/* REESTR-CSS v16.2 (01.12.2026): маска /24 рядом с адресом подсети */
+.sr.ed .netm{display:inline-flex;align-items:center;gap:6px;flex:none}
+.sr.ed .netm .mask{font-family:var(--mono,ui-monospace,monospace);font-size:12.5px;color:var(--muted)}
+
+/* REESTR-CSS v17 (02.12.2026): «Типы» подсети — переключатели-метки под строкой подсети */
+.sr.nk{border-top:0;padding-top:0;min-height:0;padding-bottom:12px;padding-left:14px;align-items:flex-start}
+.sr.nk>.s:first-child{width:44px;flex:none;padding-top:4px}
+.sr.nk .kcs{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.kc{font:inherit;font-size:12px;line-height:18px;padding:2px 10px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
+.kc:hover{color:var(--text);border-color:var(--text-soft)}
+.kc.on{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 55%,transparent);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.sr.nk>.s:last-child{padding-top:4px}
+
+/* REESTR-CSS v17.1 (02.12.2026): стрелки порядка в «Справочниках» */
+.sr .mv{display:inline-flex;gap:2px;flex:none;opacity:.35;transition:opacity .12s}
+.sr:hover .mv,.sr .mv:focus-within{opacity:1}
+.mvb{font:inherit;font-size:13px;line-height:1;width:24px;height:24px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.mvb:hover:not(:disabled){color:var(--blue);border-color:var(--border);background:var(--panel)}
+.mvb:disabled{opacity:.3;cursor:default}
+.sed-b{display:inline-flex;align-items:center;gap:8px}
+/* при несохранённых правках панель «Сохранить» видна всегда — прилипает к низу */
+.cfact.dirty{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:12px 0;border-top:1px solid var(--border)}
+
+/* REESTR-CSS v17.2 (02.12.2026): «Колонки» — стрелки порядка */
+.colpop{width:250px}
+.colpop .cpr{display:flex;align-items:center;gap:4px}
+.colpop .cpr label{flex:1;min-width:0}
+.colpop .cpr .mv{opacity:.45}
+.colpop .cpr:hover .mv{opacity:1}
+
+/* REESTR-CSS v17.3 (02.12.2026): галочки в «Колонках» — как в таблице, без белых квадратов */
+.colpop .cpr input{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0;flex:none;border-radius:4px;border:1.5px solid var(--muted);background:transparent;cursor:pointer;position:relative;transition:background-color .12s,border-color .12s}
+.colpop .cpr input:hover{border-color:var(--blue)}
+.colpop .cpr input:checked{background-color:var(--blue);border-color:var(--blue)}
+.colpop .cpr input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.colpop .cpr input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.colpop .cpr label{gap:10px;padding:5px 2px}
+.colpop .cpr input:not(:checked)+*{color:var(--text-soft)}
+
+/* REESTR-CSS v17.6 (02.12.2026): заголовки над значениями, ровный отступ между колонками */
+#tbl>thead>tr>th{text-align:left}
+#tbl>thead>tr>th:not(.cb),#tbl>tbody>tr>td:not(.cb){padding-left:20px;padding-right:12px}
+#tbl>thead>tr>th:nth-child(2),#tbl>tbody>tr>td:nth-child(2){padding-left:12px}
+
+/* REESTR-CSS v17.8 (02.12.2026): «Подразделение…» в панели выбранных — не шире 240px */
+.bulkbar #bkdp{max-width:240px}

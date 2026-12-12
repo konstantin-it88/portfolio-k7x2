@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="../demo-fetch.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реестр ИТ — Демо-предприятие</title>
+<meta name="theme-color" content="#0a1120">
+<link rel="stylesheet" href="assets/css/reestr.css">
+<script>/* SB-PIN v2 — состояние меню до отрисовки, как в разделах портала */
+(function(){try{var v=localStorage.getItem('portal-sidebar');if(v!=='pin'&&v!=='off')v=(window.innerWidth>=1200)?'pin':'off';document.documentElement.setAttribute('data-sb',v);var t=localStorage.getItem('monitor-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-sb','pin');}})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-3-5.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"/><path d="M9 12h12l-3-3M18 15l3-3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0-15.5-2m-.5-4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1m-6.4-15.4l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454z"/></symbol>
+<symbol id="i-usercircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.168 18.849a4 4 0 0 1 3.832-2.849h4a4 4 0 0 1 3.834 2.855"/></symbol>
+</defs></svg>
+
+<div class="layout">
+  <aside class="sidebar" id="side">
+    <a class="brand bk" href="../" title="На главную портала">
+      <div class="brand-icon"><svg class="i"><use href="#i-table"/></svg></div>
+      <div><div class="brand-title">Реестр ИТ</div><div class="brand-sub">Демо-предприятие</div></div>
+    </a>
+    <div id="navsub"></div>
+    <a class="nav-item" href="#check" data-tab="check"><svg class="i"><use href="#i-check"/></svg><span>Проверка</span><span class="nc w" id="nchk"></span></a>
+    <a class="nav-item" href="#cfg" data-tab="cfg"><svg class="i"><use href="#i-gear"/></svg><span>Настройки</span></a>
+    <div class="navsep"></div>
+    <a class="nav-item" href="../" target="_top"><svg class="i"><use href="#i-logout"/></svg><span>Выйти</span></a>
+  </aside>
+
+  <div class="content">
+    <div class="hero">
+      <button class="icon-btn sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+      <div>
+        <h1 id="h1">Реестр ИТ</h1>
+        <div class="sub" id="subline">Загрузка данных…</div>
+      </div>
+      <div class="headright">
+        <button class="icon-btn" id="addbtn" type="button" title="Добавить запись"><svg class="i"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <div class="seg" id="segFree"><button type="button" class="pill active" data-fr="all">Все</button><button type="button" class="pill" data-fr="busy">Занятые</button><button type="button" class="pill" data-fr="free">Свободные</button></div>
+      <select class="tagsel" id="dept"><option value="">Подразделение: все</option></select>
+      <label class="search-box"><svg class="i s"><use href="#i-search"/></svg><input id="q" type="search" placeholder="IP, ФИО, логин, имя ПК, место" autocomplete="off"></label>
+      <span class="cnt" id="cnt"></span>
+      <div class="seg" id="segView"><button type="button" class="pill active" data-v="table">Таблица</button><button type="button" class="pill" data-v="map">Карта</button></div>
+      <button type="button" class="rbtn" id="oldbtn" title="Записи, которые не подтверждали больше 6 месяцев">Давно не проверялось</button>
+      <button type="button" class="rbtn" id="xlsbtn" title="Выгрузить текущий список в Excel (.xlsx)">Excel</button>
+    </div>
+    <div class="card invbar" id="invbar" hidden></div>
+    <div class="card mapwrap" id="mapwrap" hidden><div id="maphead"></div><div class="mapbody"><div id="mapgrid" class="mapgrid"></div><div id="mapside" class="mapside"></div></div><div id="mapcard" class="mapcard" hidden></div></div>
+    <div class="card tcard" id="tcard"><div class="tblwrap"><table class="tbl rs" id="tbl"><thead id="thead"></thead><tbody id="tbody"><tr><td class="rs-empty">Загрузка…</td></tr></tbody></table></div></div>
+    <div class="card tcard" id="ccard" hidden></div>
+    <div class="cfgwrap" id="cfgwrap" hidden></div>
+    <script src="assets/reestr.js"></script>
+  </div>
+</div>
+<script>/* тема — из настроек портала (monitor-theme), кнопок в шапке нет; закрепление меню — как в разделе «Сеть» */
+(function(){
+  window.addEventListener('storage',function(e){if(e.key==='monitor-theme'&&(e.newValue==='light'||e.newValue==='dark'))document.documentElement.setAttribute('data-theme',e.newValue);});
+  var root=document.documentElement, pin=document.getElementById('sbPin');
+  if(pin)pin.addEventListener('click',function(){var v=root.getAttribute('data-sb')==='pin'?'off':'pin';root.setAttribute('data-sb',v);try{localStorage.setItem('portal-sidebar',v);}catch(e){}});
+})();</script>
+</body>
+</html>

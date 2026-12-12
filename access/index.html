@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<script id="user-theme">/* USER-THEME v1: тема из профиля пользователя (user_prefs.php) */(function(){var S="dark",d=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function sys(){return mq&&mq.matches?'dark':'light';}var m=S,fromLocal=false;if(!m){try{m=localStorage.getItem('portal-theme-mode')||localStorage.getItem('monitor-theme');}catch(e){}fromLocal=!!m;}if(!m)m='dark';else if(m!=='light'&&m!=='dark')m='auto';function put(mode,save){var t=mode==='auto'?sys():mode;d.setAttribute('data-theme',t);try{localStorage.setItem('portal-theme-mode',mode);localStorage.setItem('monitor-theme',t);}catch(e){}var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}P.mode=mode;if(save&&P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}var P=window.portalTheme={mode:m,saved:S,set:function(mode){if(mode!=='light'&&mode!=='dark')mode='auto';put(mode,true);}};put(m,fromLocal);document.addEventListener('click',function(e){var x=e.target&&e.target.closest&&e.target.closest('[data-theme-btn]');if(x){var v=x.getAttribute('data-theme-btn');if(v==='light'||v==='dark'){setTimeout(function(){put(v,true);},0);}}},true);if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.mode==='auto')put('auto',false);});document.addEventListener('DOMContentLoaded',function(){var H=window.hubTheme;if(H&&H.set&&!H.__up){var o=H.set;H.set=function(mode){var r=o.apply(H,arguments);if(mode==='light'||mode==='dark'||mode==='auto'){P.mode=mode;if(P.saved!==mode){P.saved=mode;try{fetch('/prefs_api.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify({theme:mode})}).catch(function(){});}catch(x){}}}return r;};H.__up=1;}var b=document.querySelectorAll('[data-theme-btn]'),t=d.getAttribute('data-theme');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);});})();</script>
+<head>
+<script src="../demo-fetch.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Доступы — матрица прав к папкам</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="assets/css/access.css">
+<script>/* SB-PIN v2 - состояние меню до отрисовки, чтобы не мигало */
+(function () {
+  try {
+    var v = localStorage.getItem('portal-sidebar');
+    if (v !== 'pin' && v !== 'off') v = (window.innerWidth >= 1200) ? 'pin' : 'off';
+    document.documentElement.setAttribute('data-sb', v);
+  } catch (e) {
+    document.documentElement.setAttribute('data-sb', 'pin');
+  }
+  try {
+    var t = localStorage.getItem('monitor-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/><path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z"/><path d="M15 9h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 12l.01 0"/><path d="M13 12l2 0"/><path d="M9 16l.01 0"/><path d="M13 16l2 0"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M3 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M9 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path d="M4 6.5l7 -1.1v6.1h-7z"/><path d="M11 5.2l9 -1.4v7.7h-9z"/><path d="M4 13.5h7v6.1l-7 -1.1z"/><path d="M11 13.5h9v7.7l-9 -1.4z"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v12a8 3 0 0 0 16 0v-12"/><path d="M12 15l.01 0"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 16a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v1a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l.01 0"/><path d="M7 17l.01 0"/></symbol>
+<symbol id="i-desktop" viewBox="0 0 24 24"><path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 1.71"/><path d="M15 19l2 2l4 -4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v7.5a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2z"/><rect x="9.4" y="13.2" width="5.2" height="4" rx="1" fill="url(#lg-mark)" stroke="none"/><path d="M10.6 13.2v-1.1a1.4 1.4 0 0 1 2.8 0v1.1"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6h-6z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6h-6z"/><path d="M14 14h6v6h-6z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></symbol>
+<symbol id="i-usercircle" viewBox="0 0 24 24"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855"/></symbol>
+</defs></svg>
+
+<div class="layout">
+  <aside class="sidebar" id="side">
+    <a class="brand" href="../" title="На главную портала">
+      <div class="logo mark"><svg class="i b" stroke="url(#lg-mark)"><use href="#i-mark"/></svg></div>
+      <div>Матрица доступов<div class="bsub">Демо-предприятие</div></div>
+    </a>
+    <div class="navsec">Главное</div>
+    <a class="nav-item active" href="#" data-view="overview"><svg class="i"><use href="#i-home"/></svg><span>Обзор</span></a>
+    <a class="nav-item" href="#" data-view="cleanup"><svg class="i"><use href="#i-alert"/></svg><span>Замечания</span><b class="navcnt" id="cleancnt" hidden></b></a>
+    <div class="navsec">Права</div>
+    <a class="nav-item" href="#" data-view="tree"><svg class="i"><use href="#i-folder"/></svg><span>Папки</span></a>
+    <a class="nav-item" href="#" data-view="grid"><svg class="i"><use href="#i-grid"/></svg><span>Матрица доступа</span></a>
+    <a class="nav-item" href="#" data-view="people"><svg class="i"><use href="#i-users"/></svg><span>Люди и группы</span></a>
+    <a class="nav-item" href="#" data-view="local"><svg class="i"><use href="#i-user"/></svg><span>Локальные пользователи</span><b class="navcnt" id="loccnt" hidden></b></a>
+    <div class="navsec">История</div>
+    <a class="nav-item" href="#" data-view="changes"><svg class="i"><use href="#i-history"/></svg><span>Изменения</span></a>
+    <div class="navsep"></div>
+    <a class="nav-item" href="#" data-view="about"><svg class="i"><use href="#i-info"/></svg><span>О разделе</span></a>
+    <div class="navsep"></div>
+    <a class="nav-item" href="../" target="_top"><svg class="i"><use href="#i-logout"/></svg><span>Выйти</span></a>
+  </aside>
+
+  <div class="content">
+    <div class="hero">
+      <button class="icon-btn sb-pin" id="sbPin" type="button" title="Закрепить или свернуть меню" aria-label="Закрепить или свернуть меню"><svg class="sb-i sb-i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><svg class="sb-i sb-i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 10l2 2-2 2"/></svg></button>
+      <div>
+        <h1 id="h1">Обзор</h1>
+        <div class="sub" id="subline">Загрузка данных…</div>
+      </div>
+      <div class="headright">
+        <div class="selbar">
+          <span class="atlbl"><svg class="i"><use href="#i-history"/></svg>Данные на</span><select id="atsel" title="Данные ночной проверки: последней или прошлой"><option value="">последнюю проверку</option></select><!-- AT-SEL v1 -->
+        </div>
+        <button class="icon-btn" id="csvbtn" type="button" title="Отчёт Excel по серверу: сводка, дерево, матрица, люди (на вкладках «Люди» и «Изменения» — таблица текущего вида)"><svg class="i"><use href="#i-down"/></svg></button>
+        <button class="icon-btn" id="reloadbtn" type="button" title="Обновить"><svg class="i"><use href="#i-refresh"/></svg></button>
+        <div class="theme-toggle">
+          <span data-theme-btn="light" title="Светлая тема"><svg class="i"><use href="#i-sun"/></svg></span>
+          <span data-theme-btn="dark" class="active" title="Тёмная тема"><svg class="i"><use href="#i-moon"/></svg></span>
+        </div>
+        <div class="user-chip" id="userchip" title="Demo">
+          <svg class="i"><use href="#i-usercircle"/></svg>
+          <div class="user-menu">
+            <div class="user-menu-name">Demo</div>
+            <a href="../" target="_top"><svg class="i s"><use href="#i-logout"/></svg>Выйти</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="srvbar" id="srvbar" hidden></div>
+    <div class="kpis" id="kpis"></div>
+
+    <!-- Обзор -->
+    <div id="v-overview" hidden>
+      <div class="srvgrid" id="ovsrv"></div>
+      <div class="srvband" id="ovband"></div>
+      <div class="ovgrid" id="ovbody">
+        <div class="ovcol">
+          <div class="card">
+            <div class="panel-head"><span class="ph">Что стоит разобрать <span class="srvlbl" data-srvtag></span></span></div>
+            <div id="ovfind"><div class="empty">загрузка…</div></div>
+          </div>
+          <div class="card">
+            <div class="panel-head"><span class="ph">Больше всего строк прав — папки <span class="srvlbl" data-srvtag></span></span></div>
+            <div id="ovfolders"></div>
+          </div>
+        </div>
+        <div class="ovcol">
+          <div class="card">
+            <div class="panel-head"><span class="ph" title="Папки, куда человек дотягивается напрямую и через группы; служебные учётки NAS не показаны">Больше всего доступа — люди <span class="srvlbl" data-srvtag></span></span></div>
+            <div id="ovpeople"></div>
+          </div>
+          <div class="card">
+            <div class="panel-head"><span class="ph">Последние изменения <span class="srvlbl">оба сервера</span></span><span class="r"><a href="#" class="golink" data-go="changes">все →</a></span></div>
+            <div id="ovchanges"></div>
+          </div>
+          <div class="card">
+            <div class="panel-head"><span class="ph">Замечания <span class="srvlbl" data-srvtag></span></span><span class="r"><a href="#" class="golink" data-go="cleanup">весь список →</a></span></div>
+            <div id="ovclean"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Замечания -->
+    <div id="v-cleanup" class="card" hidden>
+      <div class="panel-head"><span class="ph">Замечания</span><span class="r" id="clcnt"></span></div>
+      <div class="filters" id="clpills"></div>
+      <div class="filters">
+        <div class="search-box"><svg class="i s"><use href="#i-search"/></svg>
+          <input id="clq" type="search" placeholder="Папка или сотрудник"></div>
+      </div>
+      <div class="tblwrap"><table class="atbl" id="cltbl"></table></div>
+      <div class="warnbox">Раздел только показывает список. Исправлять — в DSM (права на папках) и в AD (состав групп). После ночной проверки исправленное из списка исчезнет. Для отметок и распределения работ удобнее отчёт Excel: там есть колонки «Решение», «Ответственный», «Дата».</div>
+    </div>
+
+    <!-- Папки: дерево + панель -->
+    <div id="v-tree" class="acc-split" hidden>
+      <div class="card">
+        <div class="panel-head"><span class="ph">Папки</span><span class="r" id="treecnt"></span></div>
+        <div class="filters">
+          <div class="search-box"><svg class="i s"><use href="#i-search"/></svg>
+            <input id="tq" type="search" placeholder="Папка или сотрудник"></div>
+        </div>
+        <div class="filters tfbar">
+          <div class="pill active" data-tf="all">Все</div>
+          <div class="pill" data-tf="own" title="Только ветки, где есть папки со своими правами">Свои права</div>
+          <div class="pill" data-tf="noinh" id="tfnoinh" style="display:none" title="Папки, у которых в DSM снята галочка наследования: права сверху на них не действуют">⊘ Без наследования <b id="tfnoinhcnt"></b></div>
+        </div>
+        <div class="tree" id="tree"></div>
+        <div class="legend tlegend"><span><b class="lgn">7</b> выдач на папке</span><span><span class="sv-high">●</span> отключённые или запреты</span><span><span class="noinhl">⊘</span> без наследования</span></div>
+      </div>
+      <div class="card" id="fpanel">
+        <div class="empty">загрузка…</div>
+      </div>
+    </div>
+
+    <!-- Матрица доступа -->
+    <div id="v-grid" class="card" hidden>
+      <div class="panel-head"><span class="ph">Матрица доступа</span><span class="r" id="gridcnt"></span></div>
+      <div class="filters">
+        <div class="selbar"><select id="gshare" title="Общая папка"></select></div>
+        <div class="search-box"><svg class="i s"><use href="#i-search"/></svg>
+          <input id="gq" type="search" placeholder="Фильтр по папке"></div>
+        <div class="search-box"><svg class="i s"><use href="#i-user"/></svg>
+          <input id="gwho" type="search" placeholder="Сотрудник или группа" title="Оставить только его столбец и папки, куда он дотягивается"></div>
+        <div class="pill" id="gall">Все субъекты</div>
+        <div class="legend glegend"><span class="lv full">● полный</span><span class="lv write">● запись</span>
+          <span class="lv read">● чтение</span><span class="lv special">● особые</span><span class="lv deny">✕ запрет</span>
+          <span class="mut">· унаследовано сверху</span></div>
+      </div>
+      <div class="gridwrap" id="grid"></div>
+      <div class="legend"><span class="mut">Клик по ячейке — права папки, по имени сверху — карточка человека или состав группы. Наведите на ячейку — подсказка.</span></div>
+    </div>
+
+    <!-- Люди -->
+    <div id="v-people" class="acc-split ppl-split" hidden>
+      <div class="card">
+        <div class="panel-head">Сотрудники по подразделениям<span class="r" id="porgcnt"></span></div>
+        <div class="filters">
+          <div class="search-box"><svg class="i s"><use href="#i-search"/></svg>
+            <input id="pq" type="search" placeholder="Фамилия, логин, группа или папка"></div>
+        </div>
+        <div class="filters orgbar">
+          <div class="pill active" id="ponly" title="Показывать только тех, у кого есть доступ к папкам">Только с доступом</div>
+          <a href="#" class="golink" id="pexp">развернуть всё</a><a href="#" class="golink" id="pcol">свернуть</a>
+        </div>
+        <div id="plist"></div>
+        <div class="tree orgtree" id="ptree"><div class="empty">загрузка…</div></div>
+      </div>
+      <div class="card">
+        <div id="pback" hidden><a href="#" class="golink">← к сводке</a></div>
+        <div id="pdef"><div class="empty">загрузка…</div></div>
+        <div id="pcard" hidden></div>
+      </div>
+    </div>
+
+    <!-- Локальные пользователи NAS -->
+    <div id="v-local" class="card" hidden>
+      <div class="panel-head"><span class="ph">Локальные пользователи <span class="srvlbl" data-srvtag></span></span><span class="r" id="lcnt"></span></div>
+      <div class="infobox" id="lnote"></div>
+      <div class="filters" id="lpills"></div>
+      <div class="tblwrap"><table class="atbl" id="ltbl"></table></div>
+      <div class="warnbox">Раздел только показывает. Отключить или удалить пользователя — в DSM: Панель управления → Пользователь и группа.
+        Служебные (backup, zbxacl, admin) и встроенный guest не проверяются.</div>
+    </div>
+
+    <!-- Изменения -->
+    <div id="v-changes" class="card" hidden>
+      <div class="panel-head">Изменения между ночными проверками<span class="r" id="chcnt"></span></div>
+      <div class="filters">
+        <div class="selbar">
+          <select id="cdays"><option value="7">7 дней</option><option value="30" selected>30 дней</option>
+            <option value="90">90 дней</option><option value="365">год</option></select>
+          <select id="ckind"><option value="">Все события</option>
+            <option value="ace_added">Выдан доступ</option><option value="ace_removed">Отозван доступ</option>
+            <option value="ace_changed">Изменён доступ</option><option value="folder_acl_added">У папки появились свои права</option>
+            <option value="folder_acl_removed">У папки пропали свои права</option><option value="member_added">Добавлен в группу</option>
+            <option value="member_removed">Исключён из группы</option><option value="user_expired">Учётка отключена</option>
+            <option value="inherit_off">Отключено наследование</option><option value="inherit_on">Включено наследование</option></select>
+        </div>
+        <div class="search-box"><svg class="i s"><use href="#i-search"/></svg><input id="cwho" type="search" placeholder="Кто"></div>
+        <div class="search-box"><svg class="i s"><use href="#i-search"/></svg><input id="cpath" type="search" placeholder="Где (папка)"></div>
+      </div>
+      <div class="tblwrap"><table class="atbl ctbl" id="ctbl"></table></div>
+      <div class="empty" id="cempty" hidden>изменений нет</div>
+    </div>
+
+    <!-- О разделе -->
+    <div id="v-about" hidden>
+      <div class="ovgrid">
+        <div class="ovcol">
+          <div class="card">
+            <div class="panel-head">Что показывает раздел</div>
+            <div class="about-text">
+              У кого какой доступ к папкам на файловых серверах <b>SRV276</b> (производство) и
+              <b>SRV277</b> (администрация):
+              по дереву папок до любой глубины, с раскрытием доменных групп и настоящими ФИО сотрудников.
+              Здесь видно то, чего не показывает DSM: права, выданные глубоко во вложенных папках, куда
+              дотягивается конкретный человек и кто входит в группу, которой выдан доступ.
+            </div>
+          </div>
+          <div class="card">
+            <div class="panel-head">Откуда данные</div>
+            <div class="about-text">
+              Каждую ночь (около 03:15 и 03:20) на каждом сервере Synology задача DSM читает реальные права всех
+              папок. В 04:00 сервер PC0306 забирает результаты, складывает их в базу и сравнивает с прошлой ночью —
+              так появляется журнал изменений.<br><br>
+              «По состоянию на» — это время последней ночной проверки. Если исправить права в DSM днём, раздел
+              покажет это на следующее утро. В выборе даты вверху можно открыть состояние прав на любую прошлую ночь.
+            </div>
+          </div>
+          <div class="card">
+            <div class="panel-head">Вкладки</div>
+            <div class="about-text">
+              <b>Обзор</b> — оба сервера и главное по выбранному: что стоит разобрать, у кого больше всего доступа, последние изменения.<br>
+              <b>Папки</b> — дерево и права выбранной папки: свои и пришедшие сверху. Красная точка — в ветке есть отключённые учётки или запреты.<br>
+              <b>Матрица доступа</b> — папки одной шары против людей и групп; цветная точка — уровень доступа.<br>
+              <b>Люди и группы</b> — сотрудники деревом подразделений AD; куда дотягивается человек, напрямую и через группы; состав групп.<br>
+              <b>Изменения</b> — что поменялось в правах между ночными проверками.<br>
+              <b>Замечания</b> — готовый список того, что исправить в DSM и AD.<br><br>
+              Кнопка со стрелкой вниз — выгрузка: на «Обзоре», «Папках» и «Матрице» — отчёт Excel по серверу
+              (сводка, замечания с колонками для решения, дерево, люди, группы, изменения), на остальных вкладках —
+              таблица текущего вида.
+            </div>
+          </div>
+        </div>
+        <div class="ovcol">
+          <div class="card">
+            <div class="panel-head">Как читать</div>
+            <div class="about-text">
+              <span class="lv full">полный</span> — может всё, в том числе менять права и владельца папки.<br>
+              <span class="lv write">запись</span> — создаёт, меняет и удаляет файлы и папки.<br>
+              <span class="lv read">чтение</span> — открывает и копирует.<br>
+              <span class="lv deny">запрет</span> — явный запрет, сильнее любого разрешения.<br><br>
+              <b>Отключённая учётка</b> — сотрудник уволен или учётка выключена в AD, а права на папках остались.<br>
+              <b>Неизвестный SID</b> — строка без имени: след учётки, удалённой в AD. Войти под ней нельзя, но она засоряет права.<br>
+              <b>Пользователи домена</b> — все доменные учётки: в AD это основная группа, поэтому в списке членов её состав не хранится.
+            </div>
+          </div>
+          <div class="card">
+            <div class="panel-head">Чего раздел не делает</div>
+            <div class="about-text">
+              Раздел <b>только читает</b>: изменить права отсюда нельзя — это делается в DSM на самом сервере,
+              состав групп — в AD. Так задумано: инструмент, который меняет права на файловых серверах, слишком
+              опасен за веб-страницей.<br><br>
+              Если у папки в DSM снята галочка наследования, права сверху на неё не действуют — раздел это
+              учитывает: в «Папках» такая папка помечена значком <b>⊘</b>, а блок «пришло сверху» обрывается на ней.
+              Кнопка «⊘ Без наследования» над деревом оставляет только такие папки.<br><br>
+              «Локальные пользователи» — заведённые на самом NAS, а не в домене (табло, линии, служебные). Замечанием
+              они не считаются. Когда они входили, видно по журналу подключений DSM, а он хранит всего 2–3 недели —
+              поэтому матрица каждую ночь запоминает последний вход и копит его у себя. Кнопка «Требуют внимания»
+              показывает тех, кто больше 90 дней не входил или не входил ни разу.
+            </div>
+          </div>
+          <div class="card">
+            <div class="panel-head">Доступ и безопасность</div>
+            <div class="about-text">
+              Матрица — карта того, где что лежит и кто куда дотянется. Раздел открыт только участникам группы
+              <b>AccessMatrix</b> в AD; членство проверяется при каждом открытии, поэтому исключённый из группы
+              теряет доступ сразу.<br><br>
+              Каждый просмотр и каждая выгрузка записываются в журнал с логином. Отчёт Excel помечен
+              «Конфиденциально» — не пересылайте его за пределы отдела.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Демо-предприятие · Отдел ИТ · только чтение, права меняются в DSM</span>
+      <span id="upd"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var S = { view: 'overview', nas: '', at: '', summary: [], shares: [], folders: null,
+            tree: null, open: {}, sel: null, tf: 'all', gshare: '', gall: false,
+            person: null, changes: [], ov: null, ovAll: {}, clean: null, ppl: null, cf: '',
+            pnas: '', cnas: '', ponly: true, popen: {}, org: null, pplAll: null, orgTree: null, psel: '' };
+  var LV = { full: ['полный', 'П'], write: ['запись', 'З'], read: ['чтение', 'Ч'],
+             special: ['особые', 'С'], none: ['нет', '—'] };
+  var RANK = { full: 4, write: 3, read: 2, special: 1, none: 0 };
+  var KINDS = {
+    share_added: 'шара появилась', share_removed: 'шара пропала',
+    folder_acl_added: 'у папки появились свои права', folder_acl_removed: 'у папки пропали свои права',
+    owner_changed: 'сменился владелец', inherit_off: 'у папки отключено наследование', inherit_on: 'у папки включено наследование', ace_added: 'выдан доступ', ace_removed: 'отозван доступ',
+    ace_changed: 'изменён доступ', user_added: 'новая учётка', user_removed: 'учётка пропала',
+    user_expired: 'учётка отключена', user_unexpired: 'учётка снова активна',
+    user_missing: 'учётка не найдена', user_found: 'учётка снова находится', user_renamed: 'сменилось ФИО',
+    group_added: 'группа появилась', group_removed: 'группа пропала',
+    member_added: 'добавлен в группу', member_removed: 'исключён из группы' };
+  var HEADS = {
+    overview: ['Обзор', 'Выберите сервер карточкой — всё ниже покажется по нему'],
+    cleanup: ['Замечания', 'Что исправить в DSM и AD — тот же список, что в отчёте'],
+    tree: ['Папки', 'Дерево папок и права выбранной: свои и пришедшие сверху'],
+    grid: ['Матрица доступа', 'Папки одной шары против людей и групп: кто куда дотягивается'],
+    people: ['Люди и группы', 'Куда дотягивается сотрудник — напрямую и через группы'],
+    local: ['Локальные пользователи', 'Заведены на самом NAS, а не в домене: когда входили последний раз и к чему есть доступ'],
+    changes: ['Изменения', 'Что поменялось в правах между ночными проверками'],
+    about: ['О разделе', 'Что показывает раздел, откуда данные и как ими пользоваться'] };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function plural(n, one, few, many){
+    var a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return many; if (b > 1 && b < 5) return few; if (b === 1) return one; return many;
+  }
+  function num(n){ return n == null ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function dt(iso){
+    if (!iso) return '—';
+    var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(iso);
+    return m ? (m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5]) : iso;
+  }
+  function ago(h){
+    if (h == null) return '';
+    if (h < 1) return 'меньше часа назад';
+    if (h < 48) { var x = Math.round(h); return x + ' ' + plural(x, 'час', 'часа', 'часов') + ' назад'; }
+    var d = Math.round(h / 24); return d + ' ' + plural(d, 'день', 'дня', 'дней') + ' назад';
+  }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+
+  function api(path, q){
+    var p = new URLSearchParams({ path: path });
+    Object.keys(q || {}).forEach(function(k){
+      var v = q[k]; if (v === '' || v == null) return;
+      p.set(k === 'path' ? 'fpath' : k, v);
+    });
+    return fetch('api.php?' + p.toString(), { credentials: 'same-origin' })
+      .then(function(r){ return r.json().catch(function(){ return { ok: false, error: 'HTTP ' + r.status }; }); })
+      .then(function(j){
+        if (j && j.ok) return j;
+        throw new Error((j && (j.error || j.detail)) || 'нет ответа');
+      });
+  }
+  function errBox(el, e){ el.innerHTML = '<div class="empty">Не удалось получить данные: ' + esc(e.message || e) + '</div>'; }
+
+  // ---------- строка права ----------
+  function lvChip(a){
+    var s = a.summary || 'none', t = (LV[s] || [s])[0];
+    if (a.mode === 'deny') return '<span class="lv deny" title="' + esc(a.perms) + '">запрет: ' + esc(t) + '</span>';
+    return '<span class="lv ' + esc(s) + '" title="' + esc(a.perms) + '">' + esc(t) + '</span>';
+  }
+  function whoCell(a, nas){
+    if (a.type === 'everyone') return '<b>Все (everyone)</b>';
+    if (a.unknown) return '<span class="mut">неизвестный SID</span><span class="tag bad">удалённая учётка?</span>';
+    if (a.type === 'group') {
+      var n = a.members;
+      return '<span class="grp" data-grp="' + esc(a.name) + '" data-nas="' + esc(nas || '') + '">' + esc(a.name) + '</span>'
+        + (n != null ? '<span class="lg">' + n + ' ' + plural(n, 'чел.', 'чел.', 'чел.') + '</span>' : '')
+        + '<div class="members" hidden></div>';
+    }
+    var h = a.fullname ? '<b>' + esc(a.fullname) + '</b><span class="lg">' + esc(a.name) + '</span>'
+                       : '<b>' + esc(a.name) + '</b>';
+    if (a.expired) h += '<span class="tag bad">отключена</span>';
+    if (a.missing) h += '<span class="tag bad">не найдена</span>';
+    if (a.name && a.name.indexOf('\\') < 0) h += a.builtin ? '<span class="tag">встроенная учётка NAS</span>' : a.service ? '<span class="tag">служебная учётка NAS</span>' : '<span class="tag">локальная на NAS</span>';
+    return h;
+  }
+  function aceRows(list, nas, extra){
+    return list.map(function(a){
+      return '<tr><td class="who">' + whoCell(a, nas) + '</td><td>' + lvChip(a) + '</td>'
+        + '<td class="mut">' + esc(a.propagation || '') + '</td>'
+        + (extra ? '<td class="mut">' + esc(extra(a)) + '</td>' : '') + '</tr>';
+    }).join('');
+  }
+  document.addEventListener('click', function(ev){
+    var g = ev.target.closest('.grp'); if (!g) return;
+    var box = g.parentNode.querySelector('.members'); if (!box) return;
+    if (!box.hidden) { box.hidden = true; return; }
+    box.hidden = false; box.textContent = 'загрузка…';
+    api('group', { name: g.getAttribute('data-grp'), nas: g.getAttribute('data-nas'), at: S.at }).then(function(j){
+      var gr = j.groups[0];
+      var m = gr.members.map(function(u){
+        return '<span class="plink" data-login="' + esc(u.name) + '" style="cursor:pointer">' + esc(u.fullname || u.name) + '</span>'
+          + (u.expired ? ' <span class="tag bad">откл.</span>' : '');
+      });
+      box.innerHTML = (gr.all_domain_users ? '<div class="mut">Основная группа AD — это все доменные учётки.</div>' : '')
+        + (m.length ? m.join(' · ') : '<span class="mut">пусто</span>');
+    }).catch(function(e){ box.textContent = e.message; });
+  });
+  document.addEventListener('click', function(ev){
+    var p = ev.target.closest('.plink'); if (!p) return;
+    setView('people'); openPerson(p.getAttribute('data-login'));
+  });
+
+  // ---------- цвет сервера: у каждого свой, им подписано всё, что относится к серверу ----------
+  function srvIdx(nas){
+    var names = S.summary.map(function(n){ return n.nas; }).sort(), i = names.indexOf(nas);
+    return i < 0 ? 0 : i % 3;
+  }
+  // как серверы называют у нас: 44 — производство, 46 — администрация.
+  // Источник — API (summary.desc, словарь SERVER_DESC в acl_report.py); здесь — запас, если API старый
+  var SRVDESC = { SRV276: 'Производство', SRV277: 'Администрация' };
+  function srvDesc(nas){
+    var n = S.summary.filter(function(x){ return x.nas === nas; })[0];
+    return (n && n.desc) || SRVDESC[String(nas || '').toUpperCase()] || '';
+  }
+  function srvName(nas){ var d = srvDesc(nas); return nas + (d ? ' · ' + d : ''); }
+  function srvLbl(nas){ return '<b>' + esc(nas) + '</b>' + (srvDesc(nas) ? ' ' + esc(srvDesc(nas)) : ''); }
+  function srvTag(nas){ return '<span class="srvtxt" title="' + esc(srvName(nas)) + '">' + esc(nas) + '</span>'; }
+  function paintSrv(){
+    if (!S.nas) return;
+    document.querySelectorAll('[data-srvtag]').forEach(function(t){ t.innerHTML = srvLbl(S.nas); });
+    var c = $('cleancnt'), o = S.ovAll[S.nas];
+    c.textContent = o ? o.cleanup_total : ''; c.hidden = !(o && o.cleanup_total);
+    c.title = 'Замечаний на ' + S.nas;
+    renderBand();
+  }
+  // полоса под карточками: по какому серверу всё ниже и насколько свежие данные
+  function renderBand(){
+    var n = cur(), el = $('ovband'); if (!el) return;
+    if (!n) { el.innerHTML = ''; return; }
+    var hist = !!S.at;
+    el.classList.toggle('hist', hist);
+    el.innerHTML = '<span class="bl"><span class="arr">▼</span> Ниже — <b>' + esc(n.nas) + '</b>' + (srvDesc(n.nas) ? ' <span class="sdesc">' + esc(srvDesc(n.nas)) + '</span>' : '') + ' · '
+      + (hist ? 'состояние на прошлую ночь: ' : 'данные ночной проверки ') + esc(dt(n.taken_at)) + '</span>'
+      + '<span class="br">' + (hist ? '<a href="#" class="golink" id="tolast">к последней проверке →</a>'
+        : 'правки в DSM появятся здесь после следующей ночной проверки') + '</span>';
+  }
+  function flash(id){
+    var el = $(id); if (!el) return;
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+  }
+
+  // ---------- сводка ----------
+  function cur(){ return S.summary.filter(function(n){ return n.nas === S.nas; })[0]; }
+  // шапка вкладок одного сервера: вкладки серверов + свежесть проверки + четыре цифры (как карточки «Обзора»)
+  function renderKpis(){
+    var n = cur(); if (!n) { $('kpis').innerHTML = ''; return; }
+    var st = n.stale ? 'sv-high' : (n.status === 'partial' ? 'sv-mid' : 'sv-ok');
+    var stt = n.stale ? 'данные устарели — ночная проверка не прошла?' : (n.status === 'partial' ? 'проверка неполная: ' + (n.note || '') : ago(n.age_hours));
+    var ov = S.ov, dis = ov ? ov.disabled_people : null;
+    function cell(v, label, cls, go){ return '<div class="kc' + (go ? ' kgo' : '') + '"' + (go ? ' data-go="' + go + '"' : '') + '><b class="' + (cls || '') + '">' + v + '</b><span>' + label + '</span></div>'; }
+    $('kpis').innerHTML = '<div class="card khead"><div class="ktabs">' + S.summary.map(function(x){
+        return '<button type="button" class="' + (x.nas === S.nas ? 'on' : '') + '" data-sv="' + esc(x.nas) + '">' + esc(x.nas)
+          + (srvDesc(x.nas) ? '<small>' + esc(srvDesc(x.nas)) + '</small>' : '') + '</button>'; }).join('')
+      + '<div class="kchk"><span class="' + st + '">●</span> проверка ' + esc(dt(n.taken_at)) + ' · ' + esc(stt) + '</div></div>'
+      + '<div class="krow">'
+      + cell(num(n.folders_acl), 'папок со своими правами', '', 'tree')
+      + cell(num(n.users), plural(n.users, 'человек', 'человека', 'человек') + ' и ' + num(n.groups) + ' ' + plural(n.groups, 'группа', 'группы', 'групп') + ' с доступом')
+      + cell(dis == null ? '…' : num(dis), dis ? 'отключённые с доступом →' : 'отключённых с доступом нет', dis ? 'sv-high' : (dis === 0 ? 'sv-ok' : ''), dis ? 'cleanup:disabled' : '')
+      + cell(num(n.changes_7d), n.changes_7d ? 'изменений за 7 дней →' : 'права не менялись за 7 дней', n.changes_7d ? 'sv-mid' : '', n.changes_7d ? 'changes' : '')
+      + '</div></div>';
+    $('subline').textContent = HEADS[S.view][1];
+    $('upd').textContent = 'по состоянию на ' + dt(n.taken_at);
+  }
+  function loadSummary(){
+    return api('summary', { at: S.at }).then(function(j){
+      S.summary = j.nas;
+      if (!S.nas || !S.summary.some(function(n){ return n.nas === S.nas; })) {
+        var saved = ls('acc-nas');
+        S.nas = S.summary.some(function(n){ return n.nas === saved; }) ? saved : (S.summary[0] || {}).nas || '';
+      }
+      renderSrvBar();
+      renderKpis(); paintSrv();
+    });
+  }
+  function lastLabel(){
+    var last = S.summary.filter(function(n){ return n.nas === S.nas; })[0];
+    return last ? dt(last.taken_at) : 'последнюю проверку';
+  }
+  function loadSnapshots(){
+    $('atsel').options[0].textContent = lastLabel();
+    api('snapshots', { nas: S.nas, limit: 120 }).then(function(j){
+      $('atsel').innerHTML = '<option value="">' + esc(lastLabel()) + '</option>' + j.snapshots.filter(function(s){ var l = S.summary.filter(function(n){ return n.nas === S.nas; })[0]; return !l || s.taken_at !== l.taken_at; }).map(function(s){
+        return '<option value="' + esc(s.taken_at) + '"' + (s.taken_at === S.at ? ' selected' : '') + '>'
+          + esc(dt(s.taken_at)) + (s.changes ? ' — изменений: ' + s.changes : '') + '</option>'; }).join('');
+    }).catch(function(){});
+  }
+
+  // ---------- обзор ----------
+  var SEV = { high: ['sv-high', 'важно'], mid: ['sv-mid', 'внимание'], low: ['sv-low', 'к сведению'],
+              ok: ['sv-ok', 'в порядке'], na: ['sv-na', 'нет данных'] };
+  var FGO = { personal: 'people', disabled: 'cleanup:disabled', local: 'local', deny: 'cleanup:deny',
+              unknown: 'cleanup:unknown', deep: 'tree' };
+  var CATS = [['disabled', 'Отключённые учётки'], ['ingroup', 'Отключённые в группах'],
+              ['deny', 'Запреты у действующих учёток'], ['unknown', 'Неизвестные SID']];
+  var CATCLS = { disabled: 'sv-high', ingroup: 'sv-high', local: 'sv-mid', stale: 'sv-mid', deny: 'sv-mid', unknown: 'sv-low' };
+  function go(target){
+    var t = target.split(':');
+    if (t[0] === 'cleanup') { S.cf = t[1] || ''; setView('cleanup'); return; }
+    if (t[0] === 'tree') { S.tf = 'own'; document.querySelectorAll('[data-tf]').forEach(function(y){ y.classList.toggle('active', y.getAttribute('data-tf') === 'own'); }); }
+    setView(t[0]);
+  }
+  document.addEventListener('click', function(ev){
+    var g = ev.target.closest('[data-go]'); if (!g) return;
+    ev.preventDefault(); go(g.getAttribute('data-go'));
+  });
+  function loadOverview(){
+    S.ov = null;
+    var list = S.summary.map(function(n){ return n.nas; });
+    if (!list.length) return Promise.resolve();
+    return Promise.all(list.map(function(nas){
+      return api('overview', { nas: nas, at: S.at }).then(function(j){ S.ovAll[nas] = j; }).catch(function(){ S.ovAll[nas] = null; });
+    })).then(function(){
+      S.ov = S.ovAll[S.nas] || null;
+      renderServers(); renderOverview(); renderKpis(); loadRecent(); paintSrv();
+      if (!S.ov) errBox($('ovfind'), new Error('обзор по ' + S.nas + ' не получен'));
+    });
+  }
+  // карточки серверов: клик — выбрать сервер, всё ниже перестраивается под него
+  function renderServers(){
+    $('ovsrv').innerHTML = S.summary.map(function(n){
+      var o = S.ovAll[n.nas], lv = (o && o.levels) || {}, tot = 0;
+      ['полный', 'запись', 'чтение', 'особые', 'запрет'].forEach(function(k){ tot += lv[k] || 0; });
+      function seg(k, cls){ var v = lv[k] || 0; return v ? '<i class="' + cls + '" style="width:' + (v * 100 / tot).toFixed(1) + '%" title="' + k + ': ' + v + '"></i>' : ''; }
+      var st = n.stale ? ['sv-high', 'данные устарели'] : (n.status === 'partial' ? ['sv-mid', 'проверка неполная'] : ['sv-ok', 'проверка ' + ago(n.age_hours)]);
+      var on = n.nas === S.nas;
+      return '<div class="card srv' + (on ? ' sel' : '') + '" data-srv="' + esc(n.nas) + '"'
+        + (on ? '' : ' title="Показать ' + esc(n.nas) + '"') + '>'
+        + '<div class="srvh"><span class="sn"><b>' + esc(n.nas) + '</b>' + (srvDesc(n.nas) ? '<span class="sdesc">' + esc(srvDesc(n.nas)) + '</span>' : '') 
+        + '</span><span class="stx"><i class="' + st[0] + '">●</i> ' + esc(st[1]) + '</span></div>'
+        + '<div class="mut small2">по состоянию на ' + esc(dt(n.taken_at)) + (on ? ' <span class="selnote">· подробности ниже ↓</span>' : '') + '</div>'
+        + '<div class="srvst">'
+        + '<div><b>' + num(n.folders_acl) + '</b><span>папок со своими правами</span></div>'
+        + '<div><b>' + num(n.users) + '</b><span>' + plural(n.users, 'человек', 'человека', 'человек') + ' с доступом</span></div>'
+        + '<div><b class="' + (o && o.disabled_people ? 'sv-high' : '') + '">' + (o ? num(o.disabled_people) : '…') + '</b><span>отключённые с доступом</span></div>'
+        + '<div><b class="' + (o && o.cleanup_total ? 'sv-mid' : '') + '">' + (o ? num(o.cleanup_total) : '…') + '</b><span>замечаний</span></div>'
+        + '</div>'
+        + (tot ? '<div class="lvbar">' + seg('полный', 'b-full') + seg('запись', 'b-write') + seg('чтение', 'b-read') + seg('особые', 'b-spec') + seg('запрет', 'b-deny') + '</div>'
+          + '<div class="mut small2">уровни доступа: полный ' + Math.round((lv['полный'] || 0) * 100 / tot) + '% · запись ' + Math.round((lv['запись'] || 0) * 100 / tot)
+          + '% · чтение ' + Math.round((lv['чтение'] || 0) * 100 / tot) + '%' + (n.nas === S.nas ? '' : ' · <span class="golink">показать →</span>') + '</div>' : '')
+        + '</div>';
+    }).join('');
+  }
+  $('ovsrv').addEventListener('click', function(ev){
+    var c = ev.target.closest('[data-srv]'); if (!c) return;
+    var nas = c.getAttribute('data-srv'); if (nas === S.nas) return;
+    selectNas(nas);
+  });
+  // последние изменения — по обоим серверам сразу, у каждой строки метка сервера
+  function loadRecent(){
+    var el = $('ovchanges');
+    api('changes', { days: 7, limit: 8 }).then(function(j){
+      el.innerHTML = j.changes.length ? j.changes.map(function(c){
+        var who = c.fullname || (c.subject || '').replace(/^DEMO\\/, '');
+        return '<div class="crow"><span>' + esc(KINDS[c.kind] || c.kind) + (who ? ': ' + esc(who) : '')
+          + (c.share ? ' <span class="mut">— ' + esc(c.share + (c.path ? ' / ' + c.path : '')) + '</span>' : '') + '</span><span class="mut small">' + esc(c.nas) + ' · ' + esc(dt(c.taken_at)) + '</span></div>';
+      }).join('') : '<div class="empty">За 7 дней права не менялись</div>';
+    }).catch(function(e){ errBox(el, e); });
+  }
+  function renderOverview(){
+    var j = S.ov; if (!j) return;
+    $('ovfind').innerHTML = j.findings.map(function(f){
+      var sv = SEV[f.sev] || SEV.na, tgt = FGO[f.key];
+      return '<div class="fnd"><span class="sev"><i class="' + sv[0] + '">●</i> ' + sv[1] + '</span><div class="ftx"><div class="fh">'
+        + esc(f.head) + '</div><div class="fn">' + esc(f.note) + '</div></div>'
+        + (tgt && f.sev !== 'ok' && f.sev !== 'na' ? '<a href="#" class="golink" data-go="' + tgt + '">открыть →</a>' : '') + '</div>';
+    }).join('');
+    $('ovclean').innerHTML = CATS.map(function(c){
+      var n = j.cleanup[c[0]] || 0;
+      return '<a href="#" class="crow" data-go="cleanup:' + c[0] + '"><span><span class="' + (n ? CATCLS[c[0]] : 'mut') + '">●</span> '
+        + esc(c[1]) + '</span><b class="' + (n ? '' : 'mut') + '">' + n + '</b></a>';
+    }).join('');
+    $('ovpeople').innerHTML = j.top_people.filter(function(p){ return !p.service && !p.builtin; }).map(function(p){
+      return '<div class="crow plink" data-login="' + esc(p.login) + '"><span>' + esc(p.fio || p.login)
+        + (p.expired ? ' <span class="ptxt bad">· отключена</span>' : '') + (p.builtin ? ' <span class="ptxt">· встроенная</span>' : p.service ? ' <span class="ptxt">· служебная</span>' : (p.local ? ' <span class="ptxt">· локальная</span>' : ''))
+        + '</span><b>' + p.folders + '</b><span class="mut small">' + (p.via ? 'через группы ' + p.via : 'напрямую') + '</span></div>';
+    }).join('') || '<div class="empty">нет данных</div>';
+    $('ovfolders').innerHTML = j.top_folders.map(function(f){
+      return '<div class="crow pgo" data-nas="' + esc(j.snapshot.nas) + '" data-share="' + esc(f.share) + '" data-path="' + esc(f.path) + '"><span>'
+        + esc(f.share + (f.path ? ' / ' + f.path.split('/').join(' / ') : '')) + '</span><b>' + f.aces + '</b></div>';
+    }).join('');
+  }
+  $('v-overview').addEventListener('click', function(ev){
+    var g = ev.target.closest('.pgo'); if (!g) return;
+    setView('tree'); openTo(g.getAttribute('data-share'), g.getAttribute('data-path'));
+  });
+
+  // ---------- замечания ----------
+  function loadCleanup(){
+    $('cltbl').innerHTML = '<tr><td class="empty">загрузка…</td></tr>';
+    return api('cleanup', { nas: S.nas, at: S.at }).then(function(j){ S.clean = j.items; renderCleanup(); })
+      .catch(function(e){ errBox($('cltbl'), e); });
+  }
+  function renderCleanup(){
+    if (!S.clean) return;
+    var cnt = {}; S.clean.forEach(function(i){ cnt[i.cat] = (cnt[i.cat] || 0) + 1; });
+    $('clpills').innerHTML = '<div class="pill' + (S.cf ? '' : ' active') + '" data-cf="">Все <b>' + S.clean.length + '</b></div>'
+      + CATS.filter(function(c){ return cnt[c[0]]; }).map(function(c){
+        return '<div class="pill' + (S.cf === c[0] ? ' active' : '') + '" data-cf="' + c[0] + '"><span class="' + CATCLS[c[0]] + '">●</span> '
+          + esc(c[1]) + ' <b>' + cnt[c[0]] + '</b></div>'; }).join('');
+    var q = $('clq').value.trim().toLowerCase();
+    var list = S.clean.filter(function(i){
+      return (!S.cf || i.cat === S.cf) && (!q || (i.where + ' ' + i.who).toLowerCase().indexOf(q) >= 0); });
+    $('clcnt').textContent = list.length + ' ' + plural(list.length, 'строка', 'строки', 'строк');
+    $('cltbl').innerHTML = list.length ? '<tr><th style="width:190px">Что</th><th>Где</th><th>Кто</th><th style="width:110px">Доступ</th><th>Что сделать</th></tr>'
+      + list.map(function(i){
+        var where = i.share ? '<span class="grp pgo2" data-share="' + esc(i.share) + '" data-path="' + esc(i.path) + '">' + esc(i.where) + '</span>'
+                            : (i.group ? '<span class="grp" data-grp="' + esc(i.group) + '" data-nas="' + esc(S.nas) + '">' + esc(i.where) + '</span><div class="members" hidden></div>' : esc(i.where));
+        var lvcls = { 'полный': 'full', 'запись': 'write', 'чтение': 'read', 'особые': 'special', 'запрет': 'deny' }[i.level];
+        return '<tr><td><span class="' + CATCLS[i.cat] + '">●</span> ' + esc(i.label) + '</td><td>' + where + '</td><td>' + esc(i.who)
+          + '</td><td>' + (i.level ? '<span class="lv ' + lvcls + '">' + esc(i.level) + '</span>' : '') + '</td><td class="mut">' + esc(i.todo) + '</td></tr>';
+      }).join('') : '<tr><td class="empty">здесь всё чисто</td></tr>';
+  }
+  $('clpills').addEventListener('click', function(ev){
+    var p = ev.target.closest('[data-cf]'); if (!p) return;
+    S.cf = p.getAttribute('data-cf'); renderCleanup();
+  });
+  $('clq').addEventListener('input', renderCleanup);
+  $('cltbl').addEventListener('click', function(ev){
+    var g = ev.target.closest('.pgo2'); if (!g) return;
+    setView('tree'); openTo(g.getAttribute('data-share'), g.getAttribute('data-path'));
+  });
+
+  // ---------- локальные учётки NAS: последний вход по журналам DSM, накопленный матрицей ----------
+  function d10(ts){
+    if (!ts) return '';
+    var d = new Date(ts * 1000), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
+  }
+  function viaRu(v){ v = String(v || ''); return /^CIFS/i.test(v) ? 'SMB' : v; }
+  var LST = { flag: 0, never: 1, stale: 2, active: 3 };
+  function loadLocal(){
+    $('ltbl').innerHTML = '<tr><td class="empty">загрузка…</td></tr>';
+    return api('local', { nas: S.nas, at: S.at }).then(function(j){ S.loc = j; renderLocal(); })
+      .catch(function(e){ errBox($('ltbl'), e); });
+  }
+  function renderLocal(){
+    var j = S.loc; if (!j) return;
+    if (!j.collected) {
+      $('lnote').innerHTML = 'Для этой проверки данных о входах нет: сборщик начал их собирать 01.10.2026. Выберите более позднюю проверку.';
+      $('lpills').innerHTML = ''; $('ltbl').innerHTML = ''; $('lcnt').textContent = ''; return;
+    }
+    var all = j.accounts.slice(), bad = all.filter(function(a){ return a.flag; });
+    var c = $('loccnt'); c.textContent = bad.length || ''; c.hidden = !bad.length; c.title = 'Требуют внимания на ' + S.nas;
+    $('lnote').innerHTML = 'Журнал подключений DSM на ' + esc(S.nas) + ' хранит записи только с <b>' + esc(d10(j.horizon)) + '</b> — старое DSM стирает. '
+      + 'Матрица каждую ночь запоминает последний вход каждого пользователя (с ' + esc(d10(j.tracked_since)) + '), поэтому со временем картина становится точнее. '
+      + '«Давно не заходил» — нет входов больше ' + j.stale_days + ' дней.';
+    S.lf = S.lf || 'all';
+    if (!bad.length && S.lf === 'bad') S.lf = 'all';
+    $('lpills').innerHTML = '<div class="pill' + (S.lf === 'all' ? ' active' : '') + '" data-lf="all">Все <b>' + all.length + '</b></div>'
+      + (bad.length ? '<div class="pill' + (S.lf === 'bad' ? ' active' : '') + '" data-lf="bad"><span class="sv-mid">●</span> Требуют внимания <b>' + bad.length + '</b></div>' : '');
+    var list = (S.lf === 'bad' ? bad : all).sort(function(a, b){
+      var ka = a.expired ? 9 : (a.flag ? 0 : LST[a.status]), kb = b.expired ? 9 : (b.flag ? 0 : LST[b.status]);
+      return ka - kb || a.name.localeCompare(b.name, 'ru');
+    });
+    $('lcnt').textContent = all.length + ' ' + plural(all.length, 'пользователь', 'пользователя', 'пользователей');
+    $('ltbl').innerHTML = '<tr><th>Пользователь</th><th>Последний вход</th><th>Создан</th><th>Пароль менялся</th><th>Доступ</th><th>Вывод</th></tr>'
+      + list.map(function(a){
+        var tags = (a.expired ? '<span class="tag bad">отключён</span>' : '') + (a.service ? '<span class="tag">служебный</span>' : '')
+          + (a.builtin ? '<span class="tag">встроенный</span>' : '');
+        var last = a.last ? esc(d10(a.last)) + ' <span class="mut">' + esc(viaRu(a.via)) + (a.days ? ' · ' + a.days + ' дн. назад' : ' · сегодня') + '</span>'
+          : '<span class="mut">нет записей</span>';
+        var acc = a.folders ? '<span class="grp plink" data-login="' + esc(a.name) + '">' + a.folders + ' ' + plural(a.folders, 'папка', 'папки', 'папок') + '</span>'
+          : '<span class="mut">нет</span>';
+        var res = a.flag ? '<span class="sv-mid">●</span> ' + esc(a.flag) + (a.folders ? '' : ' <span class="mut">— доступа к папкам нет</span>')
+          : (a.expired ? '<span class="mut">отключён в DSM</span>' : (a.service || a.builtin) ? '<span class="mut">не проверяется</span>'
+            : a.status === 'active' ? '<span class="sv-ok">●</span> пользуется' : '<span class="mut">наблюдаем ' + (a.observed_days || 0) + ' дн.</span>');
+        return '<tr><td><b>' + esc(a.name) + '</b>' + tags + '</td><td>' + last + '</td><td>' + esc(d10(a.created) || '—') + '</td><td>'
+          + esc(d10(a.pw_changed) || '—') + '</td><td>' + acc + '</td><td>' + res + '</td></tr>';
+      }).join('');
+  }
+  $('lpills').addEventListener('click', function(ev){
+    var p = ev.target.closest('[data-lf]'); if (!p) return;
+    S.lf = p.getAttribute('data-lf'); renderLocal();
+  });
+
+  // ---------- люди: дерево подразделений AD + сводка справа ----------
+  // подразделения берутся из AD (OU) — их читает портал; доступ — из ночной проверки по каждому серверу
+  var ORG_SKIP = { 'DEMO_Users and Computers': 1 };
+  var ORG_LAST = { 'Уволенные': 2, 'Без подразделения': 3, 'Вне подразделений': 4, 'Компьютеры': 5, 'Удалены из AD': 6 };
+  function pkey(l){ return String(l || '').replace(/^[^\\]*\\/, '').toLowerCase(); }
+  function loadPeople(){
+    var list = S.summary.map(function(n){ return n.nas; });
+    S.pplAll = null; S.orgTree = null;
+    var orgP = S.org ? Promise.resolve() : api('org').then(function(j){ S.org = j.users; }).catch(function(e){ S.org = []; S.orgErr = e.message; });
+    return Promise.all([orgP].concat(list.map(function(nas){
+      return api('people', { nas: nas, at: S.at, limit: 2000 }).then(function(j){ return [nas, j.people]; });
+    }))).then(function(res){
+      S.pplAll = {}; res.slice(1).forEach(function(r){ S.pplAll[r[0]] = r[1]; });
+      buildOrg(); renderOrg(); renderPeopleDefault();
+    }).catch(function(e){ errBox($('pdef'), e); errBox($('ptree'), e); });
+  }
+  // один человек по всем серверам: {login, fio, per: {nas: {f, d, v}}}
+  function pplMerge(){
+    var m = {};
+    Object.keys(S.pplAll || {}).forEach(function(nas){ (S.pplAll[nas] || []).forEach(function(p){
+      var k = pkey(p.login), x = m[k] || (m[k] = { key: k, login: p.login, fio: p.fio, expired: false, local: p.local,
+                                                     service: p.service, builtin: p.builtin, missing: false, computer: !!p.computer, groups: {}, per: {} });
+      x.missing = x.missing || !!p.missing;
+      (p.groups || []).forEach(function(g){ x.groups[g] = 1; });
+      if (!x.fio && p.fio) x.fio = p.fio;
+      x.expired = x.expired || p.expired;
+      x.per[nas] = { f: p.folders, d: p.direct, v: p.via };
+    }); });
+    return m;
+  }
+  function accOn(a){
+    if (!a) return 0;
+    if (S.pnas) return a.per[S.pnas] ? a.per[S.pnas].f : 0;
+    var t = 0; Object.keys(a.per).forEach(function(n){ t += a.per[n].f; }); return t;
+  }
+  function buildOrg(){
+    var acc = pplMerge(), root = { key: '', kids: {}, people: [] }, seen = {};
+    S.orgOf = {};
+    function add(path, person){
+      S.orgOf[person.key] = { path: path, title: person.title || '', noad: !!person.noad };
+      var n = root;
+      path.forEach(function(p, i){ n = n.kids[p] || (n.kids[p] = { name: p, key: path.slice(0, i + 1).join('/'), depth: i, kids: {}, people: [] }); });
+      n.people.push(person);
+    }
+    (S.org || []).forEach(function(u){
+      var k = u.login.toLowerCase(), a = acc[k]; seen[k] = 1;
+      var path = (u.ou || []).filter(function(o, i){ return !(i === 0 && ORG_SKIP[o]); });
+      add(path.length ? path : ['Без подразделения'], { key: k, login: a ? a.login : 'DEMO\\' + u.login, fio: u.fio || (a && a.fio) || u.login,
+        title: u.title || '', on: u.on && !(a && a.expired), a: a });
+    });
+    Object.keys(acc).forEach(function(k){
+      if (seen[k]) return; var a = acc[k];
+      // портал читает всех пользователей AD: доменной учётки (не компьютера) нет в этом списке — её нет в AD.
+      // NAS может ещё помнить её по своей копии данных домена (грабля: кэш домена DSM)
+      var br = S.orgErr ? 'Все учётки' : a.computer ? 'Компьютеры' : (a.missing || !a.local) ? 'Удалены из AD' : 'Вне подразделений';
+      add([br], { key: k, login: a.login, fio: a.fio || a.login, on: !a.expired, a: a, noad: 1,
+        title: a.builtin ? 'встроенная учётка NAS' : a.service ? 'служебная учётка NAS' : a.local ? 'локальная учётка NAS'
+          : S.orgErr ? a.login : a.computer ? 'учётная запись компьютера' : 'нет в AD — удалена; NAS помнит её по старой копии данных домена' });
+    });
+    S.orgTree = root;
+  }
+  // «SRV276: 6 · SRV277: 28» — только при «Оба сервера»; при одном сервере хватает числа справа
+  function perText(a){
+    if (!a || S.pnas) return '';
+    return S.summary.map(function(n){ return n.nas; }).filter(function(nas){ return a.per[nas]; })
+      .map(function(nas){ return nas + ': ' + a.per[nas].f; }).join(' · ');
+  }
+  function perTitle(a){
+    if (!a) return '';
+    return S.summary.map(function(n){ return n.nas; }).filter(function(nas){ return a.per[nas]; })
+      .map(function(nas){ var x = a.per[nas]; return srvName(nas) + ': ' + x.f + ' ' + plural(x.f, 'папка', 'папки', 'папок') + ' (напрямую ' + x.d + ', через группы ' + x.v + ')'; }).join('\n');
+  }
+  function ptags(p){
+    var a = p.a || {};
+    return (!p.on ? ' <span class="ptxt bad">· отключена</span>' : '') + (a.builtin ? ' <span class="ptxt">· встроенная</span>' : a.service ? ' <span class="ptxt">· служебная</span>' : '')
+      + (p.noad && !a.local && !S.orgErr ? ' <span class="ptxt bad">· нет в AD</span>' : '');
+  }
+  function renderOrg(){
+    var root = S.orgTree, el = $('ptree'); if (!root) return;
+    function vis(p){ p._f = accOn(p.a); return S.ponly ? p._f > 0 : (p.on || p._f > 0); }
+    function count(n){
+      var c = 0, w = 0;
+      n.people.forEach(function(p){ if (vis(p)) { c++; if (p._f) w++; } });
+      Object.keys(n.kids).forEach(function(k){ var r = count(n.kids[k]); c += r[0]; w += r[1]; });
+      n._c = c; n._w = w; return [c, w];
+    }
+    count(root);
+    function srt(a, b){ return (ORG_LAST[a] || 0) - (ORG_LAST[b] || 0) || a.localeCompare(b, 'ru', { numeric: true }); }
+    var out = [];
+    function walk(n){
+      if (!n._c) return;
+      var open = !!S.popen[n.key];
+      out.push('<div class="tn org' + (ORG_LAST[n.name] ? ' dim' : '') + '" data-ok="' + esc(n.key) + '" style="padding-left:' + (6 + n.depth * 16) + 'px">'
+        + '<span class="tw">' + (open ? '▾' : '▸') + '</span><svg class="i s"><use href="#i-users"/></svg>'
+        + '<span class="nm" title="' + esc(n.key.split('/').join(' / ')) + '">' + esc(n.name) + '</span>'
+        + '<span class="sum">' + n._c + (S.ponly ? '' : ' · ' + n._w + ' с доступом') + '</span></div>');
+      if (!open) return;
+      Object.keys(n.kids).sort(srt).forEach(function(k){ walk(n.kids[k]); });
+      n.people.filter(function(p){ return vis(p); }).sort(function(a, b){ return a.fio.localeCompare(b.fio, 'ru'); }).forEach(function(p){
+        out.push('<div class="tn orgp' + (S.psel === p.key ? ' on' : '') + (p._f ? '' : ' plain') + '" data-pk="' + esc(p.key) + '"' + (p.a ? ' data-plogin="' + esc(p.login) + '"' : '')
+          + ' style="padding-left:' + (26 + (n.depth + 1) * 16) + 'px" title="' + esc(perTitle(p.a)) + '"><span class="pwho"><span class="nm">' + esc(p.fio) + ptags(p) + '</span>'
+          + ((p.title || perText(p.a)) ? '<span class="ttl">' + esc([p.title, perText(p.a)].filter(Boolean).join(' · ')) + '</span>' : '') + '</span>'
+          + '<span class="pnum">' + (p._f ? '<b>' + p._f + '</b> ' + plural(p._f, 'папка', 'папки', 'папок') : '<span class="mut">нет доступа</span>') + '</span></div>');
+      });
+    }
+    Object.keys(root.kids).sort(srt).forEach(function(k){ walk(root.kids[k]); });
+    el.innerHTML = (S.orgErr ? '<div class="warnbox" style="margin:0 0 10px">Подразделения из AD не получены (' + esc(S.orgErr) + ') — показан общий список.</div>' : '')
+      + (out.join('') || '<div class="empty">никого нет</div>');
+    $('porgcnt').textContent = root._c + ' чел. · ' + (S.pnas ? S.pnas : 'оба сервера');
+  }
+  // ---------- переключатель серверов: один на всё, над содержимым вкладки ----------
+  // Папки / Матрица / Замечания — один сервер; Люди и Изменения — ещё и «Оба сервера»
+  var SCOPE = { tree: 'nas', grid: 'nas', cleanup: 'nas', local: 'nas', people: 'pnas', changes: 'cnas' };
+  function renderSrvBar(){
+    var el = $('srvbar'), sc = SCOPE[S.view];
+    el.hidden = !sc || sc === 'nas' || !S.summary.length;           // один сервер — вкладки в шапке с цифрами
+    if (sc === 'nas') renderKpis();
+    if (el.hidden) return;
+    var cur = S[sc] || '', opts = (sc === 'nas' ? [] : ['']).concat(S.summary.map(function(n){ return n.nas; }));
+    el.innerHTML = '<div class="seg big">' + opts.map(function(nas){
+      return '<button type="button" class="' + (cur === nas ? 'on' : '') + '" data-sv="' + esc(nas) + '">'
+        + (nas ? '<span class="st1">' + esc(nas) + '</span><span class="st2">' + esc(srvDesc(nas) || ' ') + '</span>'
+               : '<span class="st1">Оба сервера</span><span class="st2">' + esc(S.summary.map(function(n){ return n.nas; }).join(' и ')) + '</span>') + '</button>';
+    }).join('') + '</div>';
+  }
+  $('kpis').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-sv]'); if (!b) return;
+    var v = b.getAttribute('data-sv'); if (v === S.nas) return;
+    if (S.at) { S.at = ''; resetDerived(); S.nas = v; ls('acc-nas', v); loadSummary().then(function(){ loadSnapshots(); loadFolders(); loadDerived(); }); return; }
+    selectNas(v);
+  });
+  $('srvbar').addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-sv]'); if (!b) return;
+    var v = b.getAttribute('data-sv'), sc = SCOPE[S.view];
+    if (sc === 'nas') {
+      if (v === S.nas) return;
+      if (S.at) { S.at = ''; resetDerived(); S.nas = v; ls('acc-nas', v); renderSrvBar(); loadSummary().then(function(){ loadSnapshots(); loadFolders(); loadDerived(); }); return; }
+      selectNas(v);
+    } else if (sc === 'pnas') {
+      S.pnas = v; ls('acc-pnas', v); renderOrg(); renderPeopleDefault();
+      if (S.person && !$('pcard').hidden) renderPerson();
+    } else if (sc === 'cnas') {
+      S.cnas = v; loadChanges();
+    }
+    renderSrvBar();
+  });
+  $('ponly').addEventListener('click', function(){ S.ponly = !S.ponly; this.classList.toggle('active', S.ponly); renderOrg(); });
+  $('pexp').addEventListener('click', function(ev){
+    ev.preventDefault(); if (!S.orgTree) return;
+    (function all(n){ Object.keys(n.kids).forEach(function(k){ S.popen[n.kids[k].key] = true; all(n.kids[k]); }); })(S.orgTree);
+    renderOrg();
+  });
+  $('pcol').addEventListener('click', function(ev){ ev.preventDefault(); S.popen = {}; renderOrg(); });
+  $('ptree').addEventListener('click', function(ev){
+    var o = ev.target.closest('[data-ok]');
+    if (o) { var k = o.getAttribute('data-ok'); S.popen[k] = !S.popen[k]; renderOrg(); return; }
+    var p = ev.target.closest('[data-pk]'); if (!p) return;
+    S.psel = p.getAttribute('data-pk'); renderOrg();
+    var lg = p.getAttribute('data-plogin');
+    if (lg) openPerson(lg);
+    else showPane('<div class="pcard"><div><div class="big">' + esc(p.querySelector('.nm').textContent) + '</div>'
+      + '<div class="mut">доступа к папкам со своими правами нет ни на одном сервере</div></div></div>');
+  });
+  function showPane(html){ $('pdef').hidden = true; $('pback').hidden = false; var c = $('pcard'); c.hidden = false; if (html != null) c.innerHTML = html; }
+  $('pback').addEventListener('click', function(ev){ ev.preventDefault(); $('pcard').hidden = true; $('pback').hidden = true; $('pdef').hidden = false; S.psel = ''; renderOrg(); });
+  function pmini(x){
+    var t = accOn(x);
+    return '<div class="pitem plink' + (x.expired ? ' off' : '') + '" data-login="' + esc(x.login) + '">'
+      + (x.expired ? '<span class="pcorner">отключена</span>' : '') + '<div class="pn">' + esc(x.fio || x.login) + '</div>'
+      + '<div class="pl" title="' + esc(perTitle(x)) + '">' + t + ' ' + plural(t, 'папка', 'папки', 'папок') + (perText(x) ? ' · ' + esc(perText(x)) : '') + '</div></div>';
+  }
+  // сводка справа, пока сотрудник не выбран: цифры, что разобрать, у кого больше всего доступа, подразделения
+  function renderPeopleDefault(){
+    var el = $('pdef'); if (!S.pplAll) return;
+    var all = pplMerge(), list = Object.keys(all).map(function(k){ return all[k]; }).filter(function(x){ return accOn(x) > 0; });
+    var org = S.orgOf || {}, ofx = function(x){ return org[x.key] || {}; };
+    var dept = function(x){ var o = ofx(x); return (o.path || []).join(' / '); };
+    var off = list.filter(function(x){ return x.expired && !x.builtin; });
+    var gone = list.filter(function(x){ return !x.local && !x.computer && (x.missing || (ofx(x).noad && !S.orgErr)); });
+    var pcs = list.filter(function(x){ return x.computer && !x.missing; });
+    var loc = list.filter(function(x){ return x.local && !x.service && !x.builtin; });
+    var people = list.filter(function(x){ return !x.service && !x.builtin && !x.computer; });
+    // у людей «Пользователи домена» — норма, не пишем; у компьютера это и есть находка — пишем всё
+    var grp = function(x){ return Object.keys(x.groups || {}).filter(function(g){ return x.computer || !/Пользователи домена|Компьютеры домена/.test(g); })
+      .map(function(g){ return g.replace(/^DEMO\\/, ''); }).join(', '); };
+    var top = people.slice().sort(function(a, b){ return accOn(b) - accOn(a); }).slice(0, 10);
+    var mx = top.length ? accOn(top[0]) : 1;
+    function stat(v, l, cls, go){ return '<div class="pst' + (go ? ' pgo4' : '') + '"' + (go ? ' data-go="' + go + '"' : '') + '><b class="' + (cls || '') + '">' + v + '</b><span>' + l + '</span></div>'; }
+    function per(x){ var p = S.pnas ? x.per[S.pnas] : null; if (p) return p;
+      var d = 0, v = 0; Object.keys(x.per).forEach(function(n){ d += x.per[n].d; v += x.per[n].v; }); return { d: d, v: v }; }
+    var att = off.map(function(x){ return [x, '<span class="sv-high">●</span> отключён в AD, доступ остался', 'Удалить его строки прав в DSM']; })
+      .concat(gone.map(function(x){ var g = grp(x), p = per(x);
+        return [x, '<span class="sv-high">●</span> удалён из AD' + (g ? ', а NAS ещё считает его в группе ' + esc(g) : ''),
+          (p.d ? 'Удалить его строки прав в DSM. ' : '') + (p.v || g ? 'В DSM: Домен/LDAP → обновить данные домена — уйдёт сам' : '')]; }))
+      .concat(pcs.map(function(x){ return [x, '<span class="sv-mid">●</span> компьютер с доступом' + (grp(x) ? ' — через группу ' + esc(grp(x)) : ''),
+        'Проверить, зачем компьютер в группе; лишний — исключить в AD']; }));
+    el.innerHTML = '<div class="panel-head"><span class="ph">Сводка <span class="srvlbl">' + (S.pnas ? srvLbl(S.pnas) : '<b>оба сервера</b>') + '</span></span>'
+      + '<span class="r">выберите сотрудника слева</span></div>'
+      + '<div class="pstats">' + stat(num(people.length), 'человек с доступом') + stat(num(off.length), 'отключённые с доступом', off.length ? 'sv-high' : '')
+        + stat(num(pcs.length), 'компьютеры с доступом', pcs.length ? 'sv-mid' : '') + stat(num(loc.length), 'локальные пользователи NAS', '', loc.length ? 'local' : '') + '</div>'
+      + '<div class="subh">Требует внимания</div>'
+      + (att.length ? '<table class="atbl ptbl"><tr><th>Сотрудник</th><th>Что</th><th class="num">Папок</th><th>Что сделать</th></tr>' + att.map(function(r){
+          var x = r[0]; return '<tr class="plink" data-login="' + esc(x.login) + '"><td><b>' + esc(x.fio || x.login) + '</b> <span class="mut">' + esc(x.login.replace(/^DEMO\\/, '')) + '</span></td><td>' + r[1]
+            + '</td><td class="num">' + accOn(x) + '</td><td class="mut">' + r[2] + '</td></tr>'; }).join('') + '</table>'
+        : '<div class="mut pnone"><span class="sv-ok">●</span> разбирать нечего</div>')
+      + '<div class="subh">Больше всего доступа <span class="mut">· без служебных</span></div>'
+      + '<table class="atbl ptbl"><tr><th style="width:28px">#</th><th>Сотрудник</th><th>Подразделение</th><th style="width:34%">Папок</th><th class="num">напрямую</th><th class="num">через группы</th></tr>'
+      + top.map(function(x, i){ var t = accOn(x), p = per(x);
+          return '<tr class="plink" data-login="' + esc(x.login) + '"><td class="mut">' + (i + 1) + '</td><td><b>' + esc(x.fio || x.login) + '</b>'
+            + (x.expired ? ' <span class="ptxt bad">· отключён</span>' : '') + (ofx(x).title ? '<div class="mut small2">' + esc(ofx(x).title) + '</div>' : '') + '</td><td class="mut">' + esc(dept(x) || '—')
+            + '</td><td><div class="pbar"><i style="width:' + Math.max(4, t * 100 / mx).toFixed(0) + '%"></i><b>' + t + '</b></div></td><td class="num">' + p.d + '</td><td class="num">' + p.v + '</td></tr>'; }).join('') + '</table>';
+  }
+  $('pdef').addEventListener('click', function(ev){ var g = ev.target.closest('.pgo4'); if (g) { ev.preventDefault(); go(g.getAttribute('data-go')); } });
+
+  // ---------- дерево ----------
+  function loadFolders(){
+    $('tree').innerHTML = '<div class="empty">загрузка…</div>';
+    return Promise.all([api('shares', { nas: S.nas, at: S.at }), api('folders', { nas: S.nas, at: S.at })])
+      .then(function(r){ S.shares = r[0].shares; S.folders = r[1].folders; buildTree(); renderTree(); fillGridShares(); if (S.view === 'grid') renderGrid(); })
+      .catch(function(e){ errBox($('tree'), e); });
+  }
+  function node(share, path, name, depth){
+    return { share: share, path: path, name: name, depth: depth, own: 0, total: 0, aces: null, kids: {}, key: share + '|' + path };
+  }
+  function buildTree(){
+    var roots = {};
+    S.shares.forEach(function(s){ roots[s.name] = node(s.name, '', s.name, 0); roots[s.name].meta = s; });
+    S.folders.forEach(function(f){
+      var r = roots[f.share] || (roots[f.share] = node(f.share, '', f.share, 0));
+      var parts = f.path ? f.path.split('/') : [], n = r;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts.slice(0, i + 1).join('/');
+        n = n.kids[parts[i]] || (n.kids[parts[i]] = node(f.share, p, parts[i], i + 1));
+      }
+      n.own = f.aces.length; n.aces = f.aces; n.noinh = f.inherits === false && !!f.path;
+      n.bad = f.aces.some(function(a){ return a.expired || (a.mode === 'deny' && !a.unknown); });
+    });
+    function sum(n){ var t = n.own, bad = !!n.bad, ni = !!n.noinh; Object.keys(n.kids).forEach(function(k){ t += sum(n.kids[k]); bad = bad || n.kids[k].badAny; ni = ni || n.kids[k].noinhAny; }); n.total = t; n.badAny = bad; n.noinhAny = ni; return t; }
+    Object.keys(roots).forEach(function(k){ sum(roots[k]); });
+    S.tree = roots;
+    var nni = S.folders.filter(function(f){ return f.inherits === false && f.path; }).length;
+    $('tfnoinh').style.display = nni ? '' : 'none';
+    $('tfnoinhcnt').textContent = nni || '';
+    if (!nni && S.tf === 'noinh') { S.tf = 'all'; document.querySelectorAll('[data-tf]').forEach(function(y){ y.classList.toggle('active', y.getAttribute('data-tf') === 'all'); }); }
+    $('treecnt').textContent = S.folders.length + ' ' + plural(S.folders.length, 'папка', 'папки', 'папок') + ' со своими правами';
+  }
+  function matchNode(n, q){
+    if ((n.share + '/' + n.path).toLowerCase().indexOf(q) >= 0) return true;
+    return (n.aces || []).some(function(a){
+      return (a.name || '').toLowerCase().indexOf(q) >= 0 || (a.fullname || '').toLowerCase().indexOf(q) >= 0; });
+  }
+  // обычные шары сверху; скрытые ($) и пропущенные сборщиком — ниже, под разделителем
+  function shareRank(name){ var n = S.tree[name], m = n && n.meta; return (m && m.skipped && m.skipped !== '0' && m.skipped !== 'false') ? 2 : /\$$/.test(name) ? 1 : 0; }
+  function renderTree(){
+    if (!S.tree) return;
+    var q = $('tq').value.trim().toLowerCase(), out = [];
+    function keep(n){  // есть совпадение в узле или ниже
+      if (S.tf === 'own' && !n.total) return false;
+      if (S.tf === 'noinh' && !n.noinhAny) return false;
+      if (!q) return true;
+      if (matchNode(n, q)) return true;
+      return Object.keys(n.kids).some(function(k){ return keep(n.kids[k]); });
+    }
+    function walk(n){
+      if (!keep(n)) return;
+      var kids = Object.keys(n.kids).sort(function(a, b){ return a.localeCompare(b, 'ru', { numeric: true }); })
+        .map(function(k){ return n.kids[k]; }).filter(keep);
+      var open = (q || S.tf === 'noinh') ? true : !!S.open[n.key];
+      out.push('<div class="tn' + (n.own ? '' : ' plain') + (S.sel === n.key ? ' on' : '') + '" data-key="' + esc(n.key) + '" style="padding-left:' + (6 + n.depth * 14) + 'px">'
+        + '<span class="tw" data-tw="1">' + (kids.length ? (open ? '▾' : '▸') : '') + '</span>'
+        + '<svg class="i s"><use href="#i-folder"/></svg><span class="nm" title="' + esc(n.share + '/' + n.path) + '">' + esc(n.name) + '</span>'
+        + (n.depth === 0 && shareRank(n.share) === 2 ? '<span class="sum">не проверяется</span>' : '')
+        + (n.own ? '<span class="own" title="выдач на этой папке (свои права)">' + n.own + '</span>'
+                 : (n.total ? '<span class="sum" title="строк прав во вложенных папках">' + n.total + ' ниже</span>' : ''))
+        + (n.noinh ? '<span class="noinh" title="Наследование отключено: права сверху сюда не идут">⊘</span>' : '')
+        + (n.badAny ? '<span class="baddot" title="' + (n.bad ? 'здесь' : 'ниже') + ' есть отключённые учётки или запреты">●</span>' : '')
+        + '</div>');
+      if (open) kids.forEach(walk);
+    }
+    var keys = Object.keys(S.tree).sort(function(a, b){ return shareRank(a) - shareRank(b) || a.localeCompare(b, 'ru'); }), sep = false;
+    keys.forEach(function(k){
+      if (shareRank(k) && !sep && keep(S.tree[k])) { out.push('<div class="tsep">скрытые и служебные</div>'); sep = true; }
+      walk(S.tree[k]);
+    });
+    $('tree').innerHTML = out.join('') || '<div class="empty">ничего не найдено</div>';
+    if (!S.sel) renderShareSummary();
+  }
+  // правая панель, пока папка не выбрана: сводка по шарам сервера
+  function renderShareSummary(){
+    if (!S.tree || S.sel) return;
+    function cnt(n, f){ var c = f(n) ? 1 : 0; Object.keys(n.kids).forEach(function(k){ c += cnt(n.kids[k], f); }); return c; }
+    var rows = Object.keys(S.tree).sort(function(a, b){ return shareRank(a) - shareRank(b) || a.localeCompare(b, 'ru'); }).map(function(k){
+      var n = S.tree[k], m = n.meta || {}, skip = shareRank(k) === 2;
+      var own = cnt(n, function(x){ return x.own > 0; }), ni = cnt(n, function(x){ return x.noinh; }), bad = cnt(n, function(x){ return x.bad; });
+      return '<tr class="' + (skip ? 'mutrow' : 'pgo3') + '" data-share="' + esc(k) + '"><td><svg class="i s"><use href="#i-folder"/></svg> ' + esc(k) + '</td>'
+        + (skip ? '<td colspan="4" class="mut">не проверяется — исключена из ночной проверки</td>'
+          : '<td class="num">' + num(m.folders_total) + '</td><td class="num">' + (own || '<span class="mut">—</span>') + '</td><td class="num">'
+          + (ni ? '<span class="noinhl">⊘</span> ' + ni : '<span class="mut">—</span>') + '</td><td class="num">' + (bad ? '<span class="sv-high">●</span> ' + bad : '<span class="mut">—</span>') + '</td>') + '</tr>';
+    }).join('');
+    $('fpanel').innerHTML = '<div class="panel-head"><span class="ph">Общие папки <span class="srvlbl">' + srvLbl(S.nas) + '</span></span><span class="r mut">выберите папку слева или строку ниже</span></div>'
+      + '<div class="tblwrap"><table class="atbl stbl"><tr><th>Шара</th><th class="num">Папок всего</th><th class="num">Со своими правами</th><th class="num">Без наследования</th><th class="num">С отключёнными / запретами</th></tr>' + rows + '</table></div>';
+  }
+  $('fpanel').addEventListener('click', function(ev){
+    var t = ev.target.closest('.pgo3'); if (!t) return;
+    openTo(t.getAttribute('data-share'), '');
+  });
+  function findNode(key){
+    var i = key.indexOf('|'), share = key.slice(0, i), path = key.slice(i + 1), n = S.tree && S.tree[share];
+    if (!n) return null;
+    (path ? path.split('/') : []).forEach(function(p){ n = n && n.kids[p]; });
+    return n;
+  }
+  function openTo(share, path){
+    var parts = path ? path.split('/') : [];
+    S.open[share + '|'] = true;
+    for (var i = 1; i < parts.length; i++) S.open[share + '|' + parts.slice(0, i).join('/')] = true;
+    S.sel = share + '|' + path; renderTree(); openFolder(share, path);
+    var el = document.querySelector('.tn.on'); if (el) el.scrollIntoView({ block: 'nearest' });
+  }
+  $('tree').addEventListener('click', function(ev){
+    var t = ev.target.closest('.tn'); if (!t) return;
+    var key = t.getAttribute('data-key'), n = findNode(key);
+    if (ev.target.getAttribute('data-tw') || !n) { S.open[key] = !S.open[key]; renderTree(); return; }
+    S.sel = key; if (Object.keys(n.kids).length) S.open[key] = true;
+    renderTree(); openFolder(n.share, n.path);
+  });
+  function openFolder(share, path){
+    var p = $('fpanel');
+    p.innerHTML = '<div class="empty">загрузка…</div>';
+    api('folder', { nas: S.nas, share: share, path: path, at: S.at }).then(function(j){
+      var title = path ? path.split('/').pop() : share;
+      var h = '<div class="fhead">' + esc(title) + '</div><div class="fsub">' + esc(S.nas + ' · ' + share + (path ? ' / ' + path.split('/').join(' / ') : ''))
+        + (j.own.length ? ' · свои права: ' + j.own.length + ' ' + plural(j.own.length, 'строка', 'строки', 'строк') : ' · своих прав нет')
+        + (j.owner ? ' · владелец ' + esc(j.owner) : '') + '</div>';
+      var th = '<tr><th>Кто</th><th style="width:130px">Доступ</th><th style="width:210px">Вглубь</th></tr>';
+      if (j.inherits === false && j.path)
+        h += '<div class="infobox"><b>⊘ Наследование отключено.</b> В DSM у этой папки снята галочка наследования: права сверху на неё не действуют, только свои.</div>';
+      if (j.own.length) h += '<table class="atbl">' + th + aceRows(j.own, S.nas) + '</table>';
+      else h += '<div class="empty">На этой папке права не заданы — действует то, что пришло сверху.</div>';
+      j.inherited.forEach(function(b){
+        var nm = b.from ? b.from.split('/').pop() : share;
+        h += '<details class="inh"' + (j.own.length ? '' : ' open') + '><summary>Пришло сверху: от «' + esc(nm) + '» — '
+          + b.aces.length + ' ' + plural(b.aces.length, 'строка', 'строки', 'строк') + '</summary>'
+          + '<table class="atbl" style="margin-top:6px">' + th + aceRows(b.aces, S.nas) + '</table></details>';
+      });
+      if (j.stop_at && j.stop_at !== j.path && j.inherit_known)
+        h += '<div class="infobox">Выше «' + esc(j.stop_at.split('/').pop()) + '» права не идут: у этой папки отключено наследование.</div>';
+      if (j.inherited.length && !j.inherit_known)
+        h += '<div class="warnbox">Сборщик пока не знает, отключено ли у папки наследование. Блок «пришло сверху» показан так, как если бы оно было включено — проверить можно в DSM.</div>';
+      p.innerHTML = h;
+    }).catch(function(e){ errBox(p, e); });
+  }
+  $('tq').addEventListener('input', renderTree);
+  document.querySelectorAll('[data-tf]').forEach(function(x){
+    x.addEventListener('click', function(){
+      S.tf = x.getAttribute('data-tf');
+      document.querySelectorAll('[data-tf]').forEach(function(y){ y.classList.toggle('active', y === x); });
+      renderTree();
+    });
+  });
+
+  // ---------- матрица шары ----------
+  function fillGridShares(){
+    var list = S.shares.map(function(s){ return s.name; });
+    var cnt = {}; S.folders.forEach(function(f){ cnt[f.share] = (cnt[f.share] || 0) + f.aces.length; });
+    if (!S.gshare || list.indexOf(S.gshare) < 0) {
+      S.gshare = list.slice().sort(function(a, b){ return (cnt[b] || 0) - (cnt[a] || 0); })[0] || '';
+    }
+    $('gshare').innerHTML = list.sort(function(a, b){ return a.localeCompare(b, 'ru'); }).map(function(s){
+      return '<option value="' + esc(s) + '"' + (s === S.gshare ? ' selected' : '') + '>' + esc(s) + ' (' + (cnt[s] || 0) + ')</option>'; }).join('');
+  }
+  function subjKey(a){ return a.type + ':' + (a.name || ''); }
+  function subjLabel(a){
+    if (a.type === 'everyone') return 'Все';
+    if (a.unknown) return 'неизвестный SID';
+    if (a.type === 'user' && a.fullname) { var p = a.fullname.split(/\s+/); return p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''); }
+    return (a.name || '').replace(/^DEMO\\/, '');
+  }
+  function best(list){
+    if (list.some(function(a){ return a.mode === 'deny'; })) return 'deny';
+    var b = 'none'; list.forEach(function(a){ if (RANK[a.summary] > RANK[b]) b = a.summary; }); return b;
+  }
+  function gridModel(){
+    var rows = S.folders.filter(function(f){ return f.share === S.gshare; })
+      .sort(function(a, b){ return a.path.localeCompare(b.path, 'ru', { numeric: true }); });
+    if (!rows.length || rows[0].path !== '') rows.unshift({ share: S.gshare, path: '', aces: [] });
+    var subj = {}, order = [];
+    rows.forEach(function(f){ f.aces.forEach(function(a){
+      var k = subjKey(a); if (!subj[k]) { subj[k] = { a: a, n: 0 }; order.push(k); } subj[k].n++; }); });
+    order.sort(function(x, y){ return subj[y].n - subj[x].n; });
+    return { rows: rows, subj: subj, order: order };
+  }
+  function under(a, b){ return a === '' ? b !== '' : b.indexOf(a + '/') === 0; }   // b строго внутри a
+  // между предком r и папкой f (включая f) есть папка с отключённым наследованием — права r до f не доходят
+  function blocked(rows, r, f){
+    return rows.some(function(x){
+      return x.inherits === false && x.path && under(r.path, x.path) && (x.path === f.path || under(x.path, f.path)); });
+  }
+  function inheritedFor(rows, f, k){
+    var depth = f.path ? f.path.split('/').length : 0;
+    return rows.some(function(r){
+      if (r !== f && blocked(rows, r, f)) return false;
+      if (r === f) return false;
+      var rd = r.path ? r.path.split('/').length : 0;
+      if (rd >= depth || (r.path && f.path.indexOf(r.path + '/') !== 0)) return false;
+      return r.aces.some(function(a){
+        var fl = a.flags || '';
+        return subjKey(a) === k && fl.indexOf('d') >= 0 && (fl.indexOf('n') < 0 || depth - rd === 1);
+      });
+    });
+  }
+  function renderGrid(){
+    if (!S.folders) return;
+    var m = gridModel(), q = $('gq').value.trim().toLowerCase(), qw = $('gwho').value.trim().toLowerCase();
+    // разделы столбцов: группы, служебные и встроенные учётки NAS, люди; внутри — по частоте
+    var sec = function(k){ var a = m.subj[k].a; return (a.type === 'group' || a.type === 'everyone') ? 0 : (a.service || a.builtin) ? 1 : 2; };
+    var SEC = ['Группы', 'Служебные', 'Люди'];
+    var ord = [0, 1, 2].reduce(function(acc, n){ return acc.concat(m.order.filter(function(k){ return sec(k) === n; })); }, []);
+    var hit = function(k){ var a = m.subj[k].a; return ((a.name || '') + ' ' + (a.fullname || '') + ' ' + subjLabel(a)).toLowerCase().indexOf(qw) >= 0; };
+    var fit = Math.max(16, Math.floor((($('grid').clientWidth || 1200) - 260) / 31));
+    var cols = qw ? ord.filter(hit) : (S.gall ? ord : ord.slice(0, fit));
+    var reach = function(f){ return cols.some(function(k){ return f.aces.some(function(a){ return subjKey(a) === k; }) || inheritedFor(m.rows, f, k); }); };
+    var rows = m.rows.filter(function(f){ return (!q || f.path.toLowerCase().indexOf(q) >= 0) && (!qw || reach(f)); });
+    $('gridcnt').textContent = rows.length + ' ' + plural(rows.length, 'папка', 'папки', 'папок') + ' · '
+      + (qw ? 'найдено ' + cols.length + ' из ' + m.order.length : m.order.length + ' ' + plural(m.order.length, 'субъект', 'субъекта', 'субъектов')
+        + (cols.length < m.order.length ? ' (показаны ' + cols.length + ' самых частых)' : ''));
+    $('gall').classList.toggle('active', S.gall); $('gall').hidden = !!qw;
+    $('gall').textContent = S.gall ? 'Самые частые' : 'Все субъекты (' + m.order.length + ')';
+    if (qw && !cols.length) { $('grid').innerHTML = '<div class="empty">в правах этой шары такого сотрудника или группы нет</div>'; return; }
+    var split = {}; cols.forEach(function(k, i){ if (i && sec(k) !== sec(cols[i - 1])) split[i] = 1; });
+    var top = '', i0 = 0;
+    cols.forEach(function(k, i){ if (i === cols.length - 1 || sec(cols[i + 1]) !== sec(k)) { top += '<th colspan="' + (i - i0 + 1) + '" class="gsec' + (split[i0] ? ' gsplit' : '') + '">' + SEC[sec(k)] + '</th>'; i0 = i + 1; } });
+    var h = '<table class="mx"><thead><tr class="gtop"><th class="c0"></th>' + top + '</tr>'
+      + '<tr><th class="c0">Папка <span class="mut">· выдач</span></th>' + cols.map(function(k, i){
+      var a = m.subj[k].a;
+      return '<th class="sh' + (split[i] ? ' gsplit' : '') + '" data-ci="' + i + '" data-subj="' + esc(a.name || '') + '" data-st="' + esc(a.type) + '" title="' + esc((a.fullname || a.name || 'неизвестный SID') + (a.fullname ? ' · ' + a.name : '')) + '">' + esc(subjLabel(a)) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function(f){
+      var d = f.path ? f.path.split('/').length : 0;
+      var fname = f.path ? f.path.split('/').pop() : f.share;
+      h += '<tr><td class="c0" style="padding-left:' + (6 + d * 12) + 'px" title="' + esc(f.share + '/' + f.path) + '">'
+        + esc(fname) + (f.inherits === false && f.path ? ' <span class="noinhl" title="наследование отключено">⊘</span>' : '')
+        + (f.aces.length ? ' <span class="gcnt">' + f.aces.length + '</span>' : '') + '</td>';
+      cols.forEach(function(k, i){
+        var own = f.aces.filter(function(a){ return subjKey(a) === k; }), c = '', a = m.subj[k].a, who = a.fullname || subjLabel(a), tip = '';
+        if (own.length) { var b = best(own); tip = who + ' — ' + fname + ': ' + (b === 'deny' ? 'запрет' : (LV[b] || [b])[0]) + ', выдано на этой папке';
+          c = b === 'deny' ? '<span class="dot2 deny">✕</span>' : '<span class="dot2 ' + b + '">●</span>'; }
+        else if (inheritedFor(m.rows, f, k)) { c = '<span class="inhm">·</span>'; tip = who + ' — ' + fname + ': пришло сверху'; }
+        h += '<td class="cell' + (split[i] ? ' gsplit' : '') + '" data-ci="' + i + '" data-path="' + esc(f.path) + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + c + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('grid').innerHTML = h + '</tbody></table>';
+  }
+  // перекрестье: подсветить строку и столбец под мышью
+  $('grid').addEventListener('mouseover', function(ev){
+    var c = ev.target.closest('td.cell,th.sh'), g = $('grid');
+    g.querySelectorAll('.hc').forEach(function(x){ x.classList.remove('hc'); });
+    g.querySelectorAll('tr.hr').forEach(function(x){ x.classList.remove('hr'); });
+    if (!c) return;
+    var ci = c.getAttribute('data-ci');
+    g.querySelectorAll('[data-ci="' + ci + '"]').forEach(function(x){ x.classList.add('hc'); });
+    if (c.tagName === 'TD') c.parentNode.classList.add('hr');
+  });
+  $('grid').addEventListener('mouseleave', function(){ $('grid').querySelectorAll('.hc,.hr').forEach(function(x){ x.classList.remove('hc', 'hr'); }); });
+  $('grid').addEventListener('click', function(ev){
+    var hd = ev.target.closest('th.sh');
+    if (hd) { var nm = hd.getAttribute('data-subj'); if (!nm) return;
+      setView('people'); if (hd.getAttribute('data-st') === 'user') openPerson(nm); else openGroup(nm); return; }
+    var c = ev.target.closest('td.cell'); if (!c) return;
+    setView('tree'); openTo(S.gshare, c.getAttribute('data-path'));
+  });
+  $('gshare').addEventListener('change', function(){ S.gshare = this.value; renderGrid(); });
+  $('gq').addEventListener('input', renderGrid);
+  $('gwho').addEventListener('input', renderGrid);
+  $('gall').addEventListener('click', function(){ S.gall = !S.gall; renderGrid(); });
+
+  // ---------- люди ----------
+  var pt = null;
+  $('pq').addEventListener('input', function(){
+    clearTimeout(pt); var q = this.value.trim();
+    $('ptree').hidden = q.length >= 2; document.querySelector('.orgbar').hidden = q.length >= 2;
+    if (q.length < 2) { $('plist').innerHTML = ''; return; }
+    pt = setTimeout(function(){
+      api('search', { q: q, at: S.at, limit: 60 }).then(function(j){
+        var h = '';
+        if (j.people.length) h += '<div class="subh">Люди</div><div class="plist">' + j.people.map(function(u){
+          return '<div class="pitem plink" data-login="' + esc(u.name) + '"><div class="pn">' + esc(u.fullname || u.name)
+            + (u.expired ? ' <span class="tag bad">откл.</span>' : '') + '</div><div class="pl">' + esc(u.name) + ' · ' + esc(u.nas.join(', ')) + '</div></div>'; }).join('') + '</div>';
+        if (j.groups.length) h += '<div class="subh">Группы</div><div class="plist">' + j.groups.map(function(g){
+          return '<div class="pitem" data-group="' + esc(g.name) + '"><div class="pn">' + esc(g.name) + '</div><div class="pl">' + esc(g.nas.join(', ')) + '</div></div>'; }).join('') + '</div>';
+        if (j.folders.length) h += '<div class="subh">Папки</div><div class="plist">' + j.folders.slice(0, 24).map(function(f){
+          return '<div class="pitem" data-fnas="' + esc(f.nas) + '" data-fshare="' + esc(f.share) + '" data-fpath="' + esc(f.path) + '"><div class="pn">'
+            + esc(f.path ? f.path.split('/').pop() : f.share) + '</div><div class="pl">' + esc(f.nas + ' · ' + f.share + '/' + f.path) + '</div></div>'; }).join('') + '</div>';
+        $('plist').innerHTML = h || '<div class="empty">ничего не найдено</div>';
+      }).catch(function(e){ errBox($('plist'), e); });
+    }, 300);
+  });
+  $('plist').addEventListener('click', function(ev){
+    var g = ev.target.closest('[data-group]'), f = ev.target.closest('[data-fshare]');
+    if (g) openGroup(g.getAttribute('data-group'));
+    if (f) {
+      var nas = f.getAttribute('data-fnas'), share = f.getAttribute('data-fshare'), path = f.getAttribute('data-fpath');
+      setView('tree');
+      if (nas !== S.nas) { S.nas = nas; ls('acc-nas', nas); renderKpis(); renderSrvBar(); paintSrv(); loadFolders().then(function(){ openTo(share, path); }); }
+      else openTo(share, path);
+    }
+  });
+  function openGroup(name){
+    showPane('<div class="empty">загрузка…</div>'); var el = $('pcard');
+    api('group', { name: name, at: S.at }).then(function(j){
+      el.innerHTML = j.groups.map(function(g){
+        return '<div class="card" style="margin-top:12px"><div class="panel-head">' + esc(g.group) + '<span class="r">' + esc(g.nas) + ' · ' + g.members.length + ' чел.</span></div>'
+          + (g.all_domain_users ? '<div class="warnbox" style="margin:0 0 10px">Основная группа AD: сюда входят все доменные учётки.</div>' : '')
+          + '<div class="plist">' + g.members.map(function(u){
+            return '<div class="pitem plink" data-login="' + esc(u.name) + '"><div class="pn">' + esc(u.fullname || u.name)
+              + (u.expired ? ' <span class="tag bad">откл.</span>' : '') + '</div><div class="pl">' + esc(u.name) + '</div></div>'; }).join('') + '</div></div>';
+      }).join('');
+    }).catch(function(e){ errBox(el, e); });
+  }
+  function openPerson(login){
+    showPane('<div class="empty">загрузка…</div>');
+    api('person', { name: login, at: S.at }).then(function(j){ S.person = j; renderPerson(); })
+      .catch(function(e){ errBox($('pcard'), e); });
+  }
+  // карточка человека; переключатель серверов слева фильтрует и её
+  function renderPerson(){
+    var el = $('pcard'), j = S.person; if (!j) return;
+    var all = j.access, acc = S.pnas ? all.filter(function(r){ return r.nas === S.pnas; }) : all, hid = all.length - acc.length;
+    j = { person: j.person, access: acc };
+    (function(){
+      var p = j.person[0], groups = {};
+      j.person.forEach(function(x){ x.groups.forEach(function(g){ groups[g] = 1; }); });
+      var cnt = { full: 0, write: 0, read: 0, deny: 0 };
+      j.access.forEach(function(r){ var b = best(r.aces); if (cnt[b] != null) cnt[b]++; });
+      var h = '<div class="card" style="margin-top:12px"><div class="pcard"><div><div class="big">' + esc(p.fullname || p.name) + '</div>'
+        + '<div class="mut">' + esc(p.name) + ' · ' + (p.type === 'AUTH_LOCAL' ? 'локальная учётка NAS' : 'доменная учётка')
+        + (p.expired ? ' · <span class="tag bad">отключена</span>' : '') + (p.missing ? ' · <span class="tag bad">не найдена</span>' : '') + '</div>'
+        + '<div class="chips">' + Object.keys(groups).sort().map(function(g){ return '<span>' + esc(g.replace(/^DEMO\\/, '')) + '</span>'; }).join('') + '</div></div>'
+        + '<div class="pstat"><span class="lv full">полный: ' + cnt.full + '</span><span class="lv write">запись: ' + cnt.write + '</span>'
+        + '<span class="lv read">чтение: ' + cnt.read + '</span>' + (cnt.deny ? '<span class="lv deny">запрет: ' + cnt.deny + '</span>' : '') + '</div></div>';
+      if (hid) h += '<div class="subh">Показан ' + esc(srvName(S.pnas)) + ' — ещё ' + hid + ' ' + plural(hid, 'папка', 'папки', 'папок') + ' на другом сервере (переключатель слева)</div>';
+      if (!j.access.length) h += '<div class="empty">' + (hid ? 'На этом сервере доступа нет.' : 'Ни на одной папке со своими правами этой учётки нет.') + '</div>';
+      else {
+        h += '<div class="tblwrap"><table class="atbl"><tr><th>Сервер</th><th>Папка</th><th style="width:130px">Доступ</th><th>Через</th><th style="width:200px">Вглубь</th></tr>';
+        j.access.forEach(function(r){
+          r.aces.forEach(function(a){
+            h += '<tr><td class="mut" title="' + esc(srvName(r.nas)) + '">' + srvTag(r.nas) + '</td><td><span class="grp pgo" data-nas="' + esc(r.nas) + '" data-share="' + esc(r.share) + '" data-path="' + esc(r.path) + '">'
+              + esc(r.share + (r.path ? '/' + r.path : '')) + '</span></td><td>' + lvChip(a) + '</td><td class="mut">'
+              + esc(a.via === 'напрямую' ? 'напрямую' : (a.via || '').replace(/^DEMO\\/, '')) + '</td><td class="mut">' + esc(a.propagation) + '</td></tr>';
+          });
+        });
+        h += '</table></div>';
+      }
+      el.innerHTML = h + '</div>';
+    })();
+  }
+  $('pcard').addEventListener('click', function(ev){
+    var g = ev.target.closest('.pgo'); if (!g) return;
+    ev.stopPropagation();
+    var nas = g.getAttribute('data-nas'), share = g.getAttribute('data-share'), path = g.getAttribute('data-path');
+    setView('tree');
+    if (nas !== S.nas) { S.nas = nas; ls('acc-nas', nas); renderKpis(); renderSrvBar(); paintSrv(); loadFolders().then(function(){ openTo(share, path); }); }
+    else openTo(share, path);
+  }, true);
+
+  // ---------- изменения ----------
+  var ct = null;
+  // «write rwxpdDaARWc-- fd--» -> чип уровня + права моноширинным
+  // ---------- «было → стало» человеческим языком (маска synoacltool — только в подсказке) ----------
+  var PERM = [['r', 'чтение файлов'], ['w', 'запись в файлы'], ['x', 'переход по папкам'], ['p', 'создание папок'],
+              ['d', 'удаление'], ['D', 'удаление вложенного'], ['a', 'чтение атрибутов'], ['A', 'изменение атрибутов'],
+              ['R', 'чтение доп. атрибутов'], ['W', 'изменение доп. атрибутов'], ['c', 'просмотр прав'],
+              ['C', 'изменение прав'], ['o', 'смена владельца']];
+  var CANON = { 'rwxpdDaARWcCo': 'может всё, включая права и владельца', 'rwxpdDaARWc--': 'создаёт, меняет и удаляет файлы и папки',
+                'r-x---a-R-c--': 'открывает и копирует файлы' };
+  function permSet(mask){ var o = {}; PERM.forEach(function(p, i){ if (mask.charAt(i) && mask.charAt(i) !== '-') o[p[0]] = 1; }); return o; }
+  function permText(mask){
+    if (CANON[mask]) return CANON[mask];
+    var st = permSet(mask), l = PERM.filter(function(p){ return st[p[0]]; }).map(function(p){ return p[1]; });
+    return l.length ? 'только: ' + l.join(', ') : 'ничего не разрешено';
+  }
+  function scopeText(fl){
+    fl = fl || '';
+    var f = fl.indexOf('f') >= 0, d = fl.indexOf('d') >= 0, io = fl.indexOf('i') >= 0, np = fl.indexOf('n') >= 0;
+    if (!f && !d) return 'только на эту папку';
+    var t = f && d ? 'всё вложенное' : d ? 'подпапки, без файлов' : 'файлы в ней';
+    return (io ? 'только на ' + t + ', не на саму папку' : 'на папку и ' + t) + (np ? ' (один уровень вглубь)' : '');
+  }
+  function permTitle(mask, fl){
+    var st = permSet(mask);
+    return 'Разрешено: ' + (PERM.filter(function(p){ return st[p[0]]; }).map(function(p){ return p[1]; }).join(', ') || 'ничего')
+      + '\nДействует: ' + scopeText(fl) + '\nМаска DSM: ' + mask + ' ' + fl;
+  }
+  function parseBA(t){ var m = /^(full|write|read|special|none) (\S+) (\S+)$/.exec(t || ''); return m ? { lv: m[1], mask: m[2], fl: m[3] } : null; }
+  function chipBA(x){ return '<span class="lv ' + x.lv + '" title="' + esc(permTitle(x.mask, x.fl)) + '">' + esc(LV[x.lv][0]) + '</span>'; }
+  function fmtOne(t){
+    var x = parseBA(t); if (!x) return esc(t);
+    return chipBA(x) + '<div class="bax">' + esc(permText(x.mask)) + ' · ' + esc(scopeText(x.fl)) + '</div>';
+  }
+  function fmtChange(b, a){
+    var x = parseBA(b), y = parseBA(a);
+    if (!x || !y) return esc(b) + ' → ' + esc(a);
+    var sb = permSet(x.mask), sa = permSet(y.mask), plus = [], minus = [];
+    PERM.forEach(function(p){ if (sa[p[0]] && !sb[p[0]]) plus.push(p[1]); if (sb[p[0]] && !sa[p[0]]) minus.push(p[1]); });
+    var parts = [];
+    if (plus.length > 4 && CANON[y.mask]) { plus = []; parts.push('теперь ' + esc(CANON[y.mask])); }
+    if (plus.length) parts.push('<span class="plus">' + esc(plus.join(', ')) + '</span>');
+    if (minus.length) parts.push('<span class="minus">' + esc(minus.join(', ')) + '</span>');
+    if (x.fl !== y.fl) parts.push('действует: ' + esc(scopeText(x.fl)) + ' → ' + esc(scopeText(y.fl)));
+    if (!parts.length) parts.push(esc(permText(y.mask)));
+    return chipBA(x) + ' <span class="mut">→</span> ' + chipBA(y) + '<div class="bax">' + parts.join(' · ') + '</div>';
+  }
+  function loadChanges(){
+    api('changes', { days: $('cdays').value, kind: $('ckind').value, nas: S.cnas,
+                     who: $('cwho').value.trim(), path: $('cpath').value.trim(), limit: 2000 }).then(function(j){
+      S.changes = j.changes;
+      $('chcnt').textContent = j.changes.length + ' ' + plural(j.changes.length, 'событие', 'события', 'событий');
+      $('cempty').hidden = j.changes.length > 0;
+      $('ctbl').innerHTML = j.changes.length ? '<tr><th style="width:120px">Когда</th><th style="width:150px">Сервер</th><th>Событие</th><th>Кто</th><th>Где</th><th>Какой доступ</th></tr>'
+        + j.changes.map(function(c){
+          var who = c.fullname ? '<b>' + esc(c.fullname) + '</b> <span class="mut">' + esc(c.subject) + '</span>' : esc(c.subject || '');
+          if (c.mode === 'deny') who += ' <span class="tag bad">запрет</span>';
+          var ba = c.before && c.after ? fmtChange(c.before, c.after) : fmtOne(c.after || c.before || '');
+          return '<tr><td class="mut">' + esc(dt(c.taken_at)) + '</td><td class="mut">' + esc(c.nas) + (srvDesc(c.nas) ? '<div class="small3">' + esc(srvDesc(c.nas)) + '</div>' : '') + '</td><td>' + esc(KINDS[c.kind] || c.kind)
+            + '</td><td>' + who + '</td><td>' + esc(c.share ? c.share + (c.path ? ' / ' + c.path.split('/').join(' / ') : '') : '') + '</td><td class="mut">' + ba + '</td></tr>';
+        }).join('') : '';
+    }).catch(function(e){ errBox($('ctbl'), e); });
+  }
+  ['cdays', 'ckind'].forEach(function(id){ $(id).addEventListener('change', loadChanges); });
+  ['cwho', 'cpath'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(ct); ct = setTimeout(loadChanges, 400); }); });
+
+  // ---------- выгрузка (CSV для Excel: ; и BOM) ----------
+  function csv(name, head, rows){
+    var s = '﻿' + [head].concat(rows).map(function(r){
+      return r.map(function(v){ v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';');
+    }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv;charset=utf-8' }));
+    a.download = name + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function aceCsv(a){ return [a.type === 'group' ? 'группа' : (a.type === 'everyone' ? 'все' : 'учётка'), a.name || '(неизвестный SID)',
+    a.fullname || '', (LV[a.summary] || [a.summary])[0], a.mode === 'deny' ? 'запрет' : 'разрешено', a.perms, a.propagation]; }
+  // отчёт Excel формирует API (acl_report.py): сводка, дерево, матрица, люди, все строки
+  function downloadReport(){
+    var b = $('csvbtn'); b.classList.add('spin'); b.disabled = true;
+    var p = new URLSearchParams({ path: 'report.xlsx', nas: S.nas }); if (S.at) p.set('at', S.at);
+    fetch('api.php?' + p.toString(), { credentials: 'same-origin' }).then(function(r){
+      var ct = r.headers.get('Content-Type') || '';
+      if (!r.ok || ct.indexOf('spreadsheet') < 0)
+        return r.json().catch(function(){ return {}; }).then(function(j){ throw new Error(j.error || j.detail || ('HTTP ' + r.status)); });
+      var cd = r.headers.get('Content-Disposition') || '', m = /filename\*=UTF-8''([^;]+)/.exec(cd);
+      var name = m ? decodeURIComponent(m[1]) : 'Матрица_доступов_' + S.nas + '.xlsx';
+      return r.blob().then(function(bl){
+        var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    }).catch(function(e){ alertBar('Отчёт не сформирован: ' + e.message); })
+      .then(function(){ b.classList.remove('spin'); b.disabled = false; });
+  }
+  function alertBar(t){ $('subline').textContent = t; }
+
+  $('csvbtn').addEventListener('click', function(){
+    if (S.view === 'tree' || S.view === 'grid' || S.view === 'about' || S.view === 'overview') { downloadReport(); return; }
+    if (S.view === 'cleanup' && S.clean) {
+      csv('Замечания_' + S.nas + '_' + (cur() ? cur().taken_at : '').slice(0, 10), ['Что', 'Где', 'Кто', 'Доступ', 'Что сделать'],
+        S.clean.filter(function(i){ return !S.cf || i.cat === S.cf; }).map(function(i){ return [i.label, i.where, i.who, i.level || '', i.todo]; }));
+      return;
+    }
+    var stamp = (cur() ? cur().taken_at : '').slice(0, 10);
+    if (S.view === 'people' && S.person) {
+      var p = S.person.person[0], rows = [];
+      S.person.access.forEach(function(r){ r.aces.forEach(function(a){
+        rows.push([r.nas, r.share, r.path].concat(aceCsv(a)).concat([a.via])); }); });
+      csv('Доступы_' + (p.name || '').replace(/\W+/g, '_') + '_' + stamp,
+          ['Сервер', 'Шара', 'Папка', 'Тип', 'Имя', 'ФИО', 'Доступ', 'Режим', 'Права', 'Вглубь', 'Через'], rows);
+    } else if (S.view === 'changes') {
+      csv('Изменения_прав_' + stamp, ['Когда', 'Сервер', 'Событие', 'Кто', 'ФИО', 'Шара', 'Папка', 'Было', 'Стало'],
+        S.changes.map(function(c){ return [dt(c.taken_at), c.nas, KINDS[c.kind] || c.kind, c.subject, c.fullname, c.share, c.path, c.before, c.after]; }));
+    } else if (S.view === 'grid' && S.folders) {
+      var m = gridModel();
+      csv('Матрица_' + S.gshare + '_' + stamp, ['Папка'].concat(m.order.map(function(k){ return m.subj[k].a.name || '(неизвестный SID)'; })),
+        m.rows.map(function(f){ return [f.path || '(корень)'].concat(m.order.map(function(k){
+          var own = f.aces.filter(function(a){ return subjKey(a) === k; });
+          if (own.length) { var b = best(own); return b === 'deny' ? 'запрет' : (LV[b] || [b])[0]; }
+          return inheritedFor(m.rows, f, k) ? 'унаследовано' : ''; })); }));
+    } else if (S.folders) {
+      var out = [];
+      S.folders.forEach(function(f){ f.aces.forEach(function(a){ out.push([S.nas, f.share, f.path].concat(aceCsv(a))); }); });
+      csv('Права_' + S.nas + '_' + stamp, ['Сервер', 'Шара', 'Папка', 'Тип', 'Имя', 'ФИО', 'Доступ', 'Режим', 'Права', 'Вглубь'], out);
+    }
+  });
+
+  // ---------- навигация ----------
+  function setView(v){
+    S.view = v; ls('acc-view', v);
+    ['overview', 'cleanup', 'tree', 'grid', 'people', 'local', 'changes', 'about'].forEach(function(x){ $('v-' + x).hidden = x !== v; });
+    document.querySelectorAll('.nav-item[data-view]').forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-view') === v); });
+    $('h1').textContent = HEADS[v][0]; $('subline').textContent = HEADS[v][1];
+    // плитки — про один сервер; на «Людях» и «Изменениях» можно выбрать оба, там они путали бы
+    $('kpis').hidden = v === 'about' || v === 'overview' || v === 'people' || v === 'changes';
+    renderSrvBar();                                   // на «Обзоре» сервер выбирают карточками
+    if (v === 'grid') renderGrid();
+    if (v === 'changes') loadChanges();
+    if (v === 'overview' && !S.ov && S.nas && S.summary.length) loadOverview();
+    if (v === 'cleanup') { if (S.clean) renderCleanup(); else if (S.nas) loadCleanup(); }
+    if (v === 'people' && !S.pplAll && S.summary.length) loadPeople();
+    if (v === 'local') { if (S.loc) renderLocal(); else if (S.nas) loadLocal(); }
+  }
+  document.querySelectorAll('.nav-item[data-view]').forEach(function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); setView(a.getAttribute('data-view')); });
+  });
+  // смена сервера: обзоры обоих серверов уже загружены — перерисовываем без запроса
+  function selectNas(nas){
+    S.nas = nas; ls('acc-nas', nas); S.sel = null; renderSrvBar();
+    S.clean = null;
+    S.ov = S.ovAll[nas] || null;
+    renderServers(); renderOverview(); renderKpis(); paintSrv();
+    flash('ovbody'); flash('ovband');
+    loadSnapshots(); loadFolders();
+    if (S.view === 'cleanup') loadCleanup();
+    S.loc = null; if (S.view === 'local') loadLocal();
+  }
+  $('atsel').addEventListener('change', function(){
+    S.at = this.value; S.sel = null;
+    resetDerived(); loadSummary().then(function(){ loadFolders(); loadDerived(); });
+  });
+  $('ovband').addEventListener('click', function(ev){
+    if (!ev.target.closest('#tolast')) return;
+    ev.preventDefault(); var a = $('atsel'); a.value = ''; a.dispatchEvent(new Event('change'));
+  });
+  $('reloadbtn').addEventListener('click', function(){
+    resetDerived();
+    loadSummary().then(function(){ loadSnapshots(); loadDerived(); return loadFolders(); });
+    if (S.view === 'changes') loadChanges();
+  });
+
+  function applyTheme(mode){
+    document.documentElement.setAttribute('data-theme', mode);
+    document.querySelectorAll('.theme-toggle span').forEach(function(x){
+      x.classList.toggle('active', x.getAttribute('data-theme-btn') === mode); });
+    ls('monitor-theme', mode);
+  }
+  var th = ls('monitor-theme'); if (th === 'light' || th === 'dark') applyTheme(th);
+  document.querySelectorAll('.theme-toggle span').forEach(function(x){
+    x.addEventListener('click', function(){ applyTheme(x.getAttribute('data-theme-btn')); }); });
+  var chip = $('userchip');
+  chip.addEventListener('click', function(ev){ ev.stopPropagation(); chip.classList.toggle('open'); });
+  document.addEventListener('click', function(){ chip.classList.remove('open'); });
+
+  // производные данные (обзор, замечания, люди) зависят от сервера и даты
+  function resetDerived(){ S.ov = null; S.ovAll = {}; S.clean = null; S.pplAll = null; S.orgTree = null; S.loc = null; }
+  function loadDerived(){
+    if (S.view === 'local') loadLocal();
+    loadOverview();                                   // оба сервера: карточки, плитка «Отключённые», счётчик «Замечаний»
+    if (S.view === 'cleanup') loadCleanup();
+    if (S.view === 'people') loadPeople();
+  }
+  var pn0 = ls('acc-pnas'); if (pn0) S.pnas = pn0;
+  var v0 = ls('acc-view'); setView(HEADS[v0] ? v0 : 'overview');
+  loadSummary().then(function(){ loadSnapshots(); loadDerived(); return loadFolders(); })
+    .catch(function(e){ $('subline').textContent = 'Не удалось получить данные: ' + e.message; });
+})();
+</script>
+<script>/* SB-PIN v2 - переключатель «закрепить / свернуть меню», общий на весь портал */
+(function () {
+  var root = document.documentElement;
+  function apply(v) {
+    root.setAttribute('data-sb', v);
+    try { localStorage.setItem('portal-sidebar', v); } catch (e) {}
+  }
+  function toggle() {
+    apply(root.getAttribute('data-sb') === 'pin' ? 'off' : 'pin');
+  }
+  function bind() {
+    var ids = ['sbPin', 'collapse'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = document.getElementById(ids[i]);
+      if (b) b.addEventListener('click', toggle);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();</script>
+<script>/* THEME-SYNC v1: тема из другой вкладки портала применяется сразу */(function(){window.addEventListener('storage',function(e){if(e.key!=='monitor-theme')return;var t=e.newValue;if(t!=='light'&&t!=='dark')return;document.documentElement.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-theme-btn]');for(var i=0;i<b.length;i++)b[i].classList.toggle('active',b[i].getAttribute('data-theme-btn')===t);if(window.refreshChartColors){try{window.refreshChartColors();}catch(x){}}});})();</script>
+<script>/* AT-PICK v1 (07.12.2026): выбор ночной проверки — своим списком вместо системного.
+   Список строится из #atsel (он остаётся источником: value, событие change), по месяцам;
+   у дня с изменениями — их число; фильтр «только с изменениями». Убрать блок — вернётся системный список. */
+(function(){
+  var sel = document.getElementById('atsel'); if (!sel) return;
+  var MON = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var WD = ['вс','пн','вт','ср','чт','пт','сб'];
+  var onlyCh = false;
+  try { onlyCh = localStorage.getItem('acc-at-only') === '1'; } catch(e){}
+  var wrap = document.createElement('div'); wrap.className = 'atp';
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'atp-btn'; btn.title = sel.title;
+  var pop = document.createElement('div'); pop.className = 'atp-pop'; pop.hidden = true;
+  sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(btn); wrap.appendChild(pop); wrap.appendChild(sel);
+  sel.classList.add('atp-src');
+  function parse(o, i){
+    var t = o.textContent || '', m = /(\d\d)\.(\d\d)\.(\d{4}) (\d\d:\d\d)/.exec(t);
+    var c = /изменений:\s*(\d+)/.exec(t);
+    if (!m) return { v: o.value, label: t, d: null, ch: 0, last: i === 0 };
+    var d = new Date(+m[3], +m[2] - 1, +m[1]);
+    return { v: o.value, d: d, dd: m[1] + '.' + m[2], y: m[3], mo: +m[2] - 1, time: m[4],
+             full: m[1] + '.' + m[2] + '.' + m[3] + ' ' + m[4], ch: c ? +c[1] : 0, last: i === 0 };
+  }
+  function items(){ return Array.prototype.map.call(sel.options, parse); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function paintBtn(){
+    var it = items().filter(function(x){ return x.v === sel.value; })[0] || items()[0];
+    btn.innerHTML = '<span class="atp-val">' + esc(it ? (it.full || it.label) : '') + '</span>'
+      + (it && !it.last ? '<span class="atp-old">прошлая</span>' : '')
+      + '<svg class="atp-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+    wrap.classList.toggle('past', !!(it && !it.last));
+  }
+  function paintPop(){
+    var all = items(), n = all.filter(function(x){ return x.ch; }).length;
+    var h = '<div class="atp-head"><span>Ночные проверки</span><div class="atp-seg">'
+      + '<button type="button" data-f="0" class="' + (onlyCh ? '' : 'on') + '">все</button>'
+      + '<button type="button" data-f="1" class="' + (onlyCh ? 'on' : '') + '">с изменениями · ' + n + '</button></div></div><div class="atp-list">';
+    var curM = null;
+    all.forEach(function(x){
+      if (onlyCh && !x.ch && !x.last) return;
+      if (x.d) {
+        var key = x.y + '-' + x.mo;
+        if (key !== curM) { curM = key; h += '<div class="atp-m">' + MON[x.mo] + ' ' + x.y + '</div>'; }
+      }
+      h += '<button type="button" class="atp-row' + (x.v === sel.value ? ' on' : '') + (x.ch ? '' : ' quiet') + '" data-v="' + esc(x.v) + '">'
+        + '<span class="atp-d">' + (x.d ? esc(x.dd) + '<i>' + WD[x.d.getDay()] + '</i>' : esc(x.label)) + '</span>'
+        + '<span class="atp-t">' + esc(x.time || '') + '</span>'
+        + (x.last ? '<span class="atp-tag">последняя</span>' : (x.ch ? '<span class="atp-ch">' + x.ch + ' ' + pl(x.ch) + '</span>' : '<span class="atp-no">без изменений</span>'))
+        + '</button>';
+    });
+    pop.innerHTML = h + '</div>';
+  }
+  function pl(n){ var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'изменение' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'изменения' : 'изменений'; }
+  function open(){ paintPop(); pop.hidden = false; wrap.classList.add('open');
+    var on = pop.querySelector('.atp-row.on'); if (on) on.scrollIntoView({ block: 'nearest' }); }
+  function close(){ pop.hidden = true; wrap.classList.remove('open'); }
+  btn.addEventListener('click', function(){ pop.hidden ? open() : close(); });
+  pop.addEventListener('click', function(ev){
+    var f = ev.target.closest('[data-f]');
+    if (f) { onlyCh = f.getAttribute('data-f') === '1'; try { localStorage.setItem('acc-at-only', onlyCh ? '1' : '0'); } catch(e){} paintPop(); return; }
+    var r = ev.target.closest('.atp-row'); if (!r) return;
+    close(); var v = r.getAttribute('data-v'); if (v === sel.value) return;
+    sel.value = v; sel.dispatchEvent(new Event('change'));
+  });
+  document.addEventListener('click', function(ev){ if (!wrap.contains(ev.target)) close(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') close(); });
+  sel.addEventListener('change', paintBtn);
+  new MutationObserver(function(){ paintBtn(); if (!pop.hidden) paintPop(); }).observe(sel, { childList: true, subtree: true, characterData: true });
+  paintBtn();
+})();
+</script>
+</body>
+</html>
