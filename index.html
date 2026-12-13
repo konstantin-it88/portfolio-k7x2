@@ -1546,6 +1546,20 @@ a.d-btn{display:inline-flex;align-items:center;text-decoration:none}
 .ap-push{background:rgba(30,40,64,.92);border-radius:14px;padding:9px 11px;margin-bottom:8px;font-size:11.5px}.ap-push>div{display:flex;align-items:center;gap:6px;color:#9aa4b6;font-size:10.5px;margin-bottom:3px}.ap-logo.xs svg{width:14px;height:14px}.ap-push b{font-size:12.5px}.ap-push p{margin:2px 0 0;color:#aab3c5}
 @media(max-width:1300px){.ap-wrap{grid-template-columns:1fr}}
 @media(max-width:700px){.ap-wb{grid-template-columns:1fr}.ap-side{display:none}.ap-cards{grid-template-columns:1fr 1fr}.ap-phones{grid-template-columns:1fr}.ap-ph{max-width:300px;margin:auto}.ap-ic,.ap-wc{display:none}}
+/* телефоны: настоящие пропорции, рамка, камера, кнопки */
+.ap-phones{display:flex!important;flex-wrap:wrap;justify-content:center;gap:28px;align-items:flex-start}
+.ap-phwrap{display:flex;flex-direction:column;align-items:center}
+.ap-ph{position:relative;width:290px!important;max-width:290px!important;height:612px;margin:0!important;flex:0 0 auto;border:0!important;border-radius:44px!important;padding:11px;background:linear-gradient(145deg,#3a4256,#1a2030 40%,#0c1018)!important;box-shadow:0 0 0 1.5px #4b546b,0 30px 70px rgba(0,0,0,.5),inset 0 0 0 2px #05070c!important;overflow:visible!important}
+.ap-ph::before{content:'';position:absolute;right:-3px;top:120px;width:3px;height:64px;border-radius:0 3px 3px 0;background:#3a4256}
+.ap-ph::after{content:'';position:absolute;left:-3px;top:100px;width:3px;height:40px;border-radius:3px 0 0 3px;background:#3a4256;box-shadow:0 56px 0 #3a4256}
+.ap-scr{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#101727;display:flex;flex-direction:column}
+.ap-scr::before{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#05070c;box-shadow:0 0 0 2px #141a28;z-index:3}
+.ap-scr::after{content:'';position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:96px;height:4px;border-radius:4px;background:rgba(255,255,255,.55);z-index:3}
+.ap-sb{padding:9px 22px 0!important;height:28px}
+.ap-pin{padding:14px 18px 18px!important}
+.ap-keys{max-width:220px!important;margin-top:4px}
+.ap-lock{padding-bottom:24px!important}
+.ap-phwrap .ap-cap{max-width:290px;margin-top:10px}
 
 </style>
 </head>
@@ -1860,18 +1874,18 @@ function vAbout(){const L=PROJ.filter(p=>pcat==='all'||p.c===pcat),cnt=k=>k==='a
    <div class="ap-toast"><b>Новый инцидент</b><br>Omada: коммутатор не в сети<span>Открыть · Позже</span></div></div></div>
    <div class="ap-cap">Windows · вкладки разделов, уведомления в углу экрана, автообновление</div></div>
   <div class="ap-phones">
-   <div class="ap-ph"><div class="ap-sb"><span>10:23</span><span>▂▄▆ 68%</span></div>
+   <div class="ap-phwrap"><div class="ap-ph"><div class="ap-scr"><div class="ap-sb"><span>10:23</span><span>▂▄▆ 68%</span></div>
     <div class="ap-pin" id="apPin"><div class="ap-logo big">${HUBLOGO}</div><div class="ap-brand">demo<br><b>IT HUB</b></div><div class="ap-t">${pinOk?'Добро пожаловать':'Введите пин-код'}</div><div class="ap-u">Демо-пользователь</div>
      <div class="ap-dots">${[0,1,2,3].map(i=>`<i class="${i<pinN?'f':''}"></i>`).join('')}</div>
      ${pinOk?`<div class="ap-home">${[['Видеонаблюдение','#57a2ff'],['Резервное копирование','#2fd08a'],['Сеть','#38bdf8'],['Мои файлы','#a78bfa'],['Адресная книга','#f0b429'],['Документооборот','#3fb6a0']].map(([t,c])=>`<div><i style="background:${c}"></i>${t}</div>`).join('')}</div><button class="ap-link" data-pin="reset">Заблокировать</button>`
      :`<div class="ap-keys">${['1','2','3','4','5','6','7','8','9','fp','0','del'].map(k=>`<button data-pin="${k}">${k==='fp'?'<svg viewBox="0 0 24 24"><path d="M12 11v3m-4-3a4 4 0 0 1 8 0v2a9 9 0 0 1-1 4M6 14c0-1 0-2 .5-3m11 0c.4 1 .5 2 .5 3m-12 4a12 12 0 0 0 1.5-4M9 20a10 10 0 0 0 1-5m4 5c.4-.8.7-1.6.9-2.5M5 8.5A8 8 0 0 1 19 8"/></svg>':k==='del'?'⌫':k}</button>`).join('')}</div><button class="ap-link">Войти с паролем</button>`}</div>
-    <div class="ap-cap">Android · пин-код и отпечаток · <b>нажмите цифры</b></div></div>
-   <div class="ap-ph"><div class="ap-sb"><span>10:24</span><span>▂▄▆ 68%</span></div>
+    </div></div><div class="ap-cap">Android · пин-код и отпечаток · <b>нажмите цифры</b></div></div>
+   <div class="ap-phwrap"><div class="ap-ph"><div class="ap-scr"><div class="ap-sb"><span>10:24</span><span>▂▄▆ 68%</span></div>
     <div class="ap-lock"><div class="ap-clock">10:24</div><div class="ap-date">Воскресенье, 13 декабря</div>
      <div class="ap-push"><div><span class="ap-logo xs">${HUBLOGO}</span>IT HUB · сейчас</div><b>КПП-13 — нет связи</b><p>Видеонаблюдение · регистратор 128-2</p></div>
      <div class="ap-push"><div><span class="ap-logo xs">${HUBLOGO}</span>IT HUB · 12 мин</div><b>Резервная копия «Почтовый архив»</b><p>Завершена с предупреждениями</p></div>
      <div class="ap-push"><div><span class="ap-logo xs">${HUBLOGO}</span>IT HUB · 1 ч</div><b>Мои файлы: 3 файла на проверку</b><p>Отправитель: Смирнов Алексей</p></div></div>
-    <div class="ap-cap">Push об инцидентах — только нужной важности</div></div>
+    </div></div><div class="ap-cap">Push об инцидентах — только нужной важности</div></div>
   </div></div>
  <div class="d-grid d-g2" style="align-items:start;margin-top:22px"><div class="d-card"><h3>Опыт</h3><div class="pf-tl">${CV.exp.map(([y,p,c,l])=>`<div class="pf-tli"><div class="d-dim" style="font-size:12.5px">${y}</div><b>${p}</b> <span class="d-dim">· ${c}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div>
  <div><div class="d-card"><h3>Ключевые компетенции</h3><div class="d-tags">${CV.skills.map(s=>`<span>${s}</span>`).join('')}</div></div>
