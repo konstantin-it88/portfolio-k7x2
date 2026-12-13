@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Доступ к демо-стенду</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;place-items:center;background:radial-gradient(800px 400px at 20% 0%,rgba(240,180,41,.12),transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(91,108,240,.16),transparent 60%),#0b111c;color:#e7ebf2;font:15px/1.5 Inter,system-ui,sans-serif;padding:20px}
+.c{width:min(420px,100%);background:#131b2b;border:1px solid #26314a;border-radius:20px;padding:34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:center}
+.l{width:64px;height:64px;margin:0 auto 14px}.b{font-size:14px}.b b{display:block;font-size:30px;color:#f5c518;letter-spacing:-.5px;line-height:1.1}
+h1{font-size:18px;margin:18px 0 6px}p{margin:0 0 18px;color:#9aa4b6;font-size:13.5px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #2c3854;background:#0d1422;color:#fff;font:inherit;font-size:18px;text-align:center;letter-spacing:3px;outline:none}input:focus{border-color:#f0b429}
+button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:#f0b429;color:#1b1300;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.e{color:#f0575c;font-size:13px;min-height:20px;margin-top:10px}.f{margin-top:18px;font-size:12px;color:#6f7a90}.shake{animation:s .35s}@keyframes s{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}</style></head><body>
+<form class="c" id="f" autocomplete="off"><div class="l"><svg viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd54a"/><stop offset="1" stop-color="#f08a1a"/></linearGradient></defs><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="url(#g)"/><path d="M24 12 33.5 17.5v11L24 34l-9.5-5.5v-11z" fill="none" stroke="#1b1300" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="23" r="3.4" fill="#1b1300"/><path d="M24 26.4V34M17 19.5l4 2.3M31 19.5l-4 2.3" stroke="#1b1300" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+<div class="b">demo<b>IT HUB</b></div><h1>Демо-стенд портфолио</h1><p>Доступ по приглашению. Введите код доступа, который пришёл вместе со ссылкой.</p>
+<input id="k" placeholder="Код доступа" autofocus><button>Войти</button><div class="e" id="e"></div><div class="f">Баранов Константин · ИТ-руководитель</div></form>
+<script>var H="772d87021084e8c97185fd1dd105672f43e77be2f7144431d6c716e29aaa57f4",q=new URLSearchParams(location.search),next=q.get("next")||"./";
+if(!/^\/[^\/]/.test(next)&&next!=="./")next="./";
+async function h(v){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pf:"+v.trim().toUpperCase()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function tryK(v){if(v&&await h(v)===H){try{localStorage.setItem("pfk",H)}catch(e){}location.replace(next);return true}return false}
+try{if(localStorage.getItem("pfk")===H&&!q.get("k"))location.replace(next)}catch(e){}
+if(q.get("k"))tryK(q.get("k")).then(ok=>{if(!ok){document.getElementById("e").textContent="Код в ссылке не подошёл — введите его вручную"}});
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();var i=document.getElementById("k");if(!await tryK(i.value)){var c=document.querySelector(".c");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");document.getElementById("e").textContent="Неверный код";i.select()}}</script></body></html>
